@@ -1,0 +1,45 @@
+# MathViz THPT – Liên kết Thiết kế UI/UX (Figma)
+
+- **Dự án**: BTL-03 – MathViz THPT (CSE122)
+- **Phạm vi thiết kế**: Toàn bộ hệ thống (Design System + 15 màn hình nền tảng + 6 màn hình dùng chung + Trạng thái hệ thống)
+- **Nhóm thực hiện**: Nhóm Nguyên (SV1: Nguyễn Xuân Quân, SV2: Hoàng Trần Phương, SV3: Lương Vũ Đức Nguyên)
+
+## Liên kết chính thức
+- **Figma Design URL**: https://www.figma.com/design/xaDHgBzoBp1xAEh41m9g5l (File Key: `xaDHgBzoBp1xAEh41m9g5l`)
+- **GitHub Repository URL**: https://github.com/nguyen26073luong-prog/cse122-MathViz-NhomNguyen
+- **Tài liệu đặc tả UI/UX & Schema**:
+  - SV1 (Khách & Học sinh): `./t1-1-design-spec.md`
+  - SV2 (Giáo viên & Schema `db.json`): `./t2-1-design-spec-and-schema.md`
+- **Bản Mockup HTML nội bộ**:
+  - SV1: `./mockups/t1-1-sv1-mockups.html`
+  - SV2: `./mockups/t2-1-sv2-mockups.html`
+
+## Cấu trúc 3 Page trong file Figma
+### Page 1: `0. Design System & Khách (Guest)`
+- **MathViz THPT — Design System**: Bảng màu (`#2563EB`, `#7C3AED`, `#F8FAFC`, `#FFFFFF`, `#0F172A`, `#16A34A`, `#D97706`, `#DC2626`), Buttons & Status Badges.
+- **Trạng thái hệ thống**: Loading (Skeleton), Empty (không có dữ liệu + nút Xóa bộ lọc), Error (lỗi kết nối + nút Thử lại).
+- **Màn hình Khách (SV1 — `1440×900`)**:
+  1. `index.html` – Trang chủ giới thiệu & đồ thị động mẫu
+  2. `topics.html` – Danh sách chuyên đề & bộ lọc
+  3. `sample-library.html` – Thư viện đề minh họa & mẹo giải nhanh
+
+### Page 2: `1. Học sinh (Student - 5 Screens)`
+- **Màn hình Học sinh (SV1 — `1440×900`)**:
+  4. `lesson-view.html` – Học bài tương tác (đồ thị 2D, mô phỏng 3D, bảng biến thiên, mẹo & bẫy)
+  5. `quiz-taking.html` – Làm đề luyện (đồng hồ đếm ngược, bảng câu hỏi, lời giải & làm lại câu sai)
+  6. `mock-exam.html` – Thi thử toàn đề (90 phút / 50 câu, phiếu tô đáp án OMR)
+  7. `my-progress.html` – Bảng điểm & tiến độ (KPI, biểu đồ cột, tỷ lệ theo chuyên đề)
+  8. `formula-sheet.html` – Bảng công thức toán THPT (tìm kiếm & ghim)
+
+### Page 3: `2. Giáo viên & Admin (7+ Screens)`
+- **Màn hình Giáo viên (SV2 — `1440×900`)**:
+  9. `lesson-editor.html` – Soạn bài giảng & cấu hình đồ thị
+  10. `question-bank.html` – Ngân hàng câu hỏi & gắn mẹo/bẫy
+  11. `exam-manager.html` – Quản lý đề thi & chấm phản hồi
+  12. `class-stats.html` – Thống kê phổ điểm lớp & học sinh cần kèm
+- **Màn hình Quản trị viên (SV3 — `1440×900`)**:
+  13. `admin-dashboard.html` – Bảng điều khiển tổng quan hệ thống
+  14. `admin-users.html` – Quản lý tài khoản & phân quyền
+  15. `admin-topics.html` – Quản lý chuyên đề & thứ tự bài giảng
+- **Màn hình Dùng chung (SV3 — `1440×900`)**:
+  16. `login.html`, `register.html`, `forgot-password.html`, `profile.html`, `403.html`, `404.html`
