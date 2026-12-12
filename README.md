@@ -31,15 +31,16 @@ Hệ thống phục vụ **4 vai trò** với **15 màn hình nền tảng** cù
 ```text
 cse122-MathViz-NhomNguyen/
 ├── README.md
+├── assets/                       # Tài nguyên hình ảnh, biểu tượng
+├── css/                          # Stylesheet (CSS)
+├── design/
+│   └── figma-link.txt            # Liên kết chính thức Figma
 ├── docs/
 │   ├── project-proposal.md       # Đề xuất & phân tích nghiệp vụ dự án
-│   ├── team-assignment.md        # Phân công công việc nhóm
-│   └── screen-list.md            # Bảng kiểm kê đầy đủ màn hình theo 4 vai trò
-└── design/
-    ├── figma-link.txt            # Liên kết chính thức Figma
-    ├── t1-1-design-spec.md       # Đặc tả UI/UX Khách & Học sinh
-    ├── t2-1-design-spec-and-schema.md # Đặc tả UI/UX Giáo viên & Schema db.json
-    └── mockups/                  # Wireframe & Mockup tương tác nội bộ
+│   ├── screen-list.md            # Bảng kiểm kê đầy đủ màn hình theo 4 vai trò
+│   └── team-assignment.md        # Phân công công việc nhóm
+├── js/                           # Mã nguồn JavaScript
+└── pages/                        # Các trang giao diện HTML
 ```
 
 ## 5. Quy trình làm việc Git
