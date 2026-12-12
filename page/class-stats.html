@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thống kê lớp — MathViz THPT</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/teacher.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-logo" href="../index.html">MathViz THPT</a>
+        <nav class="topbar-nav" aria-label="Điều hướng Giảng viên">
+          <a class="topbar-link" href="./lesson-editor.html">Soạn bài giảng</a>
+          <a class="topbar-link" href="./question-bank.html"
+            >Ngân hàng câu hỏi</a
+          >
+          <a class="topbar-link" href="./exam-manager.html"
+            >Quản lý đề &amp; Chấm</a
+          >
+          <a
+            class="topbar-link active"
+            href="./class-stats.html"
+            aria-current="page"
+            >Thống kê lớp</a
+          >
+        </nav>
+        <div class="topbar-actions">
+          <span class="badge badge-primary"
+            >Giáo viên · ThS. Trần Quốc Bảo</span
+          >
+          <a href="./login.html" class="btn btn-outline btn-sm">Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container teacher-main">
+      <section aria-labelledby="page-heading">
+        <nav class="teacher-breadcrumb" aria-label="Đường dẫn điều hướng">
+          <a href="../index.html">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <span>Giảng viên</span>
+          <span aria-hidden="true">/</span>
+          <span class="teacher-breadcrumb-current" aria-current="page"
+            >Thống kê lớp</span
+          >
+        </nav>
+        <div class="page-header">
+          <div>
+            <h1 id="page-heading" class="page-title">
+              Thống kê kết quả lớp 12A1
+            </h1>
+            <p class="page-subtitle">
+              Theo dõi sĩ số, điểm trung bình, tỉ lệ hoàn thành, thống kê theo
+              dạng bài và học sinh cần ôn tập bổ sung.
+            </p>
+          </div>
+          <a href="./exam-manager.html" class="btn btn-primary"
+            >Giao đề ôn tập mới</a
+          >
+        </div>
+      </section>
+
+      <!-- 3 Trạng thái hệ thống theo chuẩn style.css -->
+      <section
+        class="state-grid is-hidden"
+        id="stats-system-states"
+        aria-label="Các trạng thái giao diện"
+      >
+        <article
+          class="state-card state-card--loading"
+          aria-label="Trạng thái đang tải"
+        >
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text--short"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </article>
+        <article
+          class="state-card state-card--empty"
+          aria-label="Trạng thái chưa có dữ liệu"
+        >
+          <h2 class="state-title">Chưa có dữ liệu điểm của lớp</h2>
+          <p class="state-desc">
+            Học sinh chưa hoàn thành bài luyện nào. Hãy giao đề luyện để bắt đầu
+            tổng hợp thống kê.
+          </p>
+          <a href="./exam-manager.html" class="btn btn-primary btn-sm"
+            >Giao đề luyện</a
+          >
+        </article>
+        <article
+          class="state-card state-card--error"
+          role="alert"
+          aria-label="Trạng thái báo lỗi"
+        >
+          <h2 class="state-title">Không thể tải báo cáo thống kê</h2>
+          <p class="state-desc">
+            Đã xảy ra lỗi khi tổng hợp điểm số lớp học. Vui lòng thử lại.
+          </p>
+          <button type="button" class="btn btn-danger-solid btn-sm">
+            Thử lại
+          </button>
+        </article>
+      </section>
+
+      <!-- 4 Thẻ KPI tổng quan (dùng .kpi-grid--4 của style.css) -->
+      <section
+        class="kpi-grid kpi-grid--4"
+        aria-label="Chỉ số tổng quan lớp học"
+      >
+        <article class="kpi-card">
+          <span class="kpi-value kpi-value--primary">42</span>
+          <span class="kpi-label">Sĩ số lớp</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-value kpi-value--success">7.4</span>
+          <span class="kpi-label">Điểm trung bình</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-value kpi-value--secondary">85%</span>
+          <span class="kpi-label">Tỉ lệ hoàn thành đề</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-value kpi-value--danger">Oxyz</span>
+          <span class="kpi-label">Dạng bài sai nhiều nhất</span>
+        </article>
+      </section>
+
+      <!-- Phổ điểm & Tỉ lệ làm đúng theo từng dạng bài -->
+      <section
+        class="teacher-split-even"
+        aria-label="Phổ điểm và thống kê dạng bài"
+      >
+        <article class="card" aria-labelledby="score-dist-heading">
+          <div class="card-header">
+            <h2 id="score-dist-heading" class="card-title">
+              Phân bố phổ điểm (thang 10)
+            </h2>
+            <span class="badge badge-primary">42 học sinh</span>
+          </div>
+          <div class="teacher-bar-list">
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Dưới trung bình (0 – &lt;5.0)</span>
+                <strong>6 HS (15%)</strong>
+              </div>
+              <div class="teacher-bar-track">
+                <div
+                  class="teacher-bar-fill teacher-bar-fill--danger teacher-w-15"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Trung bình (5.0 – &lt;7.0)</span>
+                <strong>10 HS (25%)</strong>
+              </div>
+              <div class="teacher-bar-track">
+                <div
+                  class="teacher-bar-fill teacher-bar-fill--warning teacher-w-25"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Khá (7.0 – &lt;8.5)</span>
+                <strong>15 HS (35%)</strong>
+              </div>
+              <div class="teacher-bar-track">
+                <div class="teacher-bar-fill teacher-w-35"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Giỏi (8.5 – 10)</span>
+                <strong>11 HS (25%)</strong>
+              </div>
+              <div class="teacher-bar-track">
+                <div
+                  class="teacher-bar-fill teacher-bar-fill--success teacher-w-25"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="dang-accuracy-heading">
+          <div class="card-header">
+            <h2 id="dang-accuracy-heading" class="card-title">
+              Tỉ lệ làm đúng theo từng dạng bài
+            </h2>
+            <span class="badge badge-secondary">Toán THPT</span>
+          </div>
+          <div class="teacher-bar-list">
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Tìm cực trị hàm số</span>
+                <span class="badge badge-success">85% đúng</span>
+              </div>
+              <div class="teacher-bar-track">
+                <div
+                  class="teacher-bar-fill teacher-bar-fill--success teacher-w-85"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Đường tiệm cận</span>
+                <span class="badge badge-primary">75% đúng</span>
+              </div>
+              <div class="teacher-bar-track">
+                <div class="teacher-bar-fill teacher-w-75"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Thể tích khối nón / chóp</span>
+                <span class="badge badge-warning">60% đúng</span>
+              </div>
+              <div class="teacher-bar-track">
+                <div
+                  class="teacher-bar-fill teacher-bar-fill--warning teacher-w-60"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span>Tọa độ không gian Oxyz</span>
+                <span class="badge badge-danger">45% đúng</span>
+              </div>
+              <div class="teacher-bar-track">
+                <div
+                  class="teacher-bar-fill teacher-bar-fill--danger teacher-w-45"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Danh sách học sinh cần ôn tập bổ sung -->
+      <section class="card" aria-labelledby="weak-students-heading">
+        <div class="card-header">
+          <h2 id="weak-students-heading" class="card-title">
+            Danh sách học sinh cần ôn tập bổ sung
+          </h2>
+          <span class="badge badge-danger">3 học sinh cần lưu ý</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Học sinh</th>
+                <th>Điểm TB gần nhất</th>
+                <th>Chuyên đề yếu</th>
+                <th>Mức cảnh báo</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lê Hoàng Nam</strong></td>
+                <td><strong>4.4 / 10</strong></td>
+                <td>Khảo sát hàm số (Tính đơn điệu)</td>
+                <td><span class="badge badge-danger">Cần kèm gấp</span></td>
+                <td>
+                  <a href="./exam-manager.html" class="btn btn-primary btn-sm"
+                    >Giao bài ôn tập</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phạm Thu Trang</strong></td>
+                <td><strong>4.8 / 10</strong></td>
+                <td>Tọa độ không gian Oxyz</td>
+                <td><span class="badge badge-danger">Cần kèm gấp</span></td>
+                <td>
+                  <a href="./exam-manager.html" class="btn btn-primary btn-sm"
+                    >Giao bài ôn tập</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Hoàng Trần Phương</strong></td>
+                <td><strong>6.7 / 10</strong></td>
+                <td>Thể tích khối đa diện &amp; Oxyz</td>
+                <td><span class="badge badge-warning">Cần củng cố</span></td>
+                <td>
+                  <a href="./exam-manager.html" class="btn btn-outline btn-sm"
+                    >Giao bài ôn tập</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="teacher-footer">
+      <div class="container flex items-center justify-between flex-wrap gap-3">
+        <p>
+          © 2026 MathViz THPT — Bài tập lớn CSE122. Phân hệ Giảng viên (SV2).
+        </p>
+        <div class="flex gap-4">
+          <a href="../index.html">Trang chủ</a>
+          <a href="./topics.html">Chuyên đề</a>
+          <a href="./formula-sheet.html">Bảng công thức</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
