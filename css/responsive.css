@@ -1,0 +1,228 @@
+/* ==========================================================================
+   MathViz THPT — Responsive Design Rules (css/responsive.css)
+   Breakpoints:
+   - Desktop:  >= 1024px (default in style.css)
+   - Tablet:   768px – 1023px
+   - Mobile:   <= 767px
+   - Small:    <= 480px
+   ========================================================================== */
+
+/* 1. Tablet Breakpoint (<= 1023px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 220px;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .main-content {
+    padding: var(--space-6);
+    gap: var(--space-5);
+  }
+
+  .kpi-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .state-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .list-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .list-row-title {
+    flex: 1 1 100%;
+  }
+
+  .list-row-meta {
+    flex: 1 1 auto;
+  }
+}
+
+/* 2. Mobile Breakpoint (<= 767px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* App Shell & Slide-over Sidebar */
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    height: 60px;
+    padding: 0 var(--space-4);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 45;
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 55;
+    width: 260px;
+    max-width: 82vw;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-md);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(15, 23, 42, 0.4);
+  }
+
+  /* Topbar for Guest / Student / Shared Pages */
+  .topbar-inner {
+    padding: 0 var(--space-4);
+  }
+
+  .topbar-nav {
+    display: none;
+  }
+
+  /* Main Content & Headers */
+  .main-content {
+    padding: var(--space-5) var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .page-header .btn {
+    width: 100%;
+  }
+
+  .page-title {
+    font-size: var(--text-xl);
+  }
+
+  /* Grids & Panels */
+  .kpi-grid,
+  .kpi-grid--4,
+  .state-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .list-panel,
+  .card {
+    padding: var(--space-4);
+  }
+
+  .list-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .list-row-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-group {
+    width: 100%;
+  }
+
+  .toolbar-group .form-control,
+  .toolbar-group .form-select {
+    flex: 1 1 100%;
+  }
+
+  /* Auth & Error Pages */
+  .centered-main {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .auth-card,
+  .error-card {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .auth-title {
+    font-size: var(--text-2xl);
+  }
+
+  .error-title {
+    font-size: var(--text-xl);
+  }
+
+  .error-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .error-actions .btn {
+    width: 100%;
+  }
+
+  /* Toast */
+  .toast-container {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
+
+/* 3. Small Mobile Breakpoint (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .auth-card,
+  .error-card {
+    padding: var(--space-5);
+    gap: 14px;
+  }
+
+  .error-code {
+    font-size: 3.5rem;
+  }
+
+  .btn {
+    padding: 10px 14px;
+  }
+}
