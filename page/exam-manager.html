@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Đề thi &amp; Nhận xét bài làm — MathViz THPT</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <header class="mobile-topbar">
+      <a class="brand-logo" href="../index.html">MathViz THPT</a>
+      <button
+        type="button"
+        class="menu-toggle-btn"
+        aria-label="Mở menu điều hướng"
+        aria-controls="teacher-sidebar"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="app-layout">
+      <aside
+        id="teacher-sidebar"
+        class="sidebar"
+        aria-label="Menu điều hướng Giảng viên"
+      >
+        <div class="sidebar-header">
+          <a class="brand-logo" href="../index.html">MathViz THPT</a>
+          <span class="badge badge-secondary">Giáo viên</span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Điều hướng Giảng viên">
+          <a class="sidebar-link" href="./lesson-editor.html">Soạn bài giảng</a>
+          <a class="sidebar-link" href="./question-bank.html"
+            >Ngân hàng câu hỏi</a
+          >
+          <a
+            class="sidebar-link active"
+            href="./exam-manager.html"
+            aria-current="page"
+            >Quản lý đề &amp; chấm</a
+          >
+          <a class="sidebar-link" href="./class-stats.html">Thống kê lớp</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="page-header">
+          <h1 id="page-heading" class="page-title">
+            Quản lý Đề thi &amp; Nhận xét bài làm
+          </h1>
+          <button
+            type="button"
+            class="btn btn-primary"
+            aria-controls="exam-create-modal"
+          >
+            + Tạo đề mới
+          </button>
+        </header>
+
+        <section class="kpi-grid" aria-label="Thống kê đề thi và bài nộp">
+          <article class="kpi-card">
+            <span class="kpi-value kpi-value--success">8</span>
+            <span class="kpi-label">Đề đang mở</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-value kpi-value--primary">142</span>
+            <span class="kpi-label">Bài học sinh nộp</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-value kpi-value--warning">12</span>
+            <span class="kpi-label">Chờ nhận xét</span>
+          </article>
+        </section>
+
+        <section class="list-panel" aria-labelledby="exam-list-heading">
+          <h2 id="exam-list-heading" class="card-title">
+            Danh sách đề thi &amp; Bài nộp cần phản hồi
+          </h2>
+          <div class="list-rows">
+            <article class="list-row">
+              <div class="list-row-title">
+                Đề kiểm tra 45p Giải tích 12 — Chương 1
+              </div>
+              <div class="list-row-meta">25 câu • 38/40 học sinh đã nộp</div>
+              <div class="list-row-actions">
+                <span class="badge badge-success">Đang mở</span>
+              </div>
+            </article>
+            <article class="list-row">
+              <div class="list-row-title">Đề thi thử THPT Quốc Gia số 02</div>
+              <div class="list-row-meta">50 câu • 90 phút • Đang rà soát</div>
+              <div class="list-row-actions">
+                <span class="badge badge-primary">Bản nháp</span>
+              </div>
+            </article>
+            <article class="list-row">
+              <div class="list-row-title">
+                Bài nộp: Nguyễn Văn An (5.2 điểm)
+              </div>
+              <div class="list-row-meta">Chờ giáo viên nhập nhận xét</div>
+              <div class="list-row-actions">
+                <span class="badge badge-warning">Chờ chấm</span>
+              </div>
+            </article>
+            <article class="list-row">
+              <div class="list-row-title">
+                Đề ôn tập giữa kỳ (Phiên bản cũ)
+              </div>
+              <div class="list-row-meta">Đã hủy do cập nhật ma trận mới</div>
+              <div class="list-row-actions">
+                <span class="badge badge-danger">Đã hủy</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="state-grid is-hidden"
+          id="exam-system-states"
+          aria-label="Các trạng thái giao diện"
+        >
+          <article
+            class="state-card state-card--loading"
+            aria-label="Trạng thái đang tải"
+          >
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-text"></div>
+            <div class="skeleton skeleton-text--short"></div>
+            <div class="skeleton skeleton-btn"></div>
+          </article>
+          <article
+            class="state-card state-card--empty"
+            aria-label="Trạng thái danh sách rỗng"
+          >
+            <h2 class="state-title">Chưa có đề luyện hoặc bài nộp</h2>
+            <p class="state-desc">
+              Hãy tạo đề luyện đầu tiên từ ngân hàng câu hỏi để giao cho học
+              sinh.
+            </p>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              aria-controls="exam-create-modal"
+            >
+              + Tạo đề mới
+            </button>
+          </article>
+          <article
+            class="state-card state-card--error"
+            role="alert"
+            aria-label="Trạng thái báo lỗi"
+          >
+            <h2 class="state-title">Không thể tải dữ liệu đề thi</h2>
+            <p class="state-desc">
+              Đã xảy ra sự cố khi đọc danh sách đề và bài nộp. Vui lòng thử lại.
+            </p>
+            <button type="button" class="btn btn-danger-solid btn-sm">
+              Thử lại
+            </button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div
+      class="modal-backdrop"
+      id="exam-create-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exam-form-heading"
+    >
+      <div class="modal">
+        <div class="card-header">
+          <h2 id="exam-form-heading" class="card-title">
+            Tạo đề thi &amp; Nhận xét bài nộp
+          </h2>
+          <button type="button" class="btn btn-outline btn-sm">Đóng</button>
+        </div>
+
+        <form id="exam-create-form" class="form-stack" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="exam-title"
+              >Tên đề luyện / đề thi</label
+            >
+            <input
+              type="text"
+              id="exam-title"
+              class="form-control"
+              placeholder="VD: Đề kiểm tra 45p Giải tích 12 — Chương 1"
+              required
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="exam-topic">Chuyên đề</label>
+              <select id="exam-topic" class="form-select">
+                <option value="1">Khảo sát hàm số</option>
+                <option value="2">Mũ &amp; Logarit</option>
+                <option value="3">Nguyên hàm &amp; Tích phân</option>
+                <option value="4">Hình học không gian</option>
+                <option value="0">Tổng hợp toàn chương trình</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exam-duration"
+                >Thời gian làm bài (phút)</label
+              >
+              <input
+                type="number"
+                id="exam-duration"
+                class="form-control"
+                min="5"
+                value="45"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exam-feedback"
+              >Nhận xét phản hồi học sinh</label
+            >
+            <textarea
+              id="exam-feedback"
+              class="form-textarea"
+              rows="3"
+              placeholder="Nhập nhận xét hướng dẫn ôn tập..."
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="btn btn-primary">
+              Xuất bản đề thi
+            </button>
+            <button type="reset" class="btn btn-outline">Làm mới</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
