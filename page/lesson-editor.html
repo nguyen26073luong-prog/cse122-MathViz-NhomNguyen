@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soạn bài giảng &amp; Cấu hình Đồ thị tương tác — MathViz THPT</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <header class="mobile-topbar">
+      <a class="brand-logo" href="../index.html">MathViz THPT</a>
+      <button
+        type="button"
+        class="menu-toggle-btn"
+        aria-label="Mở menu điều hướng"
+        aria-controls="teacher-sidebar"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="app-layout">
+      <aside
+        id="teacher-sidebar"
+        class="sidebar"
+        aria-label="Menu điều hướng Giảng viên"
+      >
+        <div class="sidebar-header">
+          <a class="brand-logo" href="../index.html">MathViz THPT</a>
+          <span class="badge badge-secondary">Giáo viên</span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Điều hướng Giảng viên">
+          <a
+            class="sidebar-link active"
+            href="./lesson-editor.html"
+            aria-current="page"
+            >Soạn bài giảng</a
+          >
+          <a class="sidebar-link" href="./question-bank.html"
+            >Ngân hàng câu hỏi</a
+          >
+          <a class="sidebar-link" href="./exam-manager.html"
+            >Quản lý đề &amp; chấm</a
+          >
+          <a class="sidebar-link" href="./class-stats.html">Thống kê lớp</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="page-header">
+          <h1 id="page-heading" class="page-title">
+            Soạn bài giảng &amp; Cấu hình Đồ thị tương tác
+          </h1>
+          <button
+            type="button"
+            class="btn btn-primary"
+            aria-controls="lesson-editor-modal"
+          >
+            + Tạo bài giảng mới
+          </button>
+        </header>
+
+        <section class="kpi-grid" aria-label="Thống kê bài giảng">
+          <article class="kpi-card">
+            <span class="kpi-value kpi-value--success">14</span>
+            <span class="kpi-label">Bài đã xuất bản</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-value kpi-value--primary">3</span>
+            <span class="kpi-label">Bản nháp</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-value text-muted">2</span>
+            <span class="kpi-label">Đã đóng</span>
+          </article>
+        </section>
+
+        <section class="list-panel" aria-labelledby="lesson-list-heading">
+          <h2 id="lesson-list-heading" class="card-title">
+            Danh sách bài giảng gần đây
+          </h2>
+          <div class="list-rows">
+            <article class="list-row">
+              <div class="list-row-title">
+                Bài 1: Tính đơn điệu của hàm số bậc 3
+              </div>
+              <div class="list-row-meta">
+                Đồ thị: <var>y</var> = <var>x</var><sup>3</sup> - 3<var>x</var>
+                | Có mẹo giải nhanh
+              </div>
+              <div class="list-row-actions">
+                <span class="badge badge-success">Xuất bản</span>
+              </div>
+            </article>
+            <article class="list-row">
+              <div class="list-row-title">
+                Bài 2: Cực trị hàm số bậc 3 &amp; trùng phương
+              </div>
+              <div class="list-row-meta">Đồ thị: Bật • Hình 3D: Tắt</div>
+              <div class="list-row-actions">
+                <span class="badge badge-primary">Bản nháp</span>
+              </div>
+            </article>
+            <article class="list-row">
+              <div class="list-row-title">
+                Bài 3: Đường tiệm cận của đồ thị hàm số
+              </div>
+              <div class="list-row-meta">
+                Đồ thị hàm phân thức bậc nhất/nhất
+              </div>
+              <div class="list-row-actions">
+                <span class="badge badge-success">Xuất bản</span>
+              </div>
+            </article>
+            <article class="list-row">
+              <div class="list-row-title">
+                Bài 4: Khối đa diện đều &amp; Thể tích (cũ)
+              </div>
+              <div class="list-row-meta">Đã đóng theo chương trình mới</div>
+              <div class="list-row-actions">
+                <span class="badge badge-warning">Đã đóng</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="state-grid is-hidden"
+          id="lesson-system-states"
+          aria-label="Các trạng thái giao diện"
+        >
+          <article
+            class="state-card state-card--loading"
+            aria-label="Trạng thái đang tải"
+          >
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-text"></div>
+            <div class="skeleton skeleton-text--short"></div>
+            <div class="skeleton skeleton-btn"></div>
+          </article>
+          <article
+            class="state-card state-card--empty"
+            aria-label="Trạng thái danh sách rỗng"
+          >
+            <h2 class="state-title">Chưa có bài giảng phù hợp</h2>
+            <p class="state-desc">
+              Không tìm thấy bài giảng nào theo bộ lọc hiện tại. Hãy xóa bộ lọc
+              hoặc tạo bài mới.
+            </p>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              aria-controls="lesson-editor-modal"
+            >
+              + Tạo bài giảng mới
+            </button>
+          </article>
+          <article
+            class="state-card state-card--error"
+            role="alert"
+            aria-label="Trạng thái báo lỗi"
+          >
+            <h2 class="state-title">Không thể tải danh sách bài giảng</h2>
+            <p class="state-desc">
+              Đã xảy ra lỗi kết nối dữ liệu học liệu. Vui lòng thử lại.
+            </p>
+            <button type="button" class="btn btn-danger-solid btn-sm">
+              Thử lại
+            </button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div
+      class="modal-backdrop"
+      id="lesson-editor-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lesson-form-heading"
+    >
+      <div class="modal">
+        <div class="card-header">
+          <h2 id="lesson-form-heading" class="card-title">
+            Soạn / Chỉnh sửa bài giảng
+          </h2>
+          <button type="button" class="btn btn-outline btn-sm">Đóng</button>
+        </div>
+
+        <form id="lesson-editor-form" class="form-stack" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="lesson-title"
+                >Tiêu đề bài giảng</label
+              >
+              <input
+                type="text"
+                id="lesson-title"
+                class="form-control"
+                value="Bài 1: Tính đơn điệu của hàm số bậc 3"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lesson-topic"
+                >Chuyên đề Toán THPT</label
+              >
+              <select id="lesson-topic" class="form-select">
+                <option value="1" selected>
+                  Ứng dụng đạo hàm &amp; Khảo sát hàm số
+                </option>
+                <option value="2">Hàm số lũy thừa, Mũ &amp; Logarit</option>
+                <option value="3">Nguyên hàm, Tích phân &amp; Ứng dụng</option>
+                <option value="4">Khối đa diện &amp; Hình học không gian</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="lesson-content"
+              >Nội dung lý thuyết &amp; Ký hiệu Toán học</label
+            >
+            <div
+              class="toolbar"
+              role="toolbar"
+              aria-label="Thanh công cụ chèn ký hiệu Toán học"
+            >
+              <div
+                class="toolbar-group"
+                role="group"
+                aria-label="Giải tích và Đại số"
+              >
+                <span class="badge badge-primary">Giải tích &amp; Đại số</span>
+                <button type="button" class="btn btn-outline btn-sm" title="Phân số">a/b</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Căn thức">√</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Lũy thừa">xⁿ</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Chỉ số dưới">xₙ</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Tích phân">∫</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Giới hạn">lim</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Vô cực">∞</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Đạo hàm">y'</button>
+              </div>
+              <div
+                class="toolbar-group"
+                role="group"
+                aria-label="Hình học và Quan hệ"
+              >
+                <span class="badge badge-secondary">Hình học &amp; Quan hệ</span>
+                <button type="button" class="btn btn-outline btn-sm" title="Pi">π</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Vuông góc">⊥</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Song song">∥</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Nhỏ hơn hoặc bằng">≤</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Lớn hơn hoặc bằng">≥</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Khác">≠</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Thuộc">∈</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Tương đương">⇔</button>
+              </div>
+            </div>
+            <textarea
+              id="lesson-content"
+              class="form-textarea"
+              rows="3"
+              required
+            >Cho hàm số y = x³ − 3x. Đạo hàm y' = 3x² − 3 = 0 ⇔ x₁ = −1, x₂ = 1.</textarea>
+          </div>
+
+          <section class="list-row" aria-label="Xem trước công thức trực quan">
+            <p>
+              <strong>Xem trước:</strong> <var>y</var> = <var>x</var><sup>3</sup>
+              − 3<var>x</var> ⇒ <var>y</var>' = 3<var>x</var><sup>2</sup> − 3 =
+              0 ⇔ <var>x</var><sub>1</sub> = −1, <var>x</var><sub>2</sub> = 1.
+            </p>
+          </section>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="btn btn-primary">
+              Xuất bản bài giảng
+            </button>
+            <button type="button" class="btn btn-outline">Lưu nháp</button>
+            <button type="button" class="btn btn-danger">Đóng</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
