@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thi thử toàn đề 90 phút — MathViz THPT</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-logo">MathViz THPT</a>
+      <nav class="topbar-nav" aria-label="Điều hướng học sinh">
+        <a href="topics.html" class="topbar-link">Chuyên đề</a>
+        <a href="lesson-view.html" class="topbar-link">Học bài</a>
+        <a href="quiz-taking.html" class="topbar-link">Luyện đề</a>
+        <a href="mock-exam.html" class="topbar-link active">Thi thử 90p</a>
+        <a href="my-progress.html" class="topbar-link">Tiến độ</a>
+        <a href="formula-sheet.html" class="topbar-link">Công thức</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="examTimer" class="badge badge-danger" style="font-family: var(--font-mono); font-size: 0.9rem;">90:00</span>
+        <button type="button" id="submitExamBtn" class="btn btn-primary btn-sm">Nộp bài thi</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Phòng thi thử THPT Quốc gia — 50 câu / 90 phút</h1>
+        <p class="page-subtitle">Tô đáp án trên phiếu OMR bên phải. Hệ thống sẽ cảnh báo nếu còn câu bỏ trống.</p>
+      </div>
+      <span id="answeredCount" class="badge badge-primary">Đã tô: 0 / 50</span>
+    </div>
+
+    <div id="examResult" class="card is-hidden mb-4" style="background: var(--color-success-soft); border-color: var(--color-success);">
+      <h2 class="card-title" id="examScoreTitle">Điểm quy đổi THPT: 0.0 / 10.0</h2>
+      <p class="text-muted mt-2" id="examScoreMeta"></p>
+    </div>
+
+    <div class="form-row-2" style="grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start;">
+      <section class="card">
+        <h2 class="card-title mb-4">Đề thi minh họa (Trích 3 câu đầu)</h2>
+        <div class="form-stack">
+          <div class="list-row" style="flex-direction: column; align-items: flex-start;"><strong>Câu 1:</strong> Hàm số y = x⁴ - 2x² + 1 có bao nhiêu điểm cực trị? (A. 1 | B. 2 | C. 3 | D. 0)</div>
+          <div class="list-row" style="flex-direction: column; align-items: flex-start;"><strong>Câu 2:</strong> Tập xác định của hàm số y = log₃(x - 2) là? (A. (2; +∞) | B. [2; +∞) | C. ℝ | D. (0; +∞))</div>
+          <div class="list-row" style="flex-direction: column; align-items: flex-start;"><strong>Câu 3:</strong> Nguyên hàm của hàm số f(x) = eˣ là? (A. eˣ + C | B. xeˣ⁻¹ + C | C. ln|x| + C | D. eˣ⁺¹ + C)</div>
+          <p class="text-muted" style="font-size: 0.85rem;">(Các câu 4–50 hiển thị tương tự theo mã đề 101 — bạn có thể tô trực tiếp trên phiếu OMR bên cạnh)</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title mb-4">Phiếu tô đáp án OMR (50 câu)</h2>
+        <div id="omrGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 460px; overflow-y: auto;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var omrGrid = document.getElementById('omrGrid'), answeredBadge = document.getElementById('answeredCount'), selections = {};
+      for (var i = 1; i <= 50; i++) {
+        var row = document.createElement('div');
+        row.className = 'list-row';
+        row.style.padding = '6px 10px';
+        var btns = ['A', 'B', 'C', 'D'].map(function (ch) {
+          return '<button type="button" class="btn btn-outline btn-sm" style="padding: 3px 7px; font-size: 12px;" data-q="' + i + '" data-opt="' + ch + '">' + ch + '</button>';
+        }).join('');
+        row.innerHTML = '<strong style="font-size: 12px; min-width: 24px;">' + i + '</strong><div class="flex" style="gap:4px;">' + btns + '</div>';
+        omrGrid.appendChild(row);
+      }
+
+      omrGrid.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-q]');
+        if (!btn) return;
+        var q = btn.getAttribute('data-q'), opt = btn.getAttribute('data-opt');
+        selections[q] = opt;
+        omrGrid.querySelectorAll('button[data-q="' + q + '"]').forEach(function (b) { b.classList.remove('btn-primary'); b.classList.add('btn-outline'); });
+        btn.classList.remove('btn-outline'); btn.classList.add('btn-primary');
+        answeredBadge.textContent = 'Đã tô: ' + Object.keys(selections).length + ' / 50';
+      });
+
+      document.getElementById('submitExamBtn').addEventListener('click', function () {
+        var count = Object.keys(selections).length;
+        if (count < 50 && !confirm('Bạn mới tô ' + count + '/50 câu (còn ' + (50 - count) + ' câu bỏ trống). Bạn chắc chắn muốn nộp bài?')) return;
+        document.getElementById('examResult').classList.remove('is-hidden');
+        document.getElementById('examScoreTitle').textContent = 'Điểm quy đổi THPT: ' + (count * 0.2).toFixed(1) + ' / 10.0';
+        document.getElementById('examScoreMeta').textContent = 'Số câu đã tô: ' + count + '/50. Hệ thống đã ghi nhận bài thi thử của bạn.';
+      });
+
+      var sec = 90 * 60;
+      setInterval(function () {
+        if (sec <= 0) return;
+        sec--;
+        document.getElementById('examTimer').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
