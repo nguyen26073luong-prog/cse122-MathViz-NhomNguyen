@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập hệ thống — MathViz THPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="centered-page">
+  <main class="centered-main">
+    <section class="auth-card" aria-labelledby="loginHeading">
+      <span class="badge badge-primary">Đăng nhập hệ thống</span>
+      <h1 class="auth-title" id="loginHeading">Chào mừng trở lại MathViz THPT</h1>
+
+      <form class="form-stack" id="loginForm" action="#" method="post" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email hoặc Tên đăng nhập</label>
+          <input
+            class="form-control"
+            type="email"
+            id="loginEmail"
+            name="email"
+            placeholder="minhquan.12a1@thpt.edu.vn"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Mật khẩu</label>
+          <input
+            class="form-control"
+            type="password"
+            id="loginPassword"
+            name="password"
+            placeholder="••••••••••••••••"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <div class="form-links">
+          <a href="forgot-password.html">Quên mật khẩu?</a>
+          <span class="form-links-sep" aria-hidden="true">•</span>
+          <a href="register.html">Đăng ký tài khoản mới</a>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Đăng nhập ngay</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

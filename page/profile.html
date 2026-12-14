@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân — MathViz THPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="centered-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand-logo">MathViz THPT</a>
+      <nav class="topbar-nav" aria-label="Điều hướng chính">
+        <a href="admin-dashboard.html" class="topbar-link">Bảng điều khiển</a>
+        <a href="profile.html" class="topbar-link active" aria-current="page">Hồ sơ cá nhân</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Đăng xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="centered-main">
+    <section class="auth-card" aria-labelledby="profileHeading">
+      <span class="badge badge-success">Hồ sơ cá nhân</span>
+      <h1 class="auth-title" id="profileHeading">Nguyễn Minh Quân — Học sinh 12A1</h1>
+
+      <form class="form-stack" id="profileForm" action="#" method="post" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="profileFullName">Họ và tên hiển thị</label>
+          <input
+            class="form-control"
+            type="text"
+            id="profileFullName"
+            name="fullName"
+            value="Nguyễn Minh Quân"
+            placeholder="Nguyễn Minh Quân"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="profileGrade">Khối lớp</label>
+          <select class="form-select" id="profileGrade" name="grade">
+            <option value="12" selected>Lớp 12</option>
+            <option value="11">Lớp 11</option>
+            <option value="10">Lớp 10</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+          <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+          <a href="admin-dashboard.html" class="btn btn-outline">Quay lại</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

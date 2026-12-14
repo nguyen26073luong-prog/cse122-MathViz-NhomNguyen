@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Hệ thống — MathViz THPT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="mobile-topbar">
+      <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+      <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Mở menu điều hướng" aria-controls="adminSidebar" aria-expanded="false">☰</button>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="adminSidebar" aria-label="Điều hướng Quản trị viên">
+      <div class="sidebar-header">
+        <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+        <span class="badge badge-secondary">Quản trị viên</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu quản trị">
+        <a href="admin-dashboard.html" class="sidebar-link active" aria-current="page">Tổng quan hệ thống</a>
+        <a href="admin-users.html" class="sidebar-link">Quản lý tài khoản</a>
+        <a href="admin-topics.html" class="sidebar-link">Quản lý chuyên đề</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-link">Hồ sơ cá nhân</a>
+        <a href="login.html" class="sidebar-link">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-title">Tổng quan Hệ thống MathViz THPT</h1>
+        <button type="button" class="btn btn-primary" id="btnSystemConfig">Cấu hình hệ thống</button>
+      </header>
+
+      <section class="kpi-grid" aria-label="Thống kê tổng quan hệ thống">
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--primary">1,240</p>
+          <h2 class="kpi-label">Tổng người dùng</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--secondary">45</p>
+          <h2 class="kpi-label">Chuyên đề Toán</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--success">78%</p>
+          <h2 class="kpi-label">Tỷ lệ hoàn thành</h2>
+        </article>
+      </section>
+
+      <section class="list-panel" aria-labelledby="recentActivitiesHeading">
+        <h2 class="card-title" id="recentActivitiesHeading">Hoạt động quản trị gần đây</h2>
+
+        <ul class="list-rows">
+          <li class="list-row">
+            <span class="list-row-title">Tài khoản Giáo viên mới đăng ký</span>
+            <span class="list-row-meta">Cô Phạm Lan Anh — Chờ phê duyệt</span>
+            <div class="list-row-actions">
+              <span class="badge badge-warning">Chờ duyệt</span>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <span class="list-row-title">Cập nhật bộ đề Minh Họa THPT 2026</span>
+            <span class="list-row-meta">Đã đồng bộ 50 câu hỏi mới</span>
+            <div class="list-row-actions">
+              <span class="badge badge-success">Hoàn thành</span>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <span class="list-row-title">Kiểm tra trạng thái lưu trữ dữ liệu</span>
+            <span class="list-row-meta">Không có lỗi phát sinh trong 24h qua</span>
+            <div class="list-row-actions">
+              <span class="badge badge-success">Ổn định</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

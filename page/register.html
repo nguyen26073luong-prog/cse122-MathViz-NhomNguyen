@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản mới — MathViz THPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="centered-page">
+  <main class="centered-main">
+    <section class="auth-card" aria-labelledby="registerHeading">
+      <span class="badge badge-secondary">Tạo tài khoản mới</span>
+      <h1 class="auth-title" id="registerHeading">Đăng ký học Toán cùng MathViz</h1>
+
+      <form class="form-stack" id="registerForm" action="#" method="post" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="registerFullName">Họ và tên</label>
+          <input
+            class="form-control"
+            type="text"
+            id="registerFullName"
+            name="fullName"
+            placeholder="Nguyễn Minh Quân"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="registerEmail">Email</label>
+          <input
+            class="form-control"
+            type="email"
+            id="registerEmail"
+            name="email"
+            placeholder="minhquan.12a1@thpt.edu.vn"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="registerRole">Vai trò &amp; Khối lớp</label>
+          <div class="form-row-2">
+            <select class="form-select" id="registerRole" name="role" aria-label="Vai trò">
+              <option value="student" selected>Học sinh</option>
+              <option value="teacher">Giáo viên (chờ duyệt)</option>
+            </select>
+            <select class="form-select" id="registerGrade" name="grade" aria-label="Khối lớp">
+              <option value="12" selected>Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="registerPassword">Mật khẩu</label>
+          <input
+            class="form-control"
+            type="password"
+            id="registerPassword"
+            name="password"
+            placeholder="••••••••••••••••"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <div class="form-links">
+          <span class="text-muted">Đã có tài khoản?</span>
+          <a href="login.html">Đăng nhập ngay</a>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
