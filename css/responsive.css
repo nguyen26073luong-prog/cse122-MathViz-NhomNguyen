@@ -1,3 +1,17 @@
+<<<<<<< HEAD
+=======
+/* ==========================================================================
+   MathViz THPT — Responsive Design Rules (css/responsive.css)
+   Breakpoints:
+   - Desktop:  >= 1024px (default in style.css)
+   - Tablet:   768px – 1023px
+   - Mobile:   <= 767px
+   - Small:    <= 480px
+   ========================================================================== */
+
+/* 1. Tablet Breakpoint (<= 1023px)
+   -------------------------------------------------------------------------- */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
 @media (max-width: 1023px) {
   .sidebar {
     width: 220px;
@@ -31,8 +45,15 @@
   }
 }
 
+<<<<<<< HEAD
 
 @media (max-width: 767px) {
+=======
+/* 2. Mobile Breakpoint (<= 767px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* App Shell & Slide-over Sidebar */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
   .app-layout {
     flex-direction: column;
   }
@@ -91,6 +112,10 @@
     background-color: rgba(15, 23, 42, 0.4);
   }
 
+<<<<<<< HEAD
+=======
+  /* Topbar for Guest / Student / Shared Pages */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
   .topbar-inner {
     padding: 0 var(--space-4);
   }
@@ -99,6 +124,10 @@
     display: none;
   }
 
+<<<<<<< HEAD
+=======
+  /* Main Content & Headers */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
   .main-content {
     padding: var(--space-5) var(--space-4);
     gap: var(--space-4);
@@ -118,6 +147,10 @@
     font-size: var(--text-xl);
   }
 
+<<<<<<< HEAD
+=======
+  /* Grids & Panels */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
   .kpi-grid,
   .kpi-grid--4,
   .state-grid,
@@ -142,6 +175,10 @@
     flex-wrap: wrap;
   }
 
+<<<<<<< HEAD
+=======
+  /* Toolbar */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
   .toolbar {
     flex-direction: column;
     align-items: stretch;
@@ -156,6 +193,10 @@
     flex: 1 1 100%;
   }
 
+<<<<<<< HEAD
+=======
+  /* Auth & Error Pages */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
   .centered-main {
     padding: var(--space-6) var(--space-4);
   }
@@ -183,6 +224,10 @@
     width: 100%;
   }
 
+<<<<<<< HEAD
+=======
+  /* Toast */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
   .toast-container {
     left: var(--space-4);
     right: var(--space-4);
@@ -190,6 +235,11 @@
   }
 }
 
+<<<<<<< HEAD
+=======
+/* 3. Small Mobile Breakpoint (<= 480px)
+   -------------------------------------------------------------------------- */
+>>>>>>> 5f0f389d5f049374600f1e82eaf0b199536de9b6
 @media (max-width: 480px) {
   .auth-card,
   .error-card {
