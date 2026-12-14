@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Chuyên đề &amp; Thứ tự bài giảng — MathViz THPT Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="mobile-topbar">
+      <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+      <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Mở menu điều hướng" aria-controls="adminSidebar" aria-expanded="false">☰</button>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="adminSidebar" aria-label="Điều hướng Quản trị viên">
+      <div class="sidebar-header">
+        <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+        <span class="badge badge-secondary">Quản trị viên</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu quản trị">
+        <a href="admin-dashboard.html" class="sidebar-link">Tổng quan hệ thống</a>
+        <a href="admin-users.html" class="sidebar-link">Quản lý tài khoản</a>
+        <a href="admin-topics.html" class="sidebar-link active" aria-current="page">Quản lý chuyên đề</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-link">Hồ sơ cá nhân</a>
+        <a href="login.html" class="sidebar-link">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-title">Quản lý Chuyên đề &amp; Thứ tự bài giảng</h1>
+        <button type="button" class="btn btn-primary" id="btnAddTopic">+ Thêm chuyên đề</button>
+      </header>
+
+      <section class="kpi-grid" aria-label="Thống kê chuyên đề theo khối lớp">
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--primary">18</p>
+          <h2 class="kpi-label">Chuyên đề Lớp 12</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--secondary">15</p>
+          <h2 class="kpi-label">Chuyên đề Lớp 11</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--success">12</p>
+          <h2 class="kpi-label">Chuyên đề Lớp 10</h2>
+        </article>
+      </section>
+
+      <section class="list-panel" aria-labelledby="topicListHeading">
+        <h2 class="card-title" id="topicListHeading">Danh mục chuyên đề toàn trường</h2>
+
+        <ul class="list-rows">
+          <li class="list-row">
+            <span class="list-row-title">#1 Khảo sát sự biến thiên và vẽ đồ thị hàm số</span>
+            <span class="list-row-meta">Lớp 12 • Giải tích • 12 bài giảng</span>
+            <div class="list-row-actions">
+              <span class="badge badge-success">Đang mở</span>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <span class="list-row-title">#2 Hàm số Lũy thừa, Mũ và Logarit</span>
+            <span class="list-row-meta">Lớp 12 • Giải tích • 10 bài giảng</span>
+            <div class="list-row-actions">
+              <span class="badge badge-success">Đang mở</span>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <span class="list-row-title">#9 Số phức (Chương trình cũ)</span>
+            <span class="list-row-meta">Đã hủy khỏi lộ trình SGK mới</span>
+            <div class="list-row-actions">
+              <span class="badge badge-danger">Đã hủy</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
