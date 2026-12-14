@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điểm &amp; Tiến độ — MathViz THPT</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-logo">MathViz THPT</a>
+      <nav class="topbar-nav" aria-label="Điều hướng học sinh">
+        <a href="topics.html" class="topbar-link">Chuyên đề</a>
+        <a href="lesson-view.html" class="topbar-link">Học bài</a>
+        <a href="quiz-taking.html" class="topbar-link">Luyện đề</a>
+        <a href="mock-exam.html" class="topbar-link">Thi thử 90p</a>
+        <a href="my-progress.html" class="topbar-link active">Tiến độ</a>
+        <a href="formula-sheet.html" class="topbar-link">Công thức</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="profile.html" class="btn btn-outline btn-sm">Hồ sơ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Bảng điểm &amp; Tiến độ học tập</h1>
+        <p class="page-subtitle">Theo dõi điểm số các lần làm đề, tỷ lệ đúng theo chuyên đề và gợi ý ôn tập</p>
+      </div>
+      <a href="quiz-taking.html" class="btn btn-primary btn-sm">Làm đề mới</a>
+    </div>
+
+    <section class="kpi-grid kpi-grid--4 mb-4">
+      <div class="kpi-card"><span class="kpi-value kpi-value--primary">8.4</span><span class="kpi-label">Điểm trung bình</span></div>
+      <div class="kpi-card"><span class="kpi-value kpi-value--success">14 / 24</span><span class="kpi-label">Bài giảng đã hoàn thành</span></div>
+      <div class="kpi-card"><span class="kpi-value kpi-value--secondary">82%</span><span class="kpi-label">Tỷ lệ trả lời đúng</span></div>
+      <div class="kpi-card"><span class="kpi-value kpi-value--warning">Hình học 3D</span><span class="kpi-label">Chuyên đề cần ôn thêm</span></div>
+    </section>
+
+    <div class="form-row-2" style="gap: 20px;">
+      <section class="card">
+        <h2 class="card-title mb-4">Biểu đồ điểm số 5 lần làm đề gần nhất</h2>
+        <div style="display: flex; align-items: flex-end; gap: 16px; height: 200px; padding-top: 20px; border-bottom: 1px solid var(--color-border);">
+          <div style="flex:1; text-align:center;"><div style="height: 110px; background: var(--color-primary); border-radius: 6px 6px 0 0;"></div><small class="text-muted">Đề 1 (7.2)</small></div>
+          <div style="flex:1; text-align:center;"><div style="height: 130px; background: var(--color-primary); border-radius: 6px 6px 0 0;"></div><small class="text-muted">Đề 2 (7.8)</small></div>
+          <div style="flex:1; text-align:center;"><div style="height: 125px; background: var(--color-primary); border-radius: 6px 6px 0 0;"></div><small class="text-muted">Đề 3 (7.6)</small></div>
+          <div style="flex:1; text-align:center;"><div style="height: 150px; background: var(--color-secondary); border-radius: 6px 6px 0 0;"></div><small class="text-muted">Đề 4 (8.6)</small></div>
+          <div style="flex:1; text-align:center;"><div style="height: 165px; background: var(--color-success); border-radius: 6px 6px 0 0;"></div><small class="text-muted">Đề 5 (9.0)</small></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title mb-4">Tỷ lệ đúng theo chuyên đề</h2>
+        <div class="list-rows">
+          <div class="list-row"><div class="list-row-title">Ứng dụng đạo hàm</div><div class="list-row-actions"><span class="badge badge-success">90%</span></div></div>
+          <div class="list-row"><div class="list-row-title">Mũ &amp; Logarit</div><div class="list-row-actions"><span class="badge badge-primary">84%</span></div></div>
+          <div class="list-row"><div class="list-row-title">Nguyên hàm &amp; Tích phân</div><div class="list-row-actions"><span class="badge badge-primary">78%</span></div></div>
+          <div class="list-row"><div class="list-row-title">Khối đa diện &amp; Thể tích 3D</div><div class="list-row-actions"><span class="badge badge-warning">62%</span><a href="lesson-view.html" class="btn btn-secondary btn-sm">Ôn ngay</a></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+

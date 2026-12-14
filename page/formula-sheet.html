@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng công thức Toán THPT — MathViz THPT</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-logo">MathViz THPT</a>
+      <nav class="topbar-nav" aria-label="Điều hướng học sinh">
+        <a href="topics.html" class="topbar-link">Chuyên đề</a>
+        <a href="lesson-view.html" class="topbar-link">Học bài</a>
+        <a href="quiz-taking.html" class="topbar-link">Luyện đề</a>
+        <a href="mock-exam.html" class="topbar-link">Thi thử 90p</a>
+        <a href="my-progress.html" class="topbar-link">Tiến độ</a>
+        <a href="formula-sheet.html" class="topbar-link active">Công thức</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="pinnedCount" class="badge badge-secondary">Đã ghim: 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Bảng công thức Toán THPT</h1>
+        <p class="page-subtitle">Tìm kiếm nhanh và ghim các công thức hay quên để ôn tập trước giờ thi</p>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="toolbar">
+        <div class="toolbar-group" style="flex: 1; min-width: 220px;">
+          <input type="search" id="formulaSearch" class="form-control" placeholder="Tìm công thức (vd: Đạo hàm, Thể tích, Logarit)...">
+        </div>
+        <div class="toolbar-group">
+          <select id="formulaTopic" class="form-select">
+            <option value="all">Tất cả chuyên đề</option>
+            <option value="Đạo hàm">Đạo hàm</option>
+            <option value="Logarit">Logarit</option>
+            <option value="Hình học 3D">Hình học 3D</option>
+          </select>
+          <label class="flex items-center gap-2" style="font-size: 0.875rem; cursor: pointer;">
+            <input type="checkbox" id="onlyPinnedCheck"> Chỉ hiện đã ghim
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="formulaList" class="list-rows"></div>
+  </main>
+</body>
+</html>
+

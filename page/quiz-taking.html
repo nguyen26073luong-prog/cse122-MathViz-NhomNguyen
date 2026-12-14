@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Làm đề luyện — MathViz THPT</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-logo">MathViz THPT</a>
+      <nav class="topbar-nav" aria-label="Điều hướng học sinh">
+        <a href="topics.html" class="topbar-link">Chuyên đề</a>
+        <a href="lesson-view.html" class="topbar-link">Học bài</a>
+        <a href="quiz-taking.html" class="topbar-link active">Luyện đề</a>
+        <a href="mock-exam.html" class="topbar-link">Thi thử 90p</a>
+        <a href="my-progress.html" class="topbar-link">Tiến độ</a>
+        <a href="formula-sheet.html" class="topbar-link">Công thức</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="timerBadge" class="badge badge-warning" style="font-family: var(--font-mono); font-size: 0.9rem;">15:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Đề luyện nhanh: Đạo hàm &amp; Cực trị (5 câu)</h1>
+        <p class="page-subtitle">Chọn đáp án, nộp bài để chấm tức thì và xem lời giải chi tiết cho câu sai</p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" id="retryWrongBtn" class="btn btn-secondary btn-sm is-hidden">Làm lại câu sai</button>
+        <button type="button" id="submitQuizBtn" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
+      </div>
+    </div>
+
+    <div id="resultBanner" class="card is-hidden mb-4" style="background: var(--color-primary-soft); border-color: #BFDBFE;">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 class="card-title" id="scoreText">Kết quả: 0/5 câu đúng</h2>
+          <p class="text-muted">Xem lại lời giải bên dưới hoặc bấm "Làm lại câu sai".</p>
+        </div>
+        <a href="my-progress.html" class="btn btn-primary btn-sm">Xem bảng tiến độ</a>
+      </div>
+    </div>
+
+    <div id="quizContainer" class="form-stack"></div>
+  </main>
+</body>
+</html>
+

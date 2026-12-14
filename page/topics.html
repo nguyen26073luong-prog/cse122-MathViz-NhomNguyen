@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách chuyên đề — MathViz THPT</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-logo">MathViz THPT</a>
+      <nav class="topbar-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="topbar-link">Trang chủ</a>
+        <a href="topics.html" class="topbar-link active">Chuyên đề</a>
+        <a href="sample-library.html" class="topbar-link">Thư viện đề mẫu</a>
+        <a href="formula-sheet.html" class="topbar-link">Bảng công thức</a>
+        <a href="my-progress.html" class="topbar-link">Tiến độ</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Danh sách chuyên đề Toán THPT</h1>
+        <p class="page-subtitle">Tìm kiếm, lọc theo khối lớp / phân môn và lưu lộ trình học tập của bạn</p>
+      </div>
+      <span id="savedCountBadge" class="badge badge-primary">Đã lưu: 0 chuyên đề</span>
+    </div>
+
+    <div class="card mb-4">
+      <div class="toolbar">
+        <div class="toolbar-group" style="flex: 1; min-width: 220px;">
+          <input type="search" id="searchInput" class="form-control" placeholder="Tìm chuyên đề (vd: Đạo hàm, Hình chóp, Logarit)...">
+        </div>
+        <div class="toolbar-group">
+          <select id="gradeFilter" class="form-select" aria-label="Lọc theo khối lớp">
+            <option value="all">Tất cả khối lớp</option>
+            <option value="12">Lớp 12</option>
+            <option value="11">Lớp 11</option>
+            <option value="10">Lớp 10</option>
+          </select>
+          <select id="branchFilter" class="form-select" aria-label="Lọc theo phân môn">
+            <option value="all">Tất cả phân môn</option>
+            <option value="Giải tích">Giải tích</option>
+            <option value="Hình học">Hình học</option>
+          </select>
+          <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm">Xóa bộ lọc</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="topicsList" class="list-rows"></div>
+
+    <div id="emptyState" class="state-card state-card--empty is-hidden mt-4">
+      <h3 class="state-title">Không tìm thấy chuyên đề phù hợp</h3>
+      <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc khối lớp và phân môn.</p>
+      <button type="button" id="emptyResetBtn" class="btn btn-primary btn-sm">Xóa bộ lọc</button>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <!-- TODO: Bổ sung script render danh sách chuyên đề, bộ lọc và lưu trạng thái khi học tới phần JavaScript -->
+</body>
+</html>
