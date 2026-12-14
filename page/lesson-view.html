@@ -104,59 +104,6 @@
   </main>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
-  <script src="../js/math-viz.js"></script>
-  <script>
-    (function () {
-      var aSlider = document.getElementById('a2dSlider');
-      var bSlider = document.getElementById('b2dSlider');
-      var yawSlider = document.getElementById('yawSlider');
-      var pitchSlider = document.getElementById('pitchSlider');
-      var shapeSelect = document.getElementById('shape3dSelect');
-      var markBtn = document.getElementById('markDoneBtn');
-
-      function render2D() {
-        var a = parseFloat(aSlider.value), b = parseFloat(bSlider.value);
-        document.getElementById('a2dVal').textContent = a;
-        document.getElementById('b2dVal').textContent = b;
-        var signB = b >= 0 ? '+ ' + b + 'x' : '- ' + Math.abs(b) + 'x';
-        document.getElementById('fn2dLabel').textContent = 'y = ' + a + 'x³ ' + signB;
-        MathVizEngine.drawGraph2D('lesson2dCanvas', {
-          fn: function (x) { return a * x * x * x + b * x; },
-          xMin: -4, xMax: 4, yMin: -5, yMax: 5
-        });
-      }
-
-      function render3D() {
-        MathVizEngine.drawShape3D('lesson3dCanvas', {
-          shape: shapeSelect.value,
-          yaw: parseFloat(yawSlider.value),
-          pitch: parseFloat(pitchSlider.value)
-        });
-      }
-
-      aSlider.addEventListener('input', render2D);
-      bSlider.addEventListener('input', render2D);
-      yawSlider.addEventListener('input', render3D);
-      pitchSlider.addEventListener('input', render3D);
-      shapeSelect.addEventListener('change', render3D);
-      window.addEventListener('resize', function () { render2D(); render3D(); });
-
-      markBtn.addEventListener('click', function () {
-        localStorage.setItem('mathviz_lesson_done', 'true');
-        markBtn.textContent = 'Đã hoàn thành ✓';
-        markBtn.classList.remove('btn-primary');
-        markBtn.classList.add('btn-secondary');
-        var t = document.createElement('div');
-        t.className = 'toast';
-        t.textContent = 'Đã lưu trạng thái hoàn thành bài học!';
-        document.getElementById('toastContainer').appendChild(t);
-        setTimeout(function () { t.remove(); }, 2200);
-      });
-
-      render2D();
-      render3D();
-    })();
-  </script>
 </body>
 </html>
+

@@ -111,33 +111,6 @@
       </div>
     </section>
   </main>
-
-  <script src="../js/math-viz.js"></script>
-  <script>
-    (function () {
-      var sliderA = document.getElementById('sliderA');
-      var sliderM = document.getElementById('sliderM');
-      var valA = document.getElementById('valA');
-      var valM = document.getElementById('valM');
-      var label = document.getElementById('heroFnLabel');
-
-      function render() {
-        var a = parseFloat(sliderA.value);
-        var m = parseFloat(sliderM.value);
-        valA.textContent = a;
-        valM.textContent = m;
-        var signM = m >= 0 ? '+ ' + m : '- ' + Math.abs(m);
-        label.textContent = 'y = ' + a + 'x³ - 3x ' + signM;
-        MathVizEngine.drawGraph2D('heroGraph', {
-          fn: function (x) { return a * x * x * x - 3 * x + m; },
-          xMin: -4, xMax: 4, yMin: -5, yMax: 5, color: '#2563EB'
-        });
-      }
-      sliderA.addEventListener('input', render);
-      sliderM.addEventListener('input', render);
-      window.addEventListener('resize', render);
-      render();
-    })();
-  </script>
 </body>
 </html>
+

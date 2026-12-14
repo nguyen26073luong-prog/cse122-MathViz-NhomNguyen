@@ -54,54 +54,6 @@
 
     <div id="formulaList" class="list-rows"></div>
   </main>
-
-  <script>
-    (function () {
-      var formulas = [
-        { id: 'f1', topic: 'Đạo hàm', name: 'Đạo hàm hàm hợp ln(u)', expr: "(ln u)' = u' / u  (u > 0)" },
-        { id: 'f2', topic: 'Đạo hàm', name: 'Đạo hàm hàm mũ a^u', expr: "(a^u)' = u' · a^u · ln(a)" },
-        { id: 'f3', topic: 'Logarit', name: 'Đổi cơ số Logarit', expr: 'log_a(b) = log_c(b) / log_c(a)' },
-        { id: 'f4', topic: 'Hình học 3D', name: 'Thể tích khối chóp', expr: 'V = (1/3) · S_đáy · h' },
-        { id: 'f5', topic: 'Hình học 3D', name: 'Thể tích khối cầu', expr: 'V = (4/3) · π · R³' }
-      ];
-
-      var pinned = JSON.parse(localStorage.getItem('mathviz_pinned_formulas') || '[]');
-      var listEl = document.getElementById('formulaList'), searchEl = document.getElementById('formulaSearch'), topicEl = document.getElementById('formulaTopic'), onlyPinnedEl = document.getElementById('onlyPinnedCheck'), countEl = document.getElementById('pinnedCount');
-
-      function render() {
-        var q = searchEl.value.trim().toLowerCase(), t = topicEl.value, onlyPin = onlyPinnedEl.checked;
-        countEl.textContent = 'Đã ghim: ' + pinned.length;
-        var filtered = formulas.filter(function (f) {
-          return (!q || f.name.toLowerCase().indexOf(q) !== -1 || f.expr.toLowerCase().indexOf(q) !== -1) &&
-                 (t === 'all' || f.topic === t) &&
-                 (!onlyPin || pinned.indexOf(f.id) !== -1);
-        });
-        listEl.innerHTML = '';
-        filtered.forEach(function (f) {
-          var isPin = pinned.indexOf(f.id) !== -1;
-          var row = document.createElement('div');
-          row.className = 'list-row card';
-          row.innerHTML = '<div class="list-row-title">' + f.name + ' <span class="badge badge-primary" style="margin-left:6px;">' + f.topic + '</span></div>' +
-            '<div class="list-row-meta" style="font-family: var(--font-mono); color: var(--color-text-main); font-weight: 600;">' + f.expr + '</div>' +
-            '<div class="list-row-actions"><button type="button" class="btn btn-sm ' + (isPin ? 'btn-secondary' : 'btn-outline') + '" data-pin="' + f.id + '">' + (isPin ? 'Đã ghim ★' : 'Ghim ☆') + '</button></div>';
-          listEl.appendChild(row);
-        });
-      }
-
-      listEl.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-pin]');
-        if (!btn) return;
-        var id = btn.getAttribute('data-pin'), idx = pinned.indexOf(id);
-        if (idx === -1) pinned.push(id); else pinned.splice(idx, 1);
-        localStorage.setItem('mathviz_pinned_formulas', JSON.stringify(pinned));
-        render();
-      });
-
-      searchEl.addEventListener('input', render);
-      topicEl.addEventListener('change', render);
-      onlyPinnedEl.addEventListener('change', render);
-      render();
-    })();
-  </script>
 </body>
 </html>
+

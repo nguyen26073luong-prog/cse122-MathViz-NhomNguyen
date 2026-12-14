@@ -57,46 +57,6 @@
       </section>
     </div>
   </main>
-
-  <script>
-    (function () {
-      var omrGrid = document.getElementById('omrGrid'), answeredBadge = document.getElementById('answeredCount'), selections = {};
-      for (var i = 1; i <= 50; i++) {
-        var row = document.createElement('div');
-        row.className = 'list-row';
-        row.style.padding = '6px 10px';
-        var btns = ['A', 'B', 'C', 'D'].map(function (ch) {
-          return '<button type="button" class="btn btn-outline btn-sm" style="padding: 3px 7px; font-size: 12px;" data-q="' + i + '" data-opt="' + ch + '">' + ch + '</button>';
-        }).join('');
-        row.innerHTML = '<strong style="font-size: 12px; min-width: 24px;">' + i + '</strong><div class="flex" style="gap:4px;">' + btns + '</div>';
-        omrGrid.appendChild(row);
-      }
-
-      omrGrid.addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-q]');
-        if (!btn) return;
-        var q = btn.getAttribute('data-q'), opt = btn.getAttribute('data-opt');
-        selections[q] = opt;
-        omrGrid.querySelectorAll('button[data-q="' + q + '"]').forEach(function (b) { b.classList.remove('btn-primary'); b.classList.add('btn-outline'); });
-        btn.classList.remove('btn-outline'); btn.classList.add('btn-primary');
-        answeredBadge.textContent = 'Đã tô: ' + Object.keys(selections).length + ' / 50';
-      });
-
-      document.getElementById('submitExamBtn').addEventListener('click', function () {
-        var count = Object.keys(selections).length;
-        if (count < 50 && !confirm('Bạn mới tô ' + count + '/50 câu (còn ' + (50 - count) + ' câu bỏ trống). Bạn chắc chắn muốn nộp bài?')) return;
-        document.getElementById('examResult').classList.remove('is-hidden');
-        document.getElementById('examScoreTitle').textContent = 'Điểm quy đổi THPT: ' + (count * 0.2).toFixed(1) + ' / 10.0';
-        document.getElementById('examScoreMeta').textContent = 'Số câu đã tô: ' + count + '/50. Hệ thống đã ghi nhận bài thi thử của bạn.';
-      });
-
-      var sec = 90 * 60;
-      setInterval(function () {
-        if (sec <= 0) return;
-        sec--;
-        document.getElementById('examTimer').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
-      }, 1000);
-    })();
-  </script>
 </body>
 </html>
+
