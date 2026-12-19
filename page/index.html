@@ -1,22 +1,26 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MathViz THPT — Học Toán Trực Quan 2D/3D</title>
+  <title>MathViz THPT — Trang chủ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-logo">MathViz THPT</a>
+    <div class="topbar-inner" style="flex-wrap: wrap; gap: 10px;">
+      <a href="index.html" class="brand-logo">
+        <span style="display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;padding:4px 9px;border-radius:8px;font-size:15px;">∑</span>
+        <span>MathViz THPT</span>
+      </a>
       <nav class="topbar-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="topbar-link active">Trang chủ</a>
+        <a href="index.html" class="topbar-link active" aria-current="page">Trang chủ</a>
         <a href="topics.html" class="topbar-link">Chuyên đề</a>
         <a href="sample-library.html" class="topbar-link">Thư viện đề mẫu</a>
-        <a href="formula-sheet.html" class="topbar-link">Bảng công thức</a>
-        <a href="lesson-view.html" class="topbar-link">Học thử</a>
       </nav>
       <div class="topbar-actions">
         <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập</a>
@@ -26,92 +30,100 @@
   </header>
 
   <main class="container" style="padding-top: 32px; padding-bottom: 48px;">
-    <section class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: center; padding: 32px;">
-      <div style="display: flex; flex-direction: column; gap: 16px;">
-        <span class="badge badge-primary" style="width: fit-content;">Nền tảng học Toán THPT trực quan</span>
-        <h1 style="font-size: 2rem; line-height: 1.25;">Hiểu bản chất Toán THPT qua Đồ thị 2D &amp; Hình học 3D</h1>
-        <p class="text-muted">Kéo thanh trượt tham số để quan sát sự biến thiên của đồ thị hàm số, luyện đề thi thử 50 câu chuẩn cấu trúc Bộ GD&amp;ĐT và ghi nhớ mẹo tránh bẫy.</p>
+    <section class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px; align-items: center; padding: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; min-width: 0;">
+        <span class="badge badge-secondary">Nền tảng ôn thi Toán THPT trực quan</span>
+        <h1 style="font-size: 2.15rem; line-height: 1.25; font-weight: 700;">Học Toán THPT qua Đồ thị động &amp; Luyện đề thông minh</h1>
+        <p class="text-muted" style="font-size: 0.9375rem;">
+          Khám phá hàm số bằng đồ thị tương tác, mô phỏng hình học không gian 3D, mẹo giải nhanh tránh bẫy và phòng thi thử đếm giờ chuẩn Bộ GD&amp;ĐT.
+        </p>
         <div class="flex flex-wrap gap-3 mt-2">
-          <a href="lesson-view.html" class="btn btn-primary">Học thử tương tác ngay</a>
-          <a href="topics.html" class="btn btn-secondary">Khám phá chuyên đề</a>
+          <a href="topics.html" class="btn btn-primary">Khám phá chuyên đề →</a>
+          <a href="sample-library.html" class="btn btn-outline">Xem đề minh họa</a>
         </div>
       </div>
 
-      <div class="card" style="padding: 18px; background-color: var(--color-surface-subtle);">
-        <div class="flex items-center justify-between mb-4">
-          <strong id="heroFnLabel" style="font-family: var(--font-mono); color: var(--color-primary);">y = x³ - 3x + 0</strong>
-          <span class="badge badge-secondary">Demo đồ thị động</span>
+      <div class="card" style="padding: 20px; background-color: var(--color-surface); min-width: 0;">
+        <div class="flex items-center justify-between gap-2 mb-4" style="flex-wrap: wrap;">
+          <strong id="heroFnLabel" style="font-size: 0.9375rem; color: var(--color-text-main);">Đồ thị mẫu: y = x³ - 3x + 2</strong>
+          <span class="badge badge-primary">Tương tác trực tiếp</span>
         </div>
-        <canvas id="heroGraph" style="width: 100%; height: 260px; border-radius: 8px; border: 1px solid var(--color-border);"></canvas>
-        <div class="form-row-2 mt-4">
+        <canvas id="heroGraph" width="580" height="220" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--color-border); display: block;"></canvas>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 14px;">
           <label class="form-group">
-            <span class="form-label">Hệ số a: <strong id="valA">1</strong></span>
+            <span class="form-label">a = <strong id="valA">1</strong></span>
             <input type="range" id="sliderA" min="-2" max="2" step="0.5" value="1">
           </label>
           <label class="form-group">
-            <span class="form-label">Tham số m: <strong id="valM">0</strong></span>
-            <input type="range" id="sliderM" min="-3" max="3" step="0.5" value="0">
+            <span class="form-label">b = <strong id="valB">0</strong></span>
+            <input type="range" id="sliderB" min="-3" max="3" step="0.5" value="0">
+          </label>
+          <label class="form-group">
+            <span class="form-label">c = <strong id="valC">-3</strong></span>
+            <input type="range" id="sliderC" min="-5" max="5" step="0.5" value="-3">
+          </label>
+          <label class="form-group">
+            <span class="form-label">d = <strong id="valD">2</strong></span>
+            <input type="range" id="sliderD" min="-4" max="4" step="0.5" value="2">
           </label>
         </div>
       </div>
     </section>
 
-    <section class="kpi-grid kpi-grid--4 mt-4">
-      <div class="kpi-card">
-        <span class="kpi-value kpi-value--primary">24+</span>
-        <span class="kpi-label">Chuyên đề Lớp 10, 11, 12</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value kpi-value--secondary">50+</span>
-        <span class="kpi-label">Mô phỏng đồ thị 2D &amp; 3D</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-value kpi-value--success">1.200+</span>
-        <span class="kpi-label">Câu hỏi kèm Mẹo &amp; Bẫy</span>
-      </div>
-      <div class="kpi-card">
+    <section class="kpi-grid kpi-grid--4 mt-4" aria-label="Điểm nổi bật">
+      <article class="kpi-card">
+        <span class="kpi-value kpi-value--primary">15+ Chuyên đề</span>
+        <span class="kpi-label">Bám sát chương trình Toán lớp 10, 11, 12</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-value kpi-value--secondary">Đồ thị 2D &amp; Hình 3D</span>
+        <span class="kpi-label">Kéo thanh trượt hệ số &amp; xoay khối chóp 360°</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-value kpi-value--success">320+ Câu hỏi</span>
+        <span class="kpi-label">Gắn sẵn Mẹo giải nhanh &amp; Bẫy thường gặp</span>
+      </article>
+      <article class="kpi-card">
         <span class="kpi-value kpi-value--warning">90 phút</span>
-        <span class="kpi-label">Phòng thi thử OMR 50 câu</span>
-      </div>
+        <span class="kpi-label">Phiếu tô OMR 50 câu &amp; chấm điểm tức thì</span>
+      </article>
     </section>
 
-    <section class="list-panel mt-4">
+    <section class="list-panel mt-4" aria-labelledby="featuredTopicsHeading">
       <div class="card-header" style="margin-bottom: 0;">
         <div>
-          <h2 class="card-title">Lộ trình học tập nổi bật</h2>
+          <h2 id="featuredTopicsHeading" class="card-title">Lộ trình học tập nổi bật</h2>
           <p class="page-subtitle">Chọn chuyên đề để xem bài giảng tương tác hoặc làm đề luyện ngay</p>
         </div>
         <a href="topics.html" class="btn btn-outline btn-sm">Xem tất cả</a>
       </div>
       <div class="list-rows">
-        <div class="list-row">
+        <article class="list-row">
           <div class="list-row-title">Ứng dụng đạo hàm &amp; Khảo sát hàm số</div>
-          <div class="list-row-meta">Lớp 12 • Giải tích • 8 bài giảng</div>
+          <div class="list-row-meta">Lớp 12 • Giải tích • 12 bài giảng</div>
           <div class="list-row-actions">
             <span class="badge badge-primary">Trọng tâm THPT</span>
-            <a href="lesson-view.html" class="btn btn-primary btn-sm">Vào học</a>
+            <a href="login.html" class="btn btn-primary btn-sm">Đăng nhập để học</a>
           </div>
-        </div>
-        <div class="list-row">
-          <div class="list-row-title">Khối đa diện &amp; Thể tích hình chóp</div>
-          <div class="list-row-meta">Lớp 12 • Hình học 3D • 6 bài giảng</div>
+        </article>
+        <article class="list-row">
+          <div class="list-row-title">Hình học Không gian 3D &amp; Tọa độ Oxyz</div>
+          <div class="list-row-meta">Lớp 12 • Hình học 3D • 9 bài giảng</div>
           <div class="list-row-actions">
             <span class="badge badge-secondary">Mô phỏng 3D</span>
-            <a href="lesson-view.html" class="btn btn-secondary btn-sm">Xem mô hình</a>
+            <a href="login.html" class="btn btn-secondary btn-sm">Đăng nhập để xem</a>
           </div>
-        </div>
-        <div class="list-row">
-          <div class="list-row-title">Hàm số bậc hai &amp; Parabol</div>
-          <div class="list-row-meta">Lớp 10 • Đại số • 5 bài giảng</div>
+        </article>
+        <article class="list-row">
+          <div class="list-row-title">Hàm số Mũ &amp; Logarit</div>
+          <div class="list-row-meta">Lớp 12 • Giải tích • 8 bài giảng</div>
           <div class="list-row-actions">
             <span class="badge badge-success">Nền tảng</span>
-            <a href="quiz-taking.html" class="btn btn-outline btn-sm">Làm đề nhanh</a>
+            <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập luyện đề</a>
           </div>
-        </div>
+        </article>
       </div>
     </section>
   </main>
-
-  <!-- TODO: Bổ sung script vẽ đồ thị 2D (js/math-viz.js và xử lý slider) khi học tới phần JavaScript -->
 </body>
 </html>
