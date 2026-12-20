@@ -87,7 +87,28 @@
           </li>
         </ul>
       </section>
+
+      <section class="state-grid is-hidden" id="admin-topics-states" aria-label="Các trạng thái giao diện">
+        <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text--short"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </article>
+        <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+          <h2 class="state-title">Chưa có chuyên đề nào phù hợp</h2>
+          <p class="state-desc">Hãy thêm chuyên đề mới hoặc xóa bộ lọc khối lớp / phân môn.</p>
+          <button type="button" class="btn btn-primary btn-sm">+ Thêm chuyên đề</button>
+        </article>
+        <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+          <h2 class="state-title">Không thể tải danh mục chuyên đề</h2>
+          <p class="state-desc">Đã xảy ra sự cố khi kết nối dữ liệu chuyên đề. Vui lòng thử lại.</p>
+          <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+        </article>
+      </section>
     </main>
   </div>
+
+  <div class="toast-container" aria-live="polite"></div>
 </body>
 </html>

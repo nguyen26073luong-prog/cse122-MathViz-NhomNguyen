@@ -87,7 +87,28 @@
           </li>
         </ul>
       </section>
+
+      <section class="state-grid is-hidden" id="admin-dashboard-states" aria-label="Các trạng thái giao diện">
+        <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text--short"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </article>
+        <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+          <h2 class="state-title">Chưa có hoạt động quản trị nào</h2>
+          <p class="state-desc">Các thao tác duyệt tài khoản và đồng bộ đề thi sẽ hiển thị tại đây.</p>
+          <button type="button" class="btn btn-primary btn-sm">Làm mới dữ liệu</button>
+        </article>
+        <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+          <h2 class="state-title">Không thể tải thống kê hệ thống</h2>
+          <p class="state-desc">Đã xảy ra sự cố kết nối máy chủ dữ liệu. Vui lòng thử lại.</p>
+          <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+        </article>
+      </section>
     </main>
   </div>
+
+  <div class="toast-container" aria-live="polite"></div>
 </body>
 </html>

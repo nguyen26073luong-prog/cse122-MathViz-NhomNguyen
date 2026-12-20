@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -54,7 +54,28 @@
     </div>
 
     <div id="quizContainer" class="form-stack"></div>
+
+    <section class="state-grid is-hidden mt-4" id="quizStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+        <h2 class="state-title">Chưa có câu hỏi luyện tập</h2>
+        <p class="state-desc">Chuyên đề này hiện chưa có câu hỏi nào. Hãy chọn bài giảng khác.</p>
+        <a href="lesson-view.html" class="btn btn-primary btn-sm">Quay lại bài giảng</a>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h2 class="state-title">Không thể tải đề luyện tập</h2>
+        <p class="state-desc">Đã xảy ra sự cố khi tải câu hỏi. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
   </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 </body>
 </html>
 

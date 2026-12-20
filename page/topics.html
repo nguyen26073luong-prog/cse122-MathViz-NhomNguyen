@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -59,11 +59,24 @@
 
     <div id="topicsList" class="list-rows"></div>
 
-    <div id="emptyState" class="state-card state-card--empty is-hidden mt-4">
-      <h3 class="state-title">Không tìm thấy chuyên đề phù hợp</h3>
-      <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc khối lớp và phân môn.</p>
-      <button type="button" id="emptyResetBtn" class="btn btn-primary btn-sm">Xóa bộ lọc</button>
-    </div>
+    <section class="state-grid is-hidden mt-4" id="topicsStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article id="emptyState" class="state-card state-card--empty">
+        <h3 class="state-title">Không tìm thấy chuyên đề phù hợp</h3>
+        <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc khối lớp và phân môn.</p>
+        <button type="button" id="emptyResetBtn" class="btn btn-primary btn-sm">Xóa bộ lọc</button>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h3 class="state-title">Không thể tải danh sách chuyên đề</h3>
+        <p class="state-desc">Đã xảy ra sự cố kết nối dữ liệu. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
   </main>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
