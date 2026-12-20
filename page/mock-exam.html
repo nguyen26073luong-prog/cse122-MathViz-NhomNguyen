@@ -11,7 +11,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="lesson-view.html" class="brand-logo">
-        <span style="display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;padding:4px 9px;border-radius:8px;font-size:15px;">∑</span>
+        <span class="brand-mark">∑</span>
         <span>MathViz THPT</span>
       </a>
       <nav class="topbar-nav" aria-label="Điều hướng học sinh">
@@ -22,13 +22,13 @@
         <a href="formula-sheet.html" class="topbar-link">Công thức</a>
       </nav>
       <div class="topbar-actions">
-        <span id="examTimer" class="badge badge-danger" style="font-family: var(--font-mono); font-size: 0.9rem;">90:00</span>
+        <span id="examTimer" class="badge badge-danger badge-timer">90:00</span>
         <button type="button" id="submitExamBtn" class="btn btn-primary btn-sm">Nộp bài thi</button>
       </div>
     </div>
   </header>
 
-  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+  <main class="container page-main">
     <div class="page-header mb-4">
       <div>
         <h1 class="page-title">Phòng thi thử THPT Quốc gia — 50 câu / 90 phút</h1>
@@ -37,25 +37,25 @@
       <span id="answeredCount" class="badge badge-primary">Đã tô: 0 / 50</span>
     </div>
 
-    <div id="examResult" class="card is-hidden mb-4" style="background: var(--color-success-soft); border-color: var(--color-success);">
+    <div id="examResult" class="card card--success is-hidden mb-4">
       <h2 class="card-title" id="examScoreTitle">Điểm quy đổi THPT: 0.0 / 10.0</h2>
       <p class="text-muted mt-2" id="examScoreMeta"></p>
     </div>
 
-    <div class="form-row-2" style="grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start;">
+    <div class="form-row-2 exam-layout">
       <section class="card">
         <h2 class="card-title mb-4">Đề thi minh họa (Trích 3 câu đầu)</h2>
         <div class="form-stack">
-          <div class="list-row" style="flex-direction: column; align-items: flex-start;"><strong>Câu 1:</strong> Hàm số y = x⁴ - 2x² + 1 có bao nhiêu điểm cực trị? (A. 1 | B. 2 | C. 3 | D. 0)</div>
-          <div class="list-row" style="flex-direction: column; align-items: flex-start;"><strong>Câu 2:</strong> Tập xác định của hàm số y = log₃(x - 2) là? (A. (2; +∞) | B. [2; +∞) | C. ℝ | D. (0; +∞))</div>
-          <div class="list-row" style="flex-direction: column; align-items: flex-start;"><strong>Câu 3:</strong> Nguyên hàm của hàm số f(x) = eˣ là? (A. eˣ + C | B. xeˣ⁻¹ + C | C. ln|x| + C | D. eˣ⁺¹ + C)</div>
-          <p class="text-muted" style="font-size: 0.85rem;">(Các câu 4–50 hiển thị tương tự theo mã đề 101 — bạn có thể tô trực tiếp trên phiếu OMR bên cạnh)</p>
+          <div class="list-row list-row--stack"><strong>Câu 1:</strong> Hàm số y = x⁴ - 2x² + 1 có bao nhiêu điểm cực trị? (A. 1 | B. 2 | C. 3 | D. 0)</div>
+          <div class="list-row list-row--stack"><strong>Câu 2:</strong> Tập xác định của hàm số y = log₃(x - 2) là? (A. (2; +∞) | B. [2; +∞) | C. ℝ | D. (0; +∞))</div>
+          <div class="list-row list-row--stack"><strong>Câu 3:</strong> Nguyên hàm của hàm số f(x) = eˣ là? (A. eˣ + C | B. xeˣ⁻¹ + C | C. ln|x| + C | D. eˣ⁺¹ + C)</div>
+          <p class="text-muted text-note">(Các câu 4–50 hiển thị tương tự theo mã đề 101 — bạn có thể tô trực tiếp trên phiếu OMR bên cạnh)</p>
         </div>
       </section>
 
       <section class="card">
         <h2 class="card-title mb-4">Phiếu tô đáp án OMR (50 câu)</h2>
-        <div id="omrGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 460px; overflow-y: auto;"></div>
+        <div id="omrGrid" class="omr-grid"></div>
       </section>
     </div>
   </main>

@@ -12,9 +12,9 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner" style="flex-wrap: wrap; gap: 10px;">
+    <div class="topbar-inner topbar-inner--wrap">
       <a href="index.html" class="brand-logo">
-        <span style="display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;padding:4px 9px;border-radius:8px;font-size:15px;">∑</span>
+        <span class="brand-mark">∑</span>
         <span>MathViz THPT</span>
       </a>
       <nav class="topbar-nav" aria-label="Điều hướng chính">
@@ -29,12 +29,12 @@
     </div>
   </header>
 
-  <main class="container" style="padding-top: 32px; padding-bottom: 48px;">
-    <section class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px; align-items: center; padding: 24px;">
-      <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; min-width: 0;">
+  <main class="container page-main page-main--lg">
+    <section class="card hero-card">
+      <div class="hero-copy">
         <span class="badge badge-secondary">Nền tảng ôn thi Toán THPT trực quan</span>
-        <h1 style="font-size: 2.15rem; line-height: 1.25; font-weight: 700;">Học Toán THPT qua Đồ thị động &amp; Luyện đề thông minh</h1>
-        <p class="text-muted" style="font-size: 0.9375rem;">
+        <h1 class="hero-title">Học Toán THPT qua Đồ thị động &amp; Luyện đề thông minh</h1>
+        <p class="text-muted hero-desc">
           Khám phá hàm số bằng đồ thị tương tác, mô phỏng hình học không gian 3D, mẹo giải nhanh tránh bẫy và phòng thi thử đếm giờ chuẩn Bộ GD&amp;ĐT.
         </p>
         <div class="flex flex-wrap gap-3 mt-2">
@@ -43,13 +43,13 @@
         </div>
       </div>
 
-      <div class="card" style="padding: 20px; background-color: var(--color-surface); min-width: 0;">
-        <div class="flex items-center justify-between gap-2 mb-4" style="flex-wrap: wrap;">
-          <strong id="heroFnLabel" style="font-size: 0.9375rem; color: var(--color-text-main);">Đồ thị mẫu: y = x³ - 3x + 2</strong>
+      <div class="card hero-preview">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <strong id="heroFnLabel" class="hero-fn-label">Đồ thị mẫu: y = x³ - 3x + 2</strong>
           <span class="badge badge-primary">Tương tác trực tiếp</span>
         </div>
-        <canvas id="heroGraph" width="580" height="220" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--color-border); display: block;"></canvas>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 14px;">
+        <canvas id="heroGraph" width="580" height="220" class="viz-canvas"></canvas>
+        <div class="slider-grid slider-grid--hero">
           <label class="form-group">
             <span class="form-label">a = <strong id="valA">1</strong></span>
             <input type="range" id="sliderA" min="-2" max="2" step="0.5" value="1">
@@ -90,7 +90,7 @@
     </section>
 
     <section class="list-panel mt-4" aria-labelledby="featuredTopicsHeading">
-      <div class="card-header" style="margin-bottom: 0;">
+      <div class="card-header mb-0">
         <div>
           <h2 id="featuredTopicsHeading" class="card-title">Lộ trình học tập nổi bật</h2>
           <p class="page-subtitle">Chọn chuyên đề để xem bài giảng tương tác hoặc làm đề luyện ngay</p>
