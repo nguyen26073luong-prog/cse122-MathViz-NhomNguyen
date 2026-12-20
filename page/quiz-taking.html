@@ -11,7 +11,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="lesson-view.html" class="brand-logo">
-        <span style="display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;padding:4px 9px;border-radius:8px;font-size:15px;">∑</span>
+        <span class="brand-mark">∑</span>
         <span>MathViz THPT</span>
       </a>
       <nav class="topbar-nav" aria-label="Điều hướng học sinh">
@@ -22,16 +22,16 @@
         <a href="formula-sheet.html" class="topbar-link">Công thức</a>
       </nav>
       <div class="topbar-actions">
-        <span id="timerBadge" class="badge badge-warning" style="font-family: var(--font-mono); font-size: 0.9rem;">15:00</span>
-        <a href="profile.html" style="display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);">
-          <span class="badge badge-primary" style="padding:5px 8px;">MQ</span>
-          <span style="font-weight:600;font-size:13px;color:var(--color-text-main);">Minh Quân</span>
+        <span id="timerBadge" class="badge badge-warning badge-timer">15:00</span>
+        <a href="profile.html" class="user-pill user-pill--compact">
+          <span class="badge badge-primary user-pill-avatar">MQ</span>
+          <span class="user-pill-name">Minh Quân</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+  <main class="container page-main">
     <div class="page-header mb-4">
       <div>
         <h1 class="page-title">Đề luyện nhanh: Đạo hàm &amp; Cực trị (5 câu)</h1>
@@ -43,7 +43,7 @@
       </div>
     </div>
 
-    <div id="resultBanner" class="card is-hidden mb-4" style="background: var(--color-primary-soft); border-color: #BFDBFE;">
+    <div id="resultBanner" class="card card--info is-hidden mb-4">
       <div class="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 class="card-title" id="scoreText">Kết quả: 0/5 câu đúng</h2>

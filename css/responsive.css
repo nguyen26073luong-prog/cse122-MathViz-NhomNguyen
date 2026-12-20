@@ -121,8 +121,28 @@
   .kpi-grid,
   .kpi-grid--4,
   .state-grid,
-  .form-row-2 {
+  .form-row-2,
+  .exam-layout {
     grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    padding: var(--space-4);
+    gap: var(--space-5);
+  }
+
+  .hero-title {
+    font-size: var(--text-3xl);
+  }
+
+  .page-main,
+  .page-main--lg {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-8);
+  }
+
+  .progress-chart {
+    gap: var(--space-2);
   }
 
   .list-panel,

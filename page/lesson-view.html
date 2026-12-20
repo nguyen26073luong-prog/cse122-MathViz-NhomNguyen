@@ -14,7 +14,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="lesson-view.html" class="brand-logo">
-        <span style="display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;padding:4px 9px;border-radius:8px;font-size:15px;">∑</span>
+        <span class="brand-mark">∑</span>
         <span>MathViz THPT</span>
       </a>
       <nav class="topbar-nav" aria-label="Điều hướng học sinh">
@@ -25,63 +25,63 @@
         <a href="formula-sheet.html" class="topbar-link">Công thức</a>
       </nav>
       <div class="topbar-actions">
-        <a href="profile.html" style="display:inline-flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);">
-          <span class="badge badge-primary" style="padding:6px 9px;">MQ</span>
-          <span style="font-weight:600;font-size:13px;color:var(--color-text-main);">Minh Quân (12A1)</span>
+        <a href="profile.html" class="user-pill">
+          <span class="badge badge-primary user-pill-avatar">MQ</span>
+          <span class="user-pill-name">Minh Quân (12A1)</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 28px; align-items: start;">
+  <main class="container page-main">
+    <div class="lesson-grid">
       <!-- Cột trái: Lý thuyết, Mẹo & Bẫy, Bảng biến thiên (Figma 9:355) -->
-      <section class="card" style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+      <section class="card lesson-card">
         <div>
           <span class="badge badge-primary">Chương 1 • Khảo sát hàm số</span>
         </div>
-        <h1 class="page-title" style="font-size: 1.5rem;">Bài 2: Cực trị của hàm số bậc 3</h1>
+        <h1 class="page-title lesson-title">Bài 2: Cực trị của hàm số bậc 3</h1>
 
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.875rem; color: var(--color-text-main);">
-          <p style="margin: 0;">Xét hàm số <strong>y = ax³ + bx² + cx + d</strong> (a ≠ 0). Đạo hàm <strong>y' = 3ax² + 2bx + c</strong>.</p>
-          <p style="margin: 0;">1. Hàm số có 2 điểm cực trị khi và chỉ khi Δ' = b² - 3ac &gt; 0.</p>
-          <p style="margin: 0;">2. Hàm số không có cực trị khi b² - 3ac ≤ 0 (luôn đồng biến hoặc nghịch biến trên ℝ).</p>
-          <p style="margin: 0;">3. Đường thẳng đi qua 2 điểm cực trị được tìm bằng phép chia đa thức y cho y'.</p>
+        <div class="lesson-body">
+          <p class="m-0">Xét hàm số <strong>y = ax³ + bx² + cx + d</strong> (a ≠ 0). Đạo hàm <strong>y' = 3ax² + 2bx + c</strong>.</p>
+          <p class="m-0">1. Hàm số có 2 điểm cực trị khi và chỉ khi Δ' = b² - 3ac &gt; 0.</p>
+          <p class="m-0">2. Hàm số không có cực trị khi b² - 3ac ≤ 0 (luôn đồng biến hoặc nghịch biến trên ℝ).</p>
+          <p class="m-0">3. Đường thẳng đi qua 2 điểm cực trị được tìm bằng phép chia đa thức y cho y'.</p>
         </div>
 
-        <aside style="background: var(--color-warning-soft); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;">
-          <strong style="font-size: 0.875rem; color: var(--color-warning);">💡 Mẹo giải nhanh &amp; Bẫy thường gặp</strong>
-          <p style="margin: 0; font-size: 0.8125rem; color: var(--color-text-main);">
+        <aside class="tip-box">
+          <strong class="tip-box-title">💡 Mẹo giải nhanh &amp; Bẫy thường gặp</strong>
+          <p class="tip-box-text">
             Bẫy hay gặp: Quên kiểm tra trường hợp hệ số a = 0 khi đề bài chứa tham số m!
           </p>
-          <p style="margin: 0; font-size: 0.8125rem; color: var(--color-text-main);">
+          <p class="tip-box-text">
             Mẹo: Với hàm bậc 3, hoành độ điểm uốn luôn là trung điểm của hai điểm cực trị: x_u = -b / (3a).
           </p>
         </aside>
 
-        <div style="background: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px 16px;">
-          <strong style="font-size: 0.8125rem; display: block; margin-bottom: 8px;">Bảng biến thiên tự động (y = x³ - 3x + 2)</strong>
-          <pre style="margin: 0; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-primary); overflow-x: auto;">x    | -∞        -1         1        +∞
+        <div class="variation-box">
+          <strong class="variation-box-title">Bảng biến thiên tự động (y = x³ - 3x + 2)</strong>
+          <pre class="variation-table">x    | -∞        -1         1        +∞
 y'   |      +     0    -    0     +
 y    | -∞   ↗     4    ↘    0     ↗  +∞</pre>
         </div>
 
         <div class="flex flex-wrap gap-3">
-          <button type="button" id="markDoneBtn" class="btn btn-primary" style="background: var(--color-success); border-color: var(--color-success);">✓ Đánh dấu đã hoàn thành</button>
+          <button type="button" id="markDoneBtn" class="btn btn-success">✓ Đánh dấu đã hoàn thành</button>
           <a href="quiz-taking.html" class="btn btn-secondary">Làm bài tập bài này →</a>
         </div>
       </section>
 
       <!-- Cột phải: Khung tương tác Đồ thị 2D & Mô phỏng Hình 3D (Figma 9:371) -->
-      <section class="card" style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+      <section class="card lesson-card">
         <div class="flex flex-wrap gap-2">
-          <button type="button" id="tab2dBtn" class="btn btn-primary btn-sm" style="border-radius: 999px;">📈 Đồ thị hàm số</button>
-          <button type="button" id="tab3dBtn" class="btn btn-secondary btn-sm" style="border-radius: 999px; background: var(--color-secondary-soft); color: var(--color-secondary);">🧊 Mô phỏng Hình 3D</button>
+          <button type="button" id="tab2dBtn" class="btn btn-primary btn-sm btn-pill">📈 Đồ thị hàm số</button>
+          <button type="button" id="tab3dBtn" class="btn btn-secondary btn-sm btn-pill btn-secondary-accent">🧊 Mô phỏng Hình 3D</button>
         </div>
 
-        <div id="panel2d" style="display: flex; flex-direction: column; gap: 12px;">
-          <canvas id="lesson2dCanvas" width="580" height="360" style="width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 10px; display: block;"></canvas>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px;">
+        <div id="panel2d" class="lesson-panel">
+          <canvas id="lesson2dCanvas" width="580" height="360" class="viz-canvas"></canvas>
+          <div class="slider-grid">
             <label class="form-group"><span class="form-label">a = <strong id="a2dVal">1</strong></span><input type="range" id="a2dSlider" min="-2" max="2" step="0.5" value="1"></label>
             <label class="form-group"><span class="form-label">b = <strong id="b2dVal">0</strong></span><input type="range" id="b2dSlider" min="-3" max="3" step="0.5" value="0"></label>
             <label class="form-group"><span class="form-label">c = <strong id="c2dVal">-3</strong></span><input type="range" id="c2dSlider" min="-5" max="5" step="0.5" value="-3"></label>
@@ -89,9 +89,9 @@ y    | -∞   ↗     4    ↘    0     ↗  +∞</pre>
           </div>
         </div>
 
-        <div id="panel3d" class="is-hidden" style="display: flex; flex-direction: column; gap: 12px;">
-          <canvas id="lesson3dCanvas" width="580" height="360" style="width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 10px; display: block;"></canvas>
-          <div class="form-row-2" style="align-items: end;">
+        <div id="panel3d" class="is-hidden lesson-panel">
+          <canvas id="lesson3dCanvas" width="580" height="360" class="viz-canvas"></canvas>
+          <div class="form-row-2 items-end">
             <label class="form-group">
               <span class="form-label">Góc xoay 3D: <strong id="angleVal">35</strong>° (0–360°)</span>
               <input type="range" id="angleSlider" min="0" max="360" value="35">

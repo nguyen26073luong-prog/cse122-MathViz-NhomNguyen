@@ -11,7 +11,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="lesson-view.html" class="brand-logo">
-        <span style="display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;padding:4px 9px;border-radius:8px;font-size:15px;">∑</span>
+        <span class="brand-mark">∑</span>
         <span>MathViz THPT</span>
       </a>
       <nav class="topbar-nav" aria-label="Điều hướng học sinh">
@@ -23,15 +23,15 @@
       </nav>
       <div class="topbar-actions">
         <span id="pinnedCount" class="badge badge-secondary">Đã ghim: 0</span>
-        <a href="profile.html" style="display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);">
-          <span class="badge badge-primary" style="padding:5px 8px;">MQ</span>
-          <span style="font-weight:600;font-size:13px;color:var(--color-text-main);">Minh Quân</span>
+        <a href="profile.html" class="user-pill user-pill--compact">
+          <span class="badge badge-primary user-pill-avatar">MQ</span>
+          <span class="user-pill-name">Minh Quân</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+  <main class="container page-main">
     <div class="page-header mb-4">
       <div>
         <h1 class="page-title">Bảng công thức Toán THPT</h1>
@@ -41,7 +41,7 @@
 
     <div class="card mb-4">
       <div class="toolbar">
-        <div class="toolbar-group" style="flex: 1; min-width: 220px;">
+        <div class="toolbar-group toolbar-group--search">
           <input type="search" id="formulaSearch" class="form-control" placeholder="Tìm công thức (vd: Đạo hàm, Thể tích, Logarit)...">
         </div>
         <div class="toolbar-group">
@@ -51,7 +51,7 @@
             <option value="Logarit">Logarit</option>
             <option value="Hình học 3D">Hình học 3D</option>
           </select>
-          <label class="flex items-center gap-2" style="font-size: 0.875rem; cursor: pointer;">
+          <label class="flex items-center gap-2 check-label">
             <input type="checkbox" id="onlyPinnedCheck"> Chỉ hiện đã ghim
           </label>
         </div>
