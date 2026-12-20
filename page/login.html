@@ -49,11 +49,22 @@
           <a href="register.html">Đăng ký tài khoản mới</a>
         </div>
 
+        <p class="form-error is-hidden" id="loginError" role="alert">Email hoặc mật khẩu không chính xác. Vui lòng kiểm tra lại.</p>
+        <div class="card card--success card--compact is-hidden" id="loginSuccess">
+          <strong class="text-success">Đăng nhập thành công!</strong> Đang chuyển hướng...
+        </div>
+        <div class="state-card state-card--loading is-hidden" id="loginLoading" aria-label="Đang xử lý đăng nhập">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </div>
+
         <div>
           <button type="submit" class="btn btn-primary">Đăng nhập ngay</button>
         </div>
       </form>
     </section>
   </main>
+
+  <div class="toast-container" aria-live="polite"></div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -124,6 +124,27 @@
         </article>
       </div>
     </section>
+
+    <section class="state-grid is-hidden" id="indexStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+        <h2 class="state-title">Chưa có lộ trình nổi bật</h2>
+        <p class="state-desc">Vui lòng quay lại sau hoặc xem toàn bộ danh sách chuyên đề.</p>
+        <a href="topics.html" class="btn btn-primary btn-sm">Xem chuyên đề</a>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h2 class="state-title">Không thể tải dữ liệu trang chủ</h2>
+        <p class="state-desc">Vui lòng kiểm tra kết nối mạng và thử tải lại trang.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
   </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 </body>
 </html>

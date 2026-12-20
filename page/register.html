@@ -77,11 +77,22 @@
           <a href="login.html">Đăng nhập ngay</a>
         </div>
 
+        <p class="form-error is-hidden" id="registerError" role="alert">Email đã tồn tại hoặc thông tin chưa hợp lệ.</p>
+        <div class="card card--success card--compact is-hidden" id="registerSuccess">
+          <strong class="text-success">Tạo tài khoản thành công!</strong> Đang chuyển đến trang đăng nhập...
+        </div>
+        <div class="state-card state-card--loading is-hidden" id="registerLoading" aria-label="Đang tạo tài khoản">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </div>
+
         <div>
           <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
         </div>
       </form>
     </section>
   </main>
+
+  <div class="toast-container" aria-live="polite"></div>
 </body>
 </html>

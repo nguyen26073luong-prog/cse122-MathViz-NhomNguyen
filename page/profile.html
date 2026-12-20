@@ -53,6 +53,15 @@
           </select>
         </div>
 
+        <p class="form-error is-hidden" id="profileError" role="alert">Không thể lưu thay đổi hồ sơ. Vui lòng thử lại.</p>
+        <div class="card card--success card--compact is-hidden" id="profileSuccess">
+          <strong class="text-success">Đã lưu thay đổi hồ sơ!</strong>
+        </div>
+        <div class="state-card state-card--loading is-hidden" id="profileLoading" aria-label="Đang cập nhật hồ sơ">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </div>
+
         <div class="flex items-center gap-3 flex-wrap">
           <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
           <a href="admin-dashboard.html" class="btn btn-outline">Quay lại</a>
@@ -60,5 +69,7 @@
       </form>
     </section>
   </main>
+
+  <div class="toast-container" aria-live="polite"></div>
 </body>
 </html>
