@@ -38,20 +38,55 @@
       <span id="answeredCount" class="badge badge-primary">Đã tô: 0 / 50</span>
     </div>
 
+    <div class="flex flex-wrap gap-2 mb-4">
+      <button type="button" id="modePdfBtn" class="btn btn-primary btn-sm btn-pill">📄 Kho 60 đề thi PDF</button>
+      <button type="button" id="modeMcqBtn" class="btn btn-secondary btn-sm btn-pill">⚡ Đề trắc nghiệm 50 câu</button>
+    </div>
+
     <div id="examResult" class="card card--success is-hidden mb-4">
       <h2 class="card-title" id="examScoreTitle">Điểm quy đổi THPT: 0.0 / 10.0</h2>
       <p class="text-muted mt-2" id="examScoreMeta"></p>
     </div>
 
-    <div class="form-row-2 exam-layout">
+    <div id="pdfExamPanel" class="form-row-2 exam-layout">
       <section class="card">
-        <h2 class="card-title mb-4">Đề thi minh họa (Trích 3 câu đầu)</h2>
-        <div class="form-stack">
-          <div class="list-row list-row--stack"><strong>Câu 1:</strong> Hàm số y = x⁴ - 2x² + 1 có bao nhiêu điểm cực trị? (A. 1 | B. 2 | C. 3 | D. 0)</div>
-          <div class="list-row list-row--stack"><strong>Câu 2:</strong> Tập xác định của hàm số y = log₃(x - 2) là? (A. (2; +∞) | B. [2; +∞) | C. ℝ | D. (0; +∞))</div>
-          <div class="list-row list-row--stack"><strong>Câu 3:</strong> Nguyên hàm của hàm số f(x) = eˣ là? (A. eˣ + C | B. xeˣ⁻¹ + C | C. ln|x| + C | D. eˣ⁺¹ + C)</div>
-          <p class="text-muted text-note">(Các câu 4–50 hiển thị tương tự theo mã đề 101 — bạn có thể tô trực tiếp trên phiếu OMR bên cạnh)</p>
+        <div class="toolbar mb-3">
+          <div class="toolbar-group">
+            <select id="pdfExamGradeFilter" class="form-select" aria-label="Lọc khối lớp">
+              <option value="all">Tất cả lớp</option>
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
+            <select id="pdfExamTermFilter" class="form-select" aria-label="Lọc kỳ thi">
+              <option value="all">Tất cả kỳ</option>
+              <option value="GK1">GK1</option>
+              <option value="CK1">CK1</option>
+              <option value="GK2">GK2</option>
+              <option value="CK2">CK2</option>
+            </select>
+            <select id="pdfExamSelect" class="form-select" aria-label="Chọn đề PDF"></select>
+          </div>
+          <button type="button" id="jumpSolutionBtn" class="btn btn-outline btn-sm">Xem lời giải PDF</button>
         </div>
+        <iframe id="mockPdfFrame" title="Đề thi PDF" width="100%" height="460" src=""></iframe>
+        <p id="mockPdfNotice" class="text-muted m-0 mt-2"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title mb-3">Phiếu trả lời 3 phần chuẩn Bộ GD&amp;ĐT</h2>
+        <div id="pdfAnswerSheet" class="form-stack"></div>
+        <button type="button" id="submitPdfExamBtn" class="btn btn-primary mt-4">Nộp bài PDF &amp; Chấm điểm</button>
+      </section>
+    </div>
+
+    <div id="mcqExamPanel" class="form-row-2 exam-layout is-hidden">
+      <section class="card">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h2 class="card-title m-0">Đề thi 50 câu (10 câu / trang)</h2>
+          <div id="mcqPagination" class="flex gap-2"></div>
+        </div>
+        <div id="mcqQuestionsList" class="form-stack"></div>
       </section>
 
       <section class="card">
@@ -81,7 +116,9 @@
   </main>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/pages-student.js"></script>
 </body>
 </html>
 
