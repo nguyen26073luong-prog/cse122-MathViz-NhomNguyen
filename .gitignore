@@ -1,0 +1,11 @@
+Học liệu/SGK*.pdf
+Học liệu/**/SGK*.pdf
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+node_modules/
+npm-debug.log*
+*.log
