@@ -27,7 +27,7 @@
 | **Công cụ hỗ trợ thiết kế Figma AI / Auto-layout** | Gợi ý phân cấp thị giác (visual hierarchy), kiểm tra độ tương phản màu sắc Light Mode và bố cục component nút bấm, badge, card, trạng thái Loading/Empty/Error. | 3 Page trong file Figma chính thức (`xaDHgBzoBp1xAEh41m9g5l`). |
 | **Trình kiểm thử tự động / Browser QA Assistant** | Hỗ trợ kiểm tra luồng điều hướng chéo, RBAC theo vai trò, kích thước mobile `390×844` (`scrollWidth <= innerWidth`), audit lỗi console & network (`4xx/5xx`). | Kiểm thử trên `http://localhost:5500` trước khi tạo Pull Request vào `dev`. |
 
-> **Nguyên tắc sử dụng**: AI chỉ đóng vai trò **trợ lý kỹ thuật & phản biện**. Toàn bộ mã nguồn, dữ liệu `db.json`, quy tắc nghiệp vụ (không xóa cứng, không dùng `window.alert/prompt/confirm`, kiểm tra RBAC) đều do từng thành viên trong nhóm đọc hiểu, chỉnh sửa trực tiếp, kiểm thử trên trình duyệt và tự chịu trách nhiệm giải trình trong video OBS.
+> **Nguyên tắc sử dụng**: AI chỉ đóng vai trò **trợ lý kỹ thuật & phản biện**. Toàn bộ mã nguồn, dữ liệu `db.json`, quy tắc nghiệp vụ (không xóa cứng, không dùng `window.alert/prompt/confirm`, kiểm tra RBAC) đều do từng thành viên trong nhóm đọc hiểu, chỉnh sửa trực tiếp, kiểm thử trên trình duyệt và tự chịu trách nhiệm giải trình.
 
 ---
 
@@ -52,7 +52,7 @@
 |---|---|---|
 | Design System & System States (`T3.1`–`T3.2`) | *"Xây dựng `css/style.css` và `css/responsive.css` chuẩn Light Mode (Inter, grid/flex responsive `1440px` / `768px` / `390×844`), không CSS inline, đủ 4 trạng thái Loading (Skeleton), Empty, Success, Error trên toàn bộ 21 trang."* | `css/style.css`, `css/responsive.css`, 6 trang Auth/Shared + 3 trang Admin qua PR #5, #9, #12. |
 | Core `js/main.js` & Admin (`T3.3`) | *"Xây dựng `serve.json` (`{\"cleanUrls\": false}`), `index.html` gốc chuyển hướng về `./page/index.html`, `js/main.js` (`window.MathVizUI`: `escapeHtml`, `showToast`, `setStateView`, `openModal`, `closeModal`, `roleHome`, `roleLabel`, RBAC tự động, đồng bộ Topbar/Sidebar, mobile drawer `☰`), và `js/pages-manage.js` cho 6 trang Auth/Shared + 3 trang Admin (KPI thật, duyệt nhanh GV/chuyên đề `pending`, CRUD bằng Modal, sắp xếp `order`, soft-delete)."* | `serve.json`, `index.html`, `js/main.js`, phần Auth/Admin trong `js/pages-manage.js`, CSS mở rộng (`.modal--wide`, `.lab-*`, `.pdf-viewer-frame`, `.tf-card`, `.short-answer-grid`, `.sgk-toolbar`) qua PR #13. |
-| Nghiệm thu & Phát hành (`T3.4`) | *"Tổng hợp `docs/ai-usage-report.md`, cập nhật `README.md`, `docs/screen-list.md`, `docs/team-assignment.md`, lập kịch bản quay video OBS 7 bước cho 18 video theo quy tắc đặt tên, và hướng dẫn merge `dev → main` + triển khai Demo công khai."* | Bộ tài liệu hoàn chỉnh nhánh `docs/t3-4-release-and-ai-report`. |
+| Nghiệm thu & Phát hành (`T3.4`) | *"Tổng hợp `docs/ai-usage-report.md`, cập nhật `README.md`, `docs/screen-list.md`, `docs/team-assignment.md` và hướng dẫn merge `dev → main` + triển khai Demo công khai."* | Bộ tài liệu hoàn chỉnh nhánh `docs/t3-4-release-and-ai-report`. |
 
 ---
 
@@ -64,7 +64,7 @@
 | **Đồ thị 2D & Hình 3D (`js/math-viz*.js`)** | Khung hàm `setupAxes2D`, `plotCurve`, công thức chiếu 3D. | SV1 tự kiểm chứng công thức đạo hàm/cực trị bậc 3 (`Δ' = b² − 3ac`, điểm uốn `x = -b/(3a)`), tiệm cận hàm phân thức, kéo chuột xoay 3D và tách thành 78 công cụ đúng bài học SGK. |
 | **Dữ liệu & Mock API (`db.json`, `js/api.js`)** | Gợi ý cấu trúc JSON ban đầu & hàm wrapper `localStorage`/`fetch`. | SV2 biên soạn nội dung 24 chương GDPT 2018, 60 đề PDF 3 phần (17 đề có `answerKey`, 33 đề có `solutionPage`), 50 câu hỏi kèm mẹo/bẫy, kiểm thử luồng `softDelete`/`restore` không xóa cứng. |
 | **Core, RBAC & Admin (`js/main.js`, `js/pages-manage.js`)** | Phác thảo helper `escapeHtml`, `showToast`, cơ chế đóng/mở Modal, skeleton CRUD. | SV3 rà soát an toàn đường dẫn `?next=` (chống open redirect), bỏ hoàn toàn `window.alert/prompt/confirm`, sửa lỗi đồng bộ tên sidebar sau khi khôi phục dữ liệu mẫu, gắn favicon SVG nội tuyến triệt tiêu lỗi 404 `/favicon.ico`. |
-| **Tài liệu & Video OBS (`docs/*`, `README.md`)** | Dựng bố cục bảng biểu, checklist Markdown. | Cả 3 thành viên đối chiếu số liệu thật trong `db.json`, tự quay video OBS có khuôn mặt + giọng nói, sửa code trực tiếp & commit trên GitHub. |
+| **Tài liệu (`docs/*`, `README.md`)** | Dựng bố cục bảng biểu, checklist Markdown. | Cả 3 thành viên đối chiếu số liệu thật trong `db.json`, rà soát nội dung và cập nhật tiến độ thực tế trên GitHub. |
 
 ---
 
@@ -111,4 +111,4 @@
 Ba thành viên **Nhóm Nguyên** cam kết:
 1. Đã đọc hiểu, kiểm thử trực tiếp và làm chủ toàn bộ mã nguồn thuộc phần phụ trách của mình.
 2. Không sử dụng AI để gian lận hay nộp sản phẩm không hiểu bản chất; minh bạch đầy đủ phần AI hỗ trợ và phần sinh viên tự làm.
-3. Sẵn sàng trình bày, giải thích logic, sửa code trực tiếp tại chỗ và tái hiện quy trình commit GitHub trong **Video OBS** và buổi vấn đáp nghiệm thu cùng giảng viên.
+3. Sẵn sàng trình bày, giải thích logic, sửa code trực tiếp tại chỗ và tái hiện quy trình commit GitHub trong buổi vấn đáp nghiệm thu cùng giảng viên.

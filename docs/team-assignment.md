@@ -10,7 +10,7 @@
 |---|---|---|
 | **SV1 – Nguyễn Xuân Quân** | **Khách (3 màn hình)** & **Học sinh (5 màn hình)** | Thiết kế Design System + Mockup SV1; xây dựng engine **78 công cụ trực quan hóa 2D/3D** (`js/math-viz*.js`); `js/pages-student.js`; kiểm thử Responsive. |
 | **SV2 – Hoàng Trần Phương** | **Giáo viên (4 màn hình)** | Thiết kế Mockup SV2 & Schema `db.json` (9 collections); xây dựng Mock API (`js/api.js`); logic 4 màn hình Giáo viên (`js/pages-manage.js`); QA chéo JS/API (`T2.4`). |
-| **SV3 – Lương Vũ Đức Nguyên** | **Quản trị viên (3 màn hình)** & **Màn hình dùng chung (Auth/Error)** | Khởi tạo Repo GitHub, bộ khung `docs/`, Design System (`css/*`), `js/main.js` (RBAC, Modal, Toast, Mobile `☰`), Auth/Admin (`js/pages-manage.js`), tổng hợp `docs/ai-usage-report.md`, `docs/obs-video-guide.md`, merge `dev → main` & triển khai Demo. |
+| **SV3 – Lương Vũ Đức Nguyên** | **Quản trị viên (3 màn hình)** & **Màn hình dùng chung (Auth/Error)** | Khởi tạo Repo GitHub, bộ khung `docs/`, Design System (`css/*`), `js/main.js` (RBAC, Modal, Toast, Mobile `☰`), Auth/Admin (`js/pages-manage.js`), tổng hợp `docs/ai-usage-report.md`, merge `dev → main` & triển khai Demo. |
 
 ---
 
@@ -28,4 +28,4 @@
 | 9 | `T3.1` | Khởi tạo Repo GitHub (`main`, `dev`), bộ khung tài liệu (`README.md`, `docs/*`), thiết kế Figma phần Admin & Dùng chung + System States (PR #1, #2) | **SV3 – Lương Vũ Đức Nguyên** | Hoàn thành |
 | 10 | `T3.2` | Xây dựng Design System (`css/style.css`, `css/responsive.css`) + HTML 6 trang dùng chung & 3 trang Admin + System States (PR #5, #9, #12) | **SV3 – Lương Vũ Đức Nguyên** | Hoàn thành |
 | 11 | `T3.3` | Xây dựng `serve.json`, `index.html` gốc, `js/main.js` (RBAC, Modal, Toast, Navigation, Mobile `☰`), JS 6 trang Auth/Shared & 3 trang Admin trong `js/pages-manage.js` (PR #13) | **SV3 – Lương Vũ Đức Nguyên** | Hoàn thành |
-| 12 | `T3.4` | Viết `docs/ai-usage-report.md`, `docs/obs-video-guide.md`, cập nhật `README.md`/`docs/*`, điều phối quay 18 video OBS, merge `dev → main` & triển khai Demo công khai | **SV3 (chủ trì), SV1, SV2** | Đang hoàn tất phát hành |
+| 12 | `T3.4` | Viết `docs/ai-usage-report.md`, cập nhật `README.md`/`docs/*`, merge `dev → main` & triển khai Demo công khai | **SV3 (chủ trì), SV1, SV2** | Đang hoàn tất phát hành |

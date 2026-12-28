@@ -103,8 +103,7 @@ cse122-MathViz-NhomNguyen/
     ├── project-proposal.md       # Đề xuất & phân tích nghiệp vụ dự án
     ├── screen-list.md            # Bảng kiểm kê 21 màn hình & trạng thái hoàn thành
     ├── team-assignment.md        # Bảng phân công & tiến độ T1.1 → T3.4
-    ├── ai-usage-report.md        # Báo cáo sử dụng AI (Mục 21 đề bài)
-    └── obs-video-guide.md        # Checklist 18 video OBS (Mục 18) & hướng dẫn release
+    └── ai-usage-report.md        # Báo cáo sử dụng AI (Mục 21 đề bài)
 ```
 
 ---
@@ -112,4 +111,4 @@ cse122-MathViz-NhomNguyen/
 ## 7. Triển khai Demo công khai & Quy trình Git
 
 - **Gitflow**: `feature/*` hoặc `docs/*` tách từ `dev` → tạo Pull Request vào `dev` (ít nhất 1 thành viên Approve) → sau khi QA đạt mới merge `dev → main` (chỉ SV3 – Nhóm trưởng thực hiện) và gắn tag `v1.0.0`.
-- **Deploy tĩnh**: Hỗ trợ trực tiếp trên **GitHub Pages** (`main` / `/`), **Vercel** hoặc **Netlify** (không cần bước build). Hướng dẫn chi tiết & mẫu báo cáo Mốc 3 / Mốc 4 xem tại [docs/obs-video-guide.md](docs/obs-video-guide.md).
+- **Deploy tĩnh**: Hỗ trợ trực tiếp trên **GitHub Pages** (`main` / `/`), **Vercel** hoặc **Netlify** (không cần bước build).
