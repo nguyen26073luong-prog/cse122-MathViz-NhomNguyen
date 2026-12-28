@@ -1,0 +1,424 @@
+(function (global) {
+  "use strict";
+
+  const DB_STORAGE_KEY = "mathviz_db_v5";
+  const MODE_STORAGE_KEY = "mathviz_api_mode";
+  const SESSION_STORAGE_KEY = "mathviz_session_v1";
+  const JSON_SERVER_BASE = "http://localhost:3000";
+  const SIMULATED_DELAY_MS = 120;
+
+  const COLLECTIONS = [
+    "users",
+    "topics",
+    "lessons",
+    "questions",
+    "exams",
+    "attempts",
+    "formulas",
+    "textbooks",
+    "pdfExams",
+  ];
+
+  const DEFAULT_ARCHIVED_STATUS = {
+    users: "disabled",
+    topics: "cancelled",
+    lessons: "closed",
+    questions: "archived",
+    exams: "cancelled",
+    attempts: "disabled",
+    formulas: "archived",
+    textbooks: "archived",
+    pdfExams: "cancelled",
+  };
+
+  const DEFAULT_ACTIVE_STATUS = {
+    users: "active",
+    topics: "active",
+    lessons: "published",
+    questions: "active",
+    exams: "published",
+    attempts: "graded",
+    formulas: "active",
+    textbooks: "active",
+    pdfExams: "published",
+  };
+
+  function clone(obj) {
+    return obj === undefined ? undefined : JSON.parse(JSON.stringify(obj));
+  }
+
+  function delay(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function getUrlParam(name) {
+    try {
+      return new URLSearchParams(global.location.search).get(name);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getMode() {
+    const param = getUrlParam("api");
+    if (param === "server" || param === "json-server") {
+      try {
+        global.localStorage.setItem(MODE_STORAGE_KEY, "json-server");
+      } catch (e) {}
+      return "json-server";
+    }
+    if (param === "local") {
+      try {
+        global.localStorage.setItem(MODE_STORAGE_KEY, "local");
+      } catch (e) {}
+      return "local";
+    }
+    try {
+      const saved = global.localStorage.getItem(MODE_STORAGE_KEY);
+      return saved === "json-server" ? "json-server" : "local";
+    } catch (e) {
+      return "local";
+    }
+  }
+
+  function setMode(mode) {
+    const normalized = mode === "json-server" || mode === "server" ? "json-server" : "local";
+    try {
+      global.localStorage.setItem(MODE_STORAGE_KEY, normalized);
+    } catch (e) {}
+    return normalized;
+  }
+
+  function assertCollection(col) {
+    if (!COLLECTIONS.includes(col)) {
+      throw new Error('Collection "' + col + '" không hợp lệ.');
+    }
+  }
+
+  function readLocalDB() {
+    try {
+      const raw = global.localStorage.getItem(DB_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeLocalDB(db) {
+    try {
+      global.localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
+    } catch (e) {
+      console.warn("[MathVizAPI] Không thể ghi localStorage:", e);
+    }
+  }
+
+  function normalizeDB(data) {
+    const normalized = data && typeof data === "object" ? clone(data) : {};
+    COLLECTIONS.forEach((col) => {
+      if (!Array.isArray(normalized[col])) {
+        normalized[col] = [];
+      }
+    });
+    return normalized;
+  }
+
+  function getDbJsonPaths() {
+    const path = (global.location && global.location.pathname) || "";
+    if (path.includes("/page/")) {
+      return ["../db.json", "/db.json", "./db.json"];
+    }
+    return ["./db.json", "/db.json", "../db.json"];
+  }
+
+  async function fetchSeedFromJson() {
+    const paths = getDbJsonPaths();
+    for (let i = 0; i < paths.length; i++) {
+      try {
+        const res = await fetch(paths[i], { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            return normalizeDB(data);
+          }
+        }
+      } catch (e) {
+      }
+    }
+    throw new Error("Không thể tải dữ liệu khởi tạo từ db.json.");
+  }
+
+  let initPromise = null;
+
+  async function ensureLocalDB() {
+    const existing = readLocalDB();
+    if (existing) {
+      return normalizeDB(existing);
+    }
+    if (!initPromise) {
+      initPromise = fetchSeedFromJson()
+        .then((seed) => {
+          writeLocalDB(seed);
+          initPromise = null;
+          return seed;
+        })
+        .catch((err) => {
+          initPromise = null;
+          throw err;
+        });
+    }
+    return initPromise;
+  }
+
+  function matchesFilters(item, filters) {
+    const opts = filters || {};
+    const includeDeleted = opts.includeDeleted === true;
+    if (!includeDeleted && item.isDeleted === true) {
+      return false;
+    }
+    const keys = Object.keys(opts);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (k === "includeDeleted" || k === "search" || k === "q") continue;
+      const val = opts[k];
+      if (val === undefined || val === null || val === "" || val === "all") continue;
+      if (String(item[k]) !== String(val)) {
+        return false;
+      }
+    }
+    const keyword = (opts.search || opts.q || "").toString().trim().toLowerCase();
+    if (keyword) {
+      const haystack = JSON.stringify(item).toLowerCase();
+      if (!haystack.includes(keyword)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function generateId(col, list) {
+    const prefixMap = {
+      users: "u",
+      topics: "t",
+      lessons: "l",
+      questions: "q",
+      exams: "e",
+      attempts: "a",
+      formulas: "f",
+      textbooks: "sgk",
+      pdfExams: "pdf",
+    };
+    const prefix = prefixMap[col] || col.slice(0, 2);
+    let maxNum = 0;
+    (list || []).forEach((item) => {
+      const m = String(item.id || "").match(/(\d+)$/);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (n > maxNum) maxNum = n;
+      }
+    });
+    const next = maxNum + 1;
+    return prefix + "-" + (next < 10 ? "0" + next : String(next));
+  }
+
+  function sanitizeUser(user) {
+    if (!user) return null;
+    const safe = clone(user);
+    delete safe.password;
+    return safe;
+  }
+
+  async function serverRequest(path, options) {
+    const res = await fetch(JSON_SERVER_BASE + path, {
+      headers: { "Content-Type": "application/json" },
+      ...(options || {}),
+    });
+    if (!res.ok) {
+      throw new Error("Lỗi JSON Server (" + res.status + ") tại " + path);
+    }
+    return res.json();
+  }
+
+  const MathVizAPI = {
+    STORAGE_KEY: DB_STORAGE_KEY,
+    COLLECTIONS,
+    DEFAULT_ARCHIVED_STATUS,
+    DEFAULT_ACTIVE_STATUS,
+
+    getMode,
+    setMode,
+
+    async getAll(col, filters) {
+      assertCollection(col);
+      if (getMode() === "json-server") {
+        const rows = await serverRequest("/" + col);
+        return clone(rows.filter((item) => matchesFilters(item, filters)));
+      }
+      await delay(SIMULATED_DELAY_MS);
+      const db = await ensureLocalDB();
+      return clone(db[col].filter((item) => matchesFilters(item, filters)));
+    },
+
+    async getById(col, id) {
+      assertCollection(col);
+      if (getMode() === "json-server") {
+        try {
+          const item = await serverRequest("/" + col + "/" + encodeURIComponent(id));
+          return clone(item);
+        } catch (e) {
+          return null;
+        }
+      }
+      await delay(SIMULATED_DELAY_MS);
+      const db = await ensureLocalDB();
+      const found = db[col].find((item) => String(item.id) === String(id));
+      return found ? clone(found) : null;
+    },
+
+    async create(col, item) {
+      assertCollection(col);
+      const now = new Date().toISOString();
+      if (getMode() === "json-server") {
+        const payload = {
+          ...clone(item),
+          status: (item && item.status) || DEFAULT_ACTIVE_STATUS[col] || "active",
+          isDeleted: Boolean(item && item.isDeleted),
+          createdAt: now,
+          updatedAt: now,
+        };
+        const created = await serverRequest("/" + col, {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        return clone(created);
+      }
+      await delay(SIMULATED_DELAY_MS);
+      const db = await ensureLocalDB();
+      const record = {
+        ...clone(item),
+        id: (item && item.id) || generateId(col, db[col]),
+        status: (item && item.status) || DEFAULT_ACTIVE_STATUS[col] || "active",
+        isDeleted: false,
+        createdAt: now,
+        updatedAt: now,
+        deletedAt: null,
+      };
+      db[col].unshift(record);
+      writeLocalDB(db);
+      return clone(record);
+    },
+
+    async update(col, id, patch) {
+      assertCollection(col);
+      const now = new Date().toISOString();
+      if (getMode() === "json-server") {
+        const updated = await serverRequest("/" + col + "/" + encodeURIComponent(id), {
+          method: "PATCH",
+          body: JSON.stringify({ ...clone(patch), updatedAt: now }),
+        });
+        return clone(updated);
+      }
+      await delay(SIMULATED_DELAY_MS);
+      const db = await ensureLocalDB();
+      const idx = db[col].findIndex((item) => String(item.id) === String(id));
+      if (idx === -1) {
+        throw new Error('Không tìm thấy bản ghi "' + id + '" trong "' + col + '".');
+      }
+      const current = db[col][idx];
+      const next = {
+        ...current,
+        ...clone(patch),
+        id: current.id,
+        createdAt: current.createdAt,
+        updatedAt: now,
+      };
+      db[col][idx] = next;
+      writeLocalDB(db);
+      return clone(next);
+    },
+
+    async softDelete(col, id, nextStatus) {
+      assertCollection(col);
+      const now = new Date().toISOString();
+      const archivedStatus = nextStatus || DEFAULT_ARCHIVED_STATUS[col] || "archived";
+      const isRestoring =
+        archivedStatus === "active" ||
+        archivedStatus === "published" ||
+        archivedStatus === "graded" ||
+        archivedStatus === "pending_review";
+      const patch = {
+        status: archivedStatus,
+        isDeleted: !isRestoring,
+        deletedAt: isRestoring ? null : now,
+        updatedAt: now,
+      };
+      return this.update(col, id, patch);
+    },
+
+    async restore(col, id, activeStatus) {
+      assertCollection(col);
+      return this.softDelete(col, id, activeStatus || DEFAULT_ACTIVE_STATUS[col] || "active");
+    },
+
+    async resetDB() {
+      const seed = await fetchSeedFromJson();
+      writeLocalDB(seed);
+      return clone(seed);
+    },
+
+    async login(email, password) {
+      const normalizedEmail = String(email || "").trim().toLowerCase();
+      const normalizedPass = String(password || "");
+      if (!normalizedEmail || !normalizedPass) {
+        throw new Error("Vui lòng nhập đầy đủ email và mật khẩu.");
+      }
+      const users = await this.getAll("users", { includeDeleted: true });
+      const user = users.find((u) => String(u.email || "").toLowerCase() === normalizedEmail);
+      if (!user || String(user.password || "") !== normalizedPass) {
+        throw new Error("Email hoặc mật khẩu không chính xác.");
+      }
+      if (user.status === "disabled" || user.isDeleted) {
+        throw new Error("Tài khoản đã bị vô hiệu hóa.");
+      }
+      if (user.status === "pending") {
+        throw new Error("Tài khoản đang chờ Quản trị viên phê duyệt.");
+      }
+      const sessionUser = sanitizeUser(user);
+      this.setSession(sessionUser);
+      return sessionUser;
+    },
+
+    getSession() {
+      try {
+        const raw = global.localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    },
+
+    setSession(user) {
+      try {
+        if (!user) {
+          global.localStorage.removeItem(SESSION_STORAGE_KEY);
+          return null;
+        }
+        const safe = sanitizeUser(user);
+        global.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(safe));
+        return safe;
+      } catch (e) {
+        return null;
+      }
+    },
+
+    logout() {
+      try {
+        global.localStorage.removeItem(SESSION_STORAGE_KEY);
+      } catch (e) {}
+    },
+  };
+
+  global.MathVizAPI = MathVizAPI;
+})(window);

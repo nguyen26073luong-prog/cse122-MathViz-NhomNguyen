@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
   </head>
-  <body>
+  <body data-page="question-bank">
     <header class="mobile-topbar">
-      <a class="brand-logo" href="index.html">MathViz THPT</a>
+      <a class="brand-logo" href="./index.html">MathViz THPT</a>
       <button
         type="button"
         class="menu-toggle-btn"
@@ -30,7 +30,7 @@
         aria-label="Menu điều hướng Giảng viên"
       >
         <div class="sidebar-header">
-          <a class="brand-logo" href="index.html">MathViz THPT</a>
+          <a class="brand-logo" href="./index.html">MathViz THPT</a>
           <span class="badge badge-secondary">Giáo viên</span>
         </div>
         <nav class="sidebar-nav" aria-label="Điều hướng Giảng viên">
@@ -56,6 +56,7 @@
           <button
             type="button"
             class="btn btn-primary"
+            data-open-question-modal
             aria-controls="question-form-modal"
           >
             + Thêm câu hỏi
@@ -64,63 +65,61 @@
 
         <section class="kpi-grid" aria-label="Thống kê ngân hàng câu hỏi">
           <article class="kpi-card">
-            <span class="kpi-value kpi-value--primary">320</span>
+            <span id="kpi-q-active" class="kpi-value kpi-value--primary">0</span>
             <span class="kpi-label">Câu đang dùng</span>
           </article>
           <article class="kpi-card">
-            <span class="kpi-value kpi-value--warning">45</span>
+            <span id="kpi-q-archived" class="kpi-value kpi-value--warning">0</span>
             <span class="kpi-label">Đã lưu trữ</span>
           </article>
           <article class="kpi-card">
-            <span class="kpi-value kpi-value--success">92%</span>
+            <span id="kpi-q-explained" class="kpi-value kpi-value--success">0%</span>
             <span class="kpi-label">Có lời giải chi tiết</span>
           </article>
         </section>
 
         <section class="list-panel" aria-labelledby="qb-list-heading">
-          <h2 id="qb-list-heading" class="card-title">
-            Câu hỏi theo Dạng bài &amp; Độ khó
-          </h2>
-          <div class="list-rows">
-            <article class="list-row">
-              <div class="list-row-title">
-                Tìm <var>m</var> để hàm bậc 3 có 2 cực trị trái dấu
-              </div>
-              <div class="list-row-meta">
-                Dạng: Cực trị • Trung bình • Có bẫy <var>m</var>
-              </div>
-              <div class="list-row-actions">
-                <span class="badge badge-success">Đang dùng</span>
-              </div>
-            </article>
-            <article class="list-row">
-              <div class="list-row-title">
-                Tính tích phân từng phần chứa hàm logarit
-              </div>
-              <div class="list-row-meta">Dạng: Tích phân • Vận dụng</div>
-              <div class="list-row-actions">
-                <span class="badge badge-success">Đang dùng</span>
-              </div>
-            </article>
-            <article class="list-row">
-              <div class="list-row-title">
-                Khoảng cách từ điểm đến mặt phẳng (Oxyz)
-              </div>
-              <div class="list-row-meta">Dạng: Hình 3D • Trung bình</div>
-              <div class="list-row-actions">
-                <span class="badge badge-success">Đang dùng</span>
-              </div>
-            </article>
-            <article class="list-row">
-              <div class="list-row-title">
-                Câu hỏi chương Số phức (chương trình 2018)
-              </div>
-              <div class="list-row-meta">Chuyển trạng thái Lưu trữ an toàn</div>
-              <div class="list-row-actions">
-                <span class="badge badge-warning">Đã lưu trữ</span>
-              </div>
-            </article>
+          <div class="card-header">
+            <h2 id="qb-list-heading" class="card-title">
+              Câu hỏi theo Dạng bài &amp; Độ khó
+            </h2>
           </div>
+
+          <div class="filter-bar" role="search" aria-label="Lọc câu hỏi">
+            <input
+              type="search"
+              id="qb-filter-search"
+              class="form-control"
+              placeholder="Tìm nội dung, mẹo giải, bẫy..."
+            />
+            <select id="qb-filter-dang" class="form-select" aria-label="Lọc theo dạng bài">
+              <option value="all">Tất cả dạng bài</option>
+              <option value="tim_cuc_tri">Tìm cực trị</option>
+              <option value="tiem_can">Đường tiệm cận</option>
+              <option value="don_dieu">Tính đơn điệu</option>
+              <option value="min_max">GTLN / GTNN</option>
+              <option value="tich_phan">Tích phân</option>
+              <option value="hinh_3d">Hình 3D / Oxyz</option>
+              <option value="mu_logarit">Mũ &amp; Logarit</option>
+              <option value="luong_giac">Lượng giác</option>
+              <option value="xac_suat">Xác suất</option>
+              <option value="thong_ke">Thống kê</option>
+            </select>
+            <select id="qb-filter-diff" class="form-select" aria-label="Lọc theo độ khó">
+              <option value="all">Tất cả độ khó</option>
+              <option value="nhan_biet">Nhận biết</option>
+              <option value="thong_hieu">Thông hiểu</option>
+              <option value="van_dung">Vận dụng</option>
+              <option value="van_dung_cao">Vận dụng cao</option>
+            </select>
+            <select id="qb-filter-status" class="form-select" aria-label="Lọc theo trạng thái">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Đang dùng</option>
+              <option value="archived">Đã lưu trữ</option>
+            </select>
+          </div>
+
+          <div id="qb-list-rows" class="list-rows"></div>
         </section>
 
         <section
@@ -128,40 +127,25 @@
           id="qb-system-states"
           aria-label="Các trạng thái giao diện"
         >
-          <article
-            class="state-card state-card--loading"
-            aria-label="Trạng thái đang tải"
-          >
+          <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
             <div class="skeleton skeleton-title"></div>
             <div class="skeleton skeleton-text"></div>
             <div class="skeleton skeleton-text--short"></div>
             <div class="skeleton skeleton-btn"></div>
           </article>
-          <article
-            class="state-card state-card--empty"
-            aria-label="Trạng thái danh sách rỗng"
-          >
+          <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
             <h2 class="state-title">Không tìm thấy câu hỏi nào</h2>
             <p class="state-desc">
-              Không có câu hỏi khớp với bộ lọc hiện tại. Hãy xóa bộ lọc hoặc
-              thêm câu hỏi mới.
+              Không có câu hỏi khớp với bộ lọc hiện tại. Hãy xóa bộ lọc hoặc thêm câu hỏi mới.
             </p>
-            <button type="button" class="btn btn-outline btn-sm">
-              Xóa bộ lọc
-            </button>
+            <button type="button" class="btn btn-outline btn-sm">Xóa bộ lọc</button>
           </article>
-          <article
-            class="state-card state-card--error"
-            role="alert"
-            aria-label="Trạng thái báo lỗi"
-          >
+          <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
             <h2 class="state-title">Lỗi tải ngân hàng câu hỏi</h2>
             <p class="state-desc">
               Không thể đọc dữ liệu câu hỏi từ kho lưu trữ. Vui lòng thử lại.
             </p>
-            <button type="button" class="btn btn-danger-solid btn-sm">
-              Thử lại
-            </button>
+            <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
           </article>
         </section>
       </main>
@@ -174,64 +158,81 @@
       aria-modal="true"
       aria-labelledby="q-form-heading"
     >
-      <div class="modal">
+      <div class="modal modal--wide">
         <div class="card-header">
           <h2 id="q-form-heading" class="card-title">
             Thêm / Chỉnh sửa câu hỏi
           </h2>
-          <button type="button" class="btn btn-outline btn-sm">Đóng</button>
+          <button type="button" class="btn btn-outline btn-sm" data-modal-close>Đóng</button>
         </div>
 
         <form id="question-form" class="form-stack" novalidate>
+          <input type="hidden" id="q-id" />
+
           <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="q-topic">Chuyên đề</label>
+              <select id="q-topic" class="form-select"></select>
+            </div>
             <div class="form-group">
               <label class="form-label" for="q-dang">Dạng bài</label>
               <select id="q-dang" class="form-select">
-                <option value="tim_cuc_tri" selected>Cực trị</option>
-                <option value="tich_phan">Tích phân</option>
-                <option value="hinh_3d">Hình 3D</option>
+                <option value="tim_cuc_tri">Tìm cực trị</option>
                 <option value="tiem_can">Đường tiệm cận</option>
+                <option value="don_dieu">Tính đơn điệu</option>
+                <option value="min_max">GTLN / GTNN</option>
+                <option value="tich_phan">Tích phân</option>
+                <option value="hinh_3d">Hình 3D / Oxyz</option>
+                <option value="mu_logarit">Mũ &amp; Logarit</option>
+                <option value="luong_giac">Lượng giác</option>
+                <option value="day_so">Dãy số</option>
+                <option value="gioi_han">Giới hạn</option>
+                <option value="dao_ham">Đạo hàm</option>
+                <option value="xac_suat">Xác suất</option>
+                <option value="thong_ke">Thống kê</option>
+                <option value="tap_hop">Tập hợp</option>
+                <option value="ham_so">Hàm số</option>
+                <option value="hinh_hoc">Hình học phẳng</option>
               </select>
             </div>
+          </div>
+
+          <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="q-difficulty">Độ khó</label>
               <select id="q-difficulty" class="form-select">
                 <option value="nhan_biet">Nhận biết</option>
-                <option value="thong_hieu" selected>Trung bình</option>
+                <option value="thong_hieu" selected>Thông hiểu</option>
                 <option value="van_dung">Vận dụng</option>
                 <option value="van_dung_cao">Vận dụng cao</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="q-answer">Đáp án đúng</label>
+              <select id="q-answer" class="form-select">
+                <option value="A">Đáp án A</option>
+                <option value="B">Đáp án B</option>
+                <option value="C">Đáp án C</option>
+                <option value="D">Đáp án D</option>
               </select>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="q-content"
-              >Nội dung câu hỏi &amp; Ký hiệu Toán học</label
-            >
-            <div
-              class="toolbar"
-              role="toolbar"
-              aria-label="Thanh công cụ ký hiệu Toán cho câu hỏi"
-            >
-              <div
-                class="toolbar-group"
-                role="group"
-                aria-label="Giải tích và Đại số"
-              >
+            <label class="form-label" for="q-content">Nội dung câu hỏi &amp; Ký hiệu Toán học</label>
+            <div class="toolbar" role="toolbar" aria-label="Thanh công cụ ký hiệu Toán cho câu hỏi">
+              <div class="toolbar-group" role="group" aria-label="Giải tích và Đại số">
                 <span class="badge badge-primary">Giải tích &amp; Đại số</span>
                 <button type="button" class="btn btn-outline btn-sm" title="Phân số">a/b</button>
                 <button type="button" class="btn btn-outline btn-sm" title="Căn thức">√</button>
                 <button type="button" class="btn btn-outline btn-sm" title="Lũy thừa">xⁿ</button>
                 <button type="button" class="btn btn-outline btn-sm" title="Chỉ số dưới">xₙ</button>
                 <button type="button" class="btn btn-outline btn-sm" title="Tích phân">∫</button>
-                <button type="button" class="btn btn-outline btn-sm" title="Logarit tự nhiên">ln</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Giới hạn">lim</button>
+                <button type="button" class="btn btn-outline btn-sm" title="Vô cực">∞</button>
                 <button type="button" class="btn btn-outline btn-sm" title="Đạo hàm">y'</button>
               </div>
-              <div
-                class="toolbar-group"
-                role="group"
-                aria-label="Hình học và Quan hệ"
-              >
+              <div class="toolbar-group" role="group" aria-label="Hình học và Quan hệ">
                 <span class="badge badge-secondary">Hình học &amp; Quan hệ</span>
                 <button type="button" class="btn btn-outline btn-sm" title="Pi">π</button>
                 <button type="button" class="btn btn-outline btn-sm" title="Vuông góc">⊥</button>
@@ -247,36 +248,65 @@
               id="q-content"
               class="form-textarea"
               rows="3"
+              placeholder="Nhập đề bài câu hỏi..."
               required
-            >Tính tích phân I = ∫₀² (3x² + 1) dx.</textarea>
+            ></textarea>
           </div>
 
-          <section class="list-row" aria-label="Xem trước công thức câu hỏi">
-            <p>
-              <strong>Xem trước:</strong> <var>I</var> = ∫<sub>0</sub><sup>2</sup>
-              (3<var>x</var><sup>2</sup> + 1) d<var>x</var> = (<var>x</var><sup>3</sup>
-              + <var>x</var>)|<sub>0</sub><sup>2</sup> = 10.
-            </p>
+          <section id="q-math-preview" class="math-preview" aria-label="Xem trước công thức câu hỏi">
+            <strong>Xem trước:</strong> <em>Chưa có nội dung để xem trước.</em>
           </section>
 
+          <div class="options-grid">
+            <div class="form-group">
+              <label class="form-label" for="q-opt-a">Phương án A</label>
+              <input type="text" id="q-opt-a" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="q-opt-b">Phương án B</label>
+              <input type="text" id="q-opt-b" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="q-opt-c">Phương án C</label>
+              <input type="text" id="q-opt-c" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="q-opt-d">Phương án D</label>
+              <input type="text" id="q-opt-d" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="q-tip">Mẹo giải nhanh</label>
+              <input type="text" id="q-tip" class="form-control" placeholder="Mẹo rút gọn thời gian..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="q-trap">Bẫy thường gặp</label>
+              <input type="text" id="q-trap" class="form-control" placeholder="Lỗi học sinh hay mắc..." />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label class="form-label" for="q-tip">Mẹo giải nhanh / Bẫy</label>
-            <input
-              type="text"
-              id="q-tip"
-              class="form-control"
-              value="Nguyên hàm là x³ + x, thế cận 2 được 2³ + 2 = 10."
-            />
+            <label class="form-label" for="q-explanation">Lời giải chi tiết</label>
+            <textarea
+              id="q-explanation"
+              class="form-textarea"
+              rows="2"
+              placeholder="Các bước giải ngắn gọn, rõ ràng..."
+            ></textarea>
           </div>
 
           <div class="flex flex-wrap gap-3">
             <button type="submit" class="btn btn-primary">Lưu câu hỏi</button>
-            <button type="reset" class="btn btn-outline">Làm mới</button>
+            <button type="button" class="btn btn-outline" data-modal-close>Hủy</button>
           </div>
         </form>
       </div>
     </div>
-    <div class="toast-container" aria-live="polite"></div>
+
+    <script src="../js/api.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/pages-manage.js"></script>
   </body>
 </html>
