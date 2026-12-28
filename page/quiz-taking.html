@@ -35,10 +35,13 @@
   <main class="container page-main">
     <div class="page-header mb-4">
       <div>
-        <h1 class="page-title">Đề luyện nhanh: Đạo hàm &amp; Cực trị (5 câu)</h1>
-        <p class="page-subtitle">Chọn đáp án, nộp bài để chấm tức thì và xem lời giải chi tiết cho câu sai</p>
+        <h1 class="page-title" id="quizPageTitle">Đề luyện nhanh: Đạo hàm &amp; Cực trị</h1>
+        <p class="page-subtitle" id="quizPageSubtitle">Chọn đáp án, nộp bài để chấm tức thì và xem lời giải chi tiết cho câu sai</p>
       </div>
-      <div class="flex gap-2">
+      <div class="flex gap-2 flex-wrap">
+        <select id="quizTopicSelect" class="form-select" aria-label="Chọn chuyên đề luyện tập" style="width:auto;min-width:220px">
+          <option value="">Tất cả chuyên đề (Tổng hợp)</option>
+        </select>
         <button type="button" id="retryWrongBtn" class="btn btn-secondary btn-sm is-hidden">Làm lại câu sai</button>
         <button type="button" id="submitQuizBtn" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
       </div>

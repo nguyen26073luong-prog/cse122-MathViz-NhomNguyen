@@ -69,8 +69,11 @@
           </div>
           <button type="button" id="jumpSolutionBtn" class="btn btn-outline btn-sm">Xem lời giải PDF</button>
         </div>
-        <iframe id="mockPdfFrame" title="Đề thi PDF" width="100%" height="460" src=""></iframe>
-        <p id="mockPdfNotice" class="text-muted m-0 mt-2"></p>
+        <iframe id="mockPdfFrame" class="pdf-viewer-frame" title="Đề thi PDF" src="about:blank"></iframe>
+        <div class="flex items-center justify-between flex-wrap gap-2 mt-2">
+          <p id="mockPdfNotice" class="text-muted m-0"></p>
+          <a id="openRawPdfLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm is-hidden">Mở tệp PDF gốc</a>
+        </div>
       </section>
 
       <section class="card">
@@ -84,7 +87,7 @@
       <section class="card">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
           <h2 class="card-title m-0">Đề thi 50 câu (10 câu / trang)</h2>
-          <div id="mcqPagination" class="flex gap-2"></div>
+          <div id="mcqPagination" class="flex gap-2 flex-wrap"></div>
         </div>
         <div id="mcqQuestionsList" class="form-stack"></div>
       </section>

@@ -41,32 +41,21 @@
     </div>
 
     <section class="kpi-grid kpi-grid--4 mb-4">
-      <div class="kpi-card"><span class="kpi-value kpi-value--primary">8.4</span><span class="kpi-label">Điểm trung bình</span></div>
-      <div class="kpi-card"><span class="kpi-value kpi-value--success">14 / 24</span><span class="kpi-label">Bài giảng đã hoàn thành</span></div>
-      <div class="kpi-card"><span class="kpi-value kpi-value--secondary">82%</span><span class="kpi-label">Tỷ lệ trả lời đúng</span></div>
-      <div class="kpi-card"><span class="kpi-value kpi-value--warning">Hình học 3D</span><span class="kpi-label">Chuyên đề cần ôn thêm</span></div>
+      <div class="kpi-card"><span class="kpi-value kpi-value--primary" id="progAvgScore">0.0</span><span class="kpi-label">Điểm trung bình</span></div>
+      <div class="kpi-card"><span class="kpi-value kpi-value--success" id="progLessonsDone">0 / 78</span><span class="kpi-label">Bài giảng đã hoàn thành</span></div>
+      <div class="kpi-card"><span class="kpi-value kpi-value--secondary" id="progAccuracy">0%</span><span class="kpi-label">Tỷ lệ trả lời đúng</span></div>
+      <div class="kpi-card"><span class="kpi-value kpi-value--warning" id="progWeakTopic">Chưa có</span><span class="kpi-label">Chuyên đề cần ôn thêm</span></div>
     </section>
 
     <div class="form-row-2 progress-grid">
       <section class="card">
-        <h2 class="card-title mb-4">Biểu đồ điểm số 5 lần làm đề gần nhất</h2>
-        <div class="progress-chart">
-          <div class="progress-chart-item"><div class="progress-bar progress-bar--primary progress-bar--1"></div><small class="text-muted">Đề 1 (7.2)</small></div>
-          <div class="progress-chart-item"><div class="progress-bar progress-bar--primary progress-bar--2"></div><small class="text-muted">Đề 2 (7.8)</small></div>
-          <div class="progress-chart-item"><div class="progress-bar progress-bar--primary progress-bar--3"></div><small class="text-muted">Đề 3 (7.6)</small></div>
-          <div class="progress-chart-item"><div class="progress-bar progress-bar--secondary progress-bar--4"></div><small class="text-muted">Đề 4 (8.6)</small></div>
-          <div class="progress-chart-item"><div class="progress-bar progress-bar--success progress-bar--5"></div><small class="text-muted">Đề 5 (9.0)</small></div>
-        </div>
+        <h2 class="card-title mb-4">Biểu đồ điểm số các lần làm đề gần nhất</h2>
+        <div class="progress-chart" id="scoreChart"></div>
       </section>
 
       <section class="card">
-        <h2 class="card-title mb-4">Tỷ lệ đúng theo chuyên đề</h2>
-        <div class="list-rows">
-          <div class="list-row"><div class="list-row-title">Ứng dụng đạo hàm</div><div class="list-row-actions"><span class="badge badge-success">90%</span></div></div>
-          <div class="list-row"><div class="list-row-title">Mũ &amp; Logarit</div><div class="list-row-actions"><span class="badge badge-primary">84%</span></div></div>
-          <div class="list-row"><div class="list-row-title">Nguyên hàm &amp; Tích phân</div><div class="list-row-actions"><span class="badge badge-primary">78%</span></div></div>
-          <div class="list-row"><div class="list-row-title">Khối đa diện &amp; Thể tích 3D</div><div class="list-row-actions"><span class="badge badge-warning">62%</span><a href="lesson-view.html" class="btn btn-secondary btn-sm">Ôn ngay</a></div></div>
-        </div>
+        <h2 class="card-title mb-4">Tỷ lệ đúng theo chuyên đề &amp; Gợi ý ôn tập</h2>
+        <div class="list-rows" id="topicAccuracyList"></div>
       </section>
     </div>
 

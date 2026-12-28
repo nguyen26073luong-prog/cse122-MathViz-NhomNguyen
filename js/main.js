@@ -597,6 +597,74 @@
 
   if (!global.MathVizAPI) {
     global.MathVizAPI = createFallbackAPI();
+  } else {
+    (function attachApiCompatShim(api) {
+      if (typeof api.list !== 'function' && typeof api.getAll === 'function') {
+        api.list = function (col, filters) { return api.getAll(col, filters); };
+      }
+      if (typeof api.get !== 'function' && typeof api.getById === 'function') {
+        api.get = function (col, id) { return api.getById(col, id); };
+      }
+      if (typeof api.clearSession !== 'function' && typeof api.logout === 'function') {
+        api.clearSession = function () { return api.logout(); };
+      }
+      if (typeof api.resetDb !== 'function' && typeof api.resetDB === 'function') {
+        api.resetDb = function () { return api.resetDB(); };
+      }
+      if (typeof api.register !== 'function') {
+        api.register = async function (payload) {
+          var data = payload || {};
+          var role = data.role === 'teacher' ? 'teacher' : 'student';
+          var fullName = String(data.fullName || '').trim();
+          var email = String(data.email || '').trim().toLowerCase();
+          var password = String(data.password || '');
+          if (fullName.length < 2) throw new Error('Vui lòng nhập họ và tên tối thiểu 2 ký tự.');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Địa chỉ email không hợp lệ.');
+          if (password.length < 6) throw new Error('Mật khẩu phải có tối thiểu 6 ký tự.');
+          var users = await api.getAll('users', { includeDeleted: true });
+          if (users.some(function (u) { return String(u.email || '').toLowerCase() === email; })) {
+            throw new Error('Email này đã tồn tại trong hệ thống.');
+          }
+          return api.create('users', {
+            fullName: fullName,
+            email: email,
+            password: password,
+            role: role,
+            grade: role === 'student' ? String(data.grade || '12') : null,
+            className: role === 'student' ? (String(data.grade || '12') + 'A1') : 'Chờ phân công',
+            status: role === 'teacher' ? 'pending' : 'active'
+          });
+        };
+      }
+      if (typeof api.requestPasswordReset !== 'function') {
+        api.requestPasswordReset = async function (email) {
+          var normalized = String(email || '').trim().toLowerCase();
+          var users = await api.getAll('users', { includeDeleted: true });
+          var found = users.find(function (u) { return String(u.email || '').toLowerCase() === normalized; });
+          if (!found) throw new Error('Không tìm thấy tài khoản nào với email này.');
+          if (found.status === 'disabled' || found.isDeleted) {
+            throw new Error('Tài khoản này đang bị vô hiệu hóa. Vui lòng liên hệ Quản trị viên.');
+          }
+          return { ok: true, email: normalized };
+        };
+      }
+      if (typeof api.getConfig !== 'function') {
+        api.getConfig = function () {
+          return safeJsonParse(localStorage.getItem(CONFIG_KEY), {
+            siteName: 'MathViz THPT',
+            academicYear: '2026–2027',
+            allowTeacherSelfRegister: true
+          });
+        };
+      }
+      if (typeof api.saveConfig !== 'function') {
+        api.saveConfig = function (cfg) {
+          var merged = Object.assign({}, api.getConfig(), cfg || {}, { updatedAt: new Date().toISOString() });
+          localStorage.setItem(CONFIG_KEY, JSON.stringify(merged));
+          return Promise.resolve(merged);
+        };
+      }
+    })(global.MathVizAPI);
   }
 
   function escapeHtml(str) {

@@ -49,6 +49,7 @@
           <strong id="heroFnLabel" class="hero-fn-label">Đồ thị mẫu: y = x³ - 3x + 2</strong>
           <span class="badge badge-primary">Tương tác trực tiếp</span>
         </div>
+        <p id="heroExtremaInfo" class="form-hint mb-3">2 cực trị tự động: C₁(-1; 4) • C₂(1; 0)</p>
         <canvas id="heroGraph" width="580" height="220" class="viz-canvas"></canvas>
         <div class="slider-grid slider-grid--hero">
           <label class="form-group">
@@ -73,19 +74,19 @@
 
     <section class="kpi-grid kpi-grid--4 mt-4" aria-label="Điểm nổi bật">
       <article class="kpi-card">
-        <span class="kpi-value kpi-value--primary">15+ Chuyên đề</span>
+        <span class="kpi-value kpi-value--primary" id="homeKpiTopics">24 Chuyên đề</span>
         <span class="kpi-label">Bám sát chương trình Toán lớp 10, 11, 12</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-value kpi-value--secondary">Đồ thị 2D &amp; Hình 3D</span>
+        <span class="kpi-value kpi-value--secondary" id="homeKpiTools">78 Công cụ 2D/3D</span>
         <span class="kpi-label">Kéo thanh trượt hệ số &amp; xoay khối chóp 360°</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-value kpi-value--success">320+ Câu hỏi</span>
+        <span class="kpi-value kpi-value--success" id="homeKpiQuestions">50 Câu • 60 Đề PDF</span>
         <span class="kpi-label">Gắn sẵn Mẹo giải nhanh &amp; Bẫy thường gặp</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-value kpi-value--warning">90 phút</span>
+        <span class="kpi-value kpi-value--warning" id="homeKpiExams">6 Đề luyện &amp; Thi 90p</span>
         <span class="kpi-label">Phiếu tô OMR 50 câu &amp; chấm điểm tức thì</span>
       </article>
     </section>
@@ -104,7 +105,7 @@
           <div class="list-row-meta">Lớp 12 • Giải tích • 12 bài giảng</div>
           <div class="list-row-actions">
             <span class="badge badge-primary">Trọng tâm THPT</span>
-            <a href="login.html" class="btn btn-primary btn-sm">Đăng nhập để học</a>
+            <a href="login.html?next=lesson-view.html%3FtopicId%3Dt-12-01" class="btn btn-primary btn-sm" data-topic-id="t-12-01">Đăng nhập để học</a>
           </div>
         </article>
         <article class="list-row">
@@ -112,7 +113,7 @@
           <div class="list-row-meta">Lớp 12 • Hình học 3D • 9 bài giảng</div>
           <div class="list-row-actions">
             <span class="badge badge-secondary">Mô phỏng 3D</span>
-            <a href="login.html" class="btn btn-secondary btn-sm">Đăng nhập để xem</a>
+            <a href="login.html?next=lesson-view.html%3FtopicId%3Dt-12-04" class="btn btn-secondary btn-sm" data-topic-id="t-12-04">Đăng nhập để xem</a>
           </div>
         </article>
         <article class="list-row">
@@ -120,7 +121,7 @@
           <div class="list-row-meta">Lớp 12 • Giải tích • 8 bài giảng</div>
           <div class="list-row-actions">
             <span class="badge badge-success">Nền tảng</span>
-            <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập luyện đề</a>
+            <a href="login.html?next=lesson-view.html%3FtopicId%3Dt-11-06" class="btn btn-outline btn-sm" data-topic-id="t-11-06">Đăng nhập luyện đề</a>
           </div>
         </article>
       </div>

@@ -33,7 +33,7 @@
         <h1 class="page-title">Thư viện đề minh họa &amp; Mẹo giải nhanh</h1>
         <p class="page-subtitle">Xem trước cấu trúc đề thi THPT Quốc gia và các câu hỏi mẫu kèm bẫy thường gặp</p>
       </div>
-      <a href="login.html" class="btn btn-primary">Đăng nhập để thi thử 50 câu</a>
+      <a href="login.html" class="btn btn-primary" id="sampleHeaderCta">Đăng nhập để thi thử 50 câu</a>
     </div>
 
     <div class="card mb-4">
@@ -104,9 +104,9 @@
         <div class="skeleton skeleton-btn"></div>
       </article>
       <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
-        <h2 class="state-title">Chưa có đề minh họa nào</h2>
-        <p class="state-desc">Thư viện đề mẫu đang được cập nhật, vui lòng quay lại sau.</p>
-        <a href="topics.html" class="btn btn-primary btn-sm">Xem chuyên đề</a>
+        <h2 class="state-title">Không tìm thấy đề minh họa phù hợp</h2>
+        <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc khối lớp / kỳ thi.</p>
+        <button type="button" id="sampleEmptyResetBtn" class="btn btn-primary btn-sm">Xóa bộ lọc</button>
       </article>
       <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
         <h2 class="state-title">Không thể tải thư viện đề mẫu</h2>

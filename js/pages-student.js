@@ -3,115 +3,58 @@
 
   const SAVED_TOPICS_KEY = "mathviz_saved_topics";
   const PINNED_FORMULAS_KEY = "mathviz_pinned_formulas";
+  const LETTERS = ["A", "B", "C", "D"];
+  const TF_SUB_LABELS = ["a", "b", "c", "d"];
 
-  const FALLBACK_TOPICS = [
-    { id: 1, title: "Chương 1: Mệnh đề và Tập hợp", grade: "G10", subject: "Giải tích", description: "Mệnh đề toán học, tập hợp và các phép toán trên tập hợp." },
-    { id: 2, title: "Chương 2: Bất phương trình bậc nhất hai ẩn", grade: "G10", subject: "Giải tích", description: "Biểu diễn miền nghiệm trên mặt phẳng tọa độ." },
-    { id: 3, title: "Chương 3: Hàm số bậc hai và Đồ thị", grade: "G10", subject: "Giải tích", description: "Parabol, đỉnh, trục đối xứng và ứng dụng." },
-    { id: 4, title: "Chương 4: Hệ thức lượng trong tam giác", grade: "G10", subject: "Hình học", description: "Định lí cosin, sin và giải tam giác." },
-    { id: 5, title: "Chương 5: Vectơ trong mặt phẳng", grade: "G10", subject: "Hình học", description: "Tổng, hiệu, tích vô hướng của hai vectơ." },
-    { id: 6, title: "Chương 6: Thống kê mô tả", grade: "G10", subject: "Giải tích", description: "Số trung bình, trung vị, tứ phân vị và phương sai." },
-    { id: 7, title: "Chương 7: Phương pháp tọa độ trong mặt phẳng Oxy", grade: "G10", subject: "Hình học", description: "Phương trình đường thẳng, đường tròn, ba đường conic." },
-    { id: 8, title: "Chương 8: Đại số tổ hợp & Xác suất", grade: "G10", subject: "Giải tích", description: "Hoán vị, chỉnh hợp, tổ hợp và nhị thức Newton." },
-    { id: 9, title: "Chương 1: Hàm số lượng giác & Phương trình lượng giác", grade: "G11", subject: "Giải tích", description: "Đồ thị sin, cos, tan, cot và công thức lượng giác." },
-    { id: 10, title: "Chương 2: Dãy số, Cấp số cộng & Cấp số nhân", grade: "G11", subject: "Giải tích", description: "Số hạng tổng quát và tổng n số hạng đầu." },
-    { id: 11, title: "Chương 3: Giới hạn & Hàm số liên tục", grade: "G11", subject: "Giải tích", description: "Giới hạn dãy số, giới hạn hàm số và tính liên tục." },
-    { id: 12, title: "Chương 4: Đường thẳng và Mặt phẳng trong không gian", grade: "G11", subject: "Hình học", description: "Quan hệ song song và thiết diện hình chóp." },
-    { id: 13, title: "Chương 5: Các số đặc trưng đo xu thế trung tâm", grade: "G11", subject: "Giải tích", description: "Mẫu số liệu ghép nhóm và trung vị." },
-    { id: 14, title: "Chương 6: Hàm số mũ & Hàm số logarit", grade: "G11", subject: "Giải tích", description: "Lũy thừa, logarit, phương trình và bất phương trình." },
-    { id: 15, title: "Chương 7: Quan hệ vuông góc trong không gian", grade: "G11", subject: "Hình học", description: "Góc và khoảng cách trong không gian 3D." },
-    { id: 16, title: "Chương 8: Đạo hàm cấp một & Tiếp tuyến", grade: "G11", subject: "Giải tích", description: "Quy tắc tính đạo hàm và ý nghĩa hình học." },
-    { id: 17, title: "Chương 1: Ứng dụng đạo hàm & Khảo sát hàm số", grade: "G12", subject: "Giải tích", description: "Đơn điệu, cực trị, GTLN-GTNN, tiệm cận và đồ thị." },
-    { id: 18, title: "Chương 2: Vectơ & Hệ tọa độ trong không gian Oxyz", grade: "G12", subject: "Hình học", description: "Tọa độ điểm, vectơ và biểu thức tọa độ." },
-    { id: 19, title: "Chương 3: Các số đặc trưng đo mức độ phân tán", grade: "G12", subject: "Giải tích", description: "Khoảng biến thiên, phương sai và độ lệch chuẩn." },
-    { id: 20, title: "Chương 4: Nguyên hàm & Tích phân", grade: "G12", subject: "Giải tích", description: "Ứng dụng tính diện tích hình phẳng và thể tích." },
-    { id: 21, title: "Chương 5: Phương trình mặt phẳng, đường thẳng, mặt cầu", grade: "G12", subject: "Hình học", description: "Hình học giải tích Oxyz nâng cao." },
-    { id: 22, title: "Chương 6: Xác suất có điều kiện & Công thức Bayes", grade: "G12", subject: "Giải tích", description: "Sơ đồ cây, xác suất toàn phần và Bayes." },
-    { id: 23, title: "Chương 7: Ôn tập tổng hợp Giải tích THPT", grade: "G12", subject: "Giải tích", description: "Hệ thống hóa hàm số, mũ-logarit và tích phân." },
-    { id: 24, title: "Chương 8: Ôn tập tổng hợp Hình học & Oxyz", grade: "G12", subject: "Hình học", description: "Tổng hợp khối đa diện 3D và tọa độ Oxyz." },
-  ];
+  const TF_SCORE_MAP = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
 
-  const FALLBACK_QUESTIONS = [
-    { id: 1, content: "Hàm số y = x³ − 3x có bao nhiêu điểm cực trị?", options: ["A. 0", "B. 1", "C. 2", "D. 3"], correctAnswer: "C", tip: "y' = 3x² − 3 có 2 nghiệm phân biệt.", explanation: "y' = 3x² − 3 = 0 ⇔ x = ±1 nên hàm số có 2 điểm cực trị." },
-    { id: 2, content: "Tìm tất cả giá trị m để y = x³ − 3mx² + 3(m² − 1)x − m³ có 2 cực trị trái dấu.", options: ["A. m < −1 hoặc m > 1", "B. −1 < m < 1", "C. m > 1", "D. m < 1"], correctAnswer: "B", tip: "Hai cực trị trái dấu ⇔ x₁·x₂ < 0.", explanation: "x² − 2mx + m² − 1 = 0 có tích P = m² − 1 < 0 ⇔ −1 < m < 1." },
-    { id: 3, content: "Đồ thị y = (2x + 1)/(x − 1) có tiệm cận đứng và ngang là:", options: ["A. x = 1; y = 2", "B. x = −1; y = 2", "C. x = 2; y = 1", "D. x = 1; y = −1"], correctAnswer: "A", tip: "TCĐ: mẫu = 0; TCN: tỉ số hệ số x.", explanation: "x = 1 là TCĐ, y = 2 là TCN." },
-    { id: 4, content: "Tính tích phân I = ∫₀² (3x² + 1) dx.", options: ["A. 8", "B. 10", "C. 12", "D. 6"], correctAnswer: "B", tip: "Nguyên hàm là x³ + x.", explanation: "(x³ + x)|₀² = 8 + 2 = 10." },
-    { id: 5, content: "Trong Oxyz, khoảng cách từ M(1; 2; −1) đến (P): 2x − 2y + z + 6 = 0 là:", options: ["A. 1", "B. 2", "C. 3", "D. 4/3"], correctAnswer: "A", tip: "Độ dài VTPT là √(4 + 4 + 1) = 3.", explanation: "d = |2 − 4 − 1 + 6| / 3 = 1." },
-  ];
-
-  const FALLBACK_FORMULAS = [
-    { id: 1, topic: "Đạo hàm", title: "Đạo hàm hàm hợp cơ bản", expression: "(uⁿ)' = n·uⁿ⁻¹·u' ; (√u)' = u' / (2√u)", note: "Áp dụng tìm cực trị và xét tính đơn điệu." },
-    { id: 2, topic: "Đạo hàm", title: "Đạo hàm hàm lượng giác", expression: "(sin x)' = cos x ; (cos x)' = -sin x", note: "Nhớ dấu trừ ở đạo hàm cos x." },
-    { id: 3, topic: "Đạo hàm", title: "Đạo hàm hàm mũ & logarit", expression: "(eˣ)' = eˣ ; (ln x)' = 1/x", note: "Với cơ số a: (aˣ)' = aˣ·ln a." },
-    { id: 4, topic: "Đạo hàm", title: "Phương trình tiếp tuyến", expression: "y - y₀ = f'(x₀)(x - x₀)", note: "Hệ số góc k = f'(x₀)." },
-    { id: 5, topic: "Logarit", title: "Công thức đổi cơ số Logarit", expression: "logₐ(b) = log_c(b) / log_c(a)", note: "Điều kiện a, b, c > 0 và a, c ≠ 1." },
-    { id: 6, topic: "Logarit", title: "Logarit của tích & thương", expression: "logₐ(bc) = logₐb + logₐc", note: "Tách logarit chú ý điều kiện dương." },
-    { id: 7, topic: "Logarit", title: "Logarit của lũy thừa", expression: "logₐ(bⁿ) = n·logₐb", note: "Nếu n chẵn nhớ trị tuyệt đối |b|." },
-    { id: 8, topic: "Logarit", title: "Nghiệm phương trình mũ cơ bản", expression: "aˣ = b ⇔ x = logₐb (b > 0)", note: "Vô nghiệm nếu b ≤ 0." },
-    { id: 9, topic: "Tích phân", title: "Nguyên hàm lũy thừa", expression: "∫ xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1)", note: "Với n = -1: ∫ (1/x)dx = ln|x| + C." },
-    { id: 10, topic: "Tích phân", title: "Tích phân từng phần", expression: "∫ₐᵇ u dv = (u·v)|ₐᵇ − ∫ₐᵇ v du", note: "Ưu tiên đặt u: Nhất lô, nhì đa, tam lượng, tứ mũ." },
-    { id: 11, topic: "Tích phân", title: "Diện tích hình phẳng", expression: "S = ∫ₐᵇ |f(x) - g(x)| dx", note: "Giải f(x) = g(x) để tách dấu giá trị tuyệt đối." },
-    { id: 12, topic: "Tích phân", title: "Thể tích vật thể tròn xoay", expression: "V = π ∫ₐᵇ [f(x)]² dx", note: "Nhớ nhân π và bình phương f(x)." },
-    { id: 13, topic: "Hình học 3D", title: "Thể tích khối chóp", expression: "V = (1/3) · S_đáy · h", note: "h là khoảng cách từ đỉnh đến mặt đáy." },
-    { id: 14, topic: "Hình học 3D", title: "Thể tích khối lăng trụ", expression: "V = S_đáy · h", note: "Không có hệ số 1/3." },
-    { id: 15, topic: "Hình học 3D", title: "Thể tích khối nón & trụ", expression: "V_nón = (1/3)πR²h ; V_trụ = πR²h", note: "Diện tích xung quanh nón: πRl." },
-    { id: 16, topic: "Hình học 3D", title: "Diện tích & Thể tích mặt cầu", expression: "S = 4πR² ; V = (4/3)πR³", note: "R là bán kính mặt cầu." },
-    { id: 17, topic: "Oxyz", title: "Khoảng cách điểm đến mặt phẳng", expression: "d(M, (P)) = |Ax₀ + By₀ + Cz₀ + D| / √(A² + B² + C²)", note: "Kiểm tra kỹ dấu tự do D." },
-    { id: 18, topic: "Oxyz", title: "Tích có hướng hai vectơ", expression: "[u, v] ⊥ u và [u, v] ⊥ v", note: "Dùng tìm VTPT mặt phẳng." },
-    { id: 19, topic: "Oxyz", title: "Phương trình mặt cầu", expression: "(x - a)² + (y - b)² + (z - c)² = R²", note: "Tâm I(a; b; c), bán kính R." },
-    { id: 20, topic: "Oxyz", title: "Góc giữa hai đường thẳng", expression: "cos(d₁, d₂) = |u₁·u₂| / (|u₁|·|u₂|)", note: "Luôn lấy trị tuyệt đối ở tử số." },
-    { id: 21, topic: "Xác suất", title: "Xác suất cổ điển", expression: "P(A) = n(A) / n(Ω)", note: "0 ≤ P(A) ≤ 1." },
-    { id: 22, topic: "Xác suất", title: "Quy tắc cộng xác suất", expression: "P(A ∪ B) = P(A) + P(B) - P(A ∩ B)", note: "Nếu xung khắc thì P(A ∩ B) = 0." },
-    { id: 23, topic: "Xác suất", title: "Xác suất có điều kiện", expression: "P(A|B) = P(A ∩ B) / P(B)", note: "Điều kiện P(B) > 0." },
-    { id: 24, topic: "Xác suất", title: "Công thức Bayes", expression: "P(B|A) = [P(B)·P(A|B)] / P(A)", note: "Kết hợp xác suất toàn phần ở mẫu." },
-  ];
-
-  function getCurrentUser() {
-    try {
-      const raw = window.localStorage.getItem("mathviz_current_user") || window.localStorage.getItem("currentUser");
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function isLoggedInStudent() {
-    const u = getCurrentUser();
-    return Boolean(u && u.role && u.role !== "guest");
-  }
-
-  function buildSamplePdfExams() {
-    const terms = ["GK1", "CK1", "GK2", "CK2"];
-    const grades = ["10", "11", "12"];
-    const list = [];
-    let id = 1;
-    for (const grade of grades) {
-      for (const term of terms) {
-        for (let k = 1; k <= 5; k++) {
-          list.push({
-            id: `pdf-${id}`,
-            title: `Đề thi Toán ${grade} — ${term} (Đề số 0${k})`,
-            grade,
-            term,
-            durationMinute: term.startsWith("CK") ? 90 : 45,
-            questionCount: term.startsWith("CK") ? 50 : 25,
-          });
-          id += 1;
-        }
-      }
-    }
-    return list;
-  }
+  let activePdfBlobUrl = null;
 
   function getApi() {
     return window.MathVizAPI || null;
+  }
+
+  function getUi() {
+    return window.MathVizUI || null;
+  }
+
+  function escapeHtml(value) {
+    const ui = getUi();
+    if (ui && typeof ui.escapeHtml === "function") {
+      return ui.escapeHtml(value);
+    }
+    return String(value === undefined || value === null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getCurrentUser() {
+    const ui = getUi();
+    if (ui && typeof ui.getSession === "function") {
+      const s = ui.getSession();
+      if (s) return s;
+    }
+    const api = getApi();
+    if (api && typeof api.getSession === "function") {
+      const s = api.getSession();
+      if (s) return s;
+    }
+    return null;
+  }
+
+  function isLoggedIn() {
+    const u = getCurrentUser();
+    return Boolean(u && u.role && u.role !== "guest");
   }
 
   function readStorageArray(key) {
     try {
       const raw = window.localStorage.getItem(key);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      return Array.isArray(parsed) ? parsed.map(String) : [];
     } catch {
       return [];
     }
@@ -119,44 +62,238 @@
 
   function writeStorageArray(key, arr) {
     try {
-      window.localStorage.setItem(key, JSON.stringify(arr));
+      window.localStorage.setItem(key, JSON.stringify(arr.map(String)));
     } catch {}
   }
 
   function showToast(message, type = "info") {
-    const container = document.getElementById("toastContainer");
+    const ui = getUi();
+    if (ui && typeof ui.showToast === "function") {
+      ui.showToast(message, type);
+      return;
+    }
+    const container = document.getElementById("toastContainer") || document.querySelector(".toast-container");
     if (!container) return;
     const toast = document.createElement("div");
-    toast.className = `toast toast-${type}`;
+    toast.className = `toast toast--${type === "danger" ? "error" : type}`;
     toast.textContent = message;
     container.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
+    setTimeout(() => toast.remove(), 3200);
   }
 
   function toggleSectionState(sectionId, mainEls, mode) {
     const section = document.getElementById(sectionId);
-    if (!section) return;
-    const loading = section.querySelector(".state-card--loading");
-    const empty = section.querySelector(".state-card--empty");
-    const error = section.querySelector(".state-card--error");
+    const list = (mainEls || []).filter(Boolean);
+    const ui = getUi();
 
-    if (mode === "ready") {
-      section.classList.add("is-hidden");
-      mainEls.forEach((el) => el?.classList.remove("is-hidden"));
+    if (mode === "ready" || mode === "normal") {
+      if (ui && typeof ui.setStateView === "function" && section) {
+        ui.setStateView(section, "normal");
+      } else if (section) {
+        section.classList.add("is-hidden");
+      }
+      list.forEach((el) => el.classList.remove("is-hidden"));
       return;
     }
 
-    mainEls.forEach((el) => el?.classList.add("is-hidden"));
-    section.classList.remove("is-hidden");
-    loading?.classList.toggle("is-hidden", mode !== "loading");
-    empty?.classList.toggle("is-hidden", mode !== "empty");
-    error?.classList.toggle("is-hidden", mode !== "error");
+    list.forEach((el) => el.classList.add("is-hidden"));
+    if (ui && typeof ui.setStateView === "function" && section) {
+      ui.setStateView(section, mode);
+    } else if (section) {
+      section.classList.remove("is-hidden");
+    }
   }
 
   function formatTimer(seconds) {
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
+    const safe = Math.max(0, Math.floor(Number(seconds) || 0));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function formatDateVi(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("vi-VN");
+  }
+
+  function normalizeOption(opt, idx) {
+    const letter = LETTERS[idx] || String.fromCharCode(65 + idx);
+    const raw = String(opt === undefined || opt === null ? "" : opt).trim();
+    const cleaned = raw.replace(/^[A-D]\s*[.):]\s*/i, "");
+    return { letter, text: cleaned || raw };
+  }
+
+  function normalizeNumericAnswer(raw) {
+    return String(raw === undefined || raw === null ? "" : raw)
+      .trim()
+      .replace(/,/g, ".")
+      .replace(/\s+/g, "");
+  }
+
+  function isShortAnswerMatch(userVal, keyVal) {
+    const u = normalizeNumericAnswer(userVal);
+    const k = normalizeNumericAnswer(keyVal);
+    if (!u) return false;
+    const un = Number(u);
+    const kn = Number(k);
+    if (Number.isFinite(un) && Number.isFinite(kn)) {
+      return Math.abs(un - kn) < 1e-4;
+    }
+    return u.toLowerCase() === k.toLowerCase();
+  }
+
+  function toAsciiPdfText(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .replace(/[^\x20-\x7E]/g, " ")
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)");
+  }
+
+  function buildPreviewPdfBlobUrl(pdfExam) {
+    if (activePdfBlobUrl) {
+      try {
+        URL.revokeObjectURL(activePdfBlobUrl);
+      } catch {}
+      activePdfBlobUrl = null;
+    }
+
+    const solutionPage = Number(pdfExam?.solutionPage) || 0;
+    const totalPages = Math.max(solutionPage || 2, 2);
+    const title = toAsciiPdfText(pdfExam?.title || "De thi Toan THPT");
+    const school = toAsciiPdfText(pdfExam?.school || "MathViz THPT");
+    const year = toAsciiPdfText(pdfExam?.year || "2025-2026");
+    const grade = toAsciiPdfText(pdfExam?.grade || "12");
+    const term = toAsciiPdfText(pdfExam?.term || "THPT");
+    const duration = toAsciiPdfText(pdfExam?.durationMinute || 90);
+    const hasKey = Boolean(pdfExam?.answerKey);
+
+    function makePageStream(lines) {
+      const ops = ["BT", "/F1 13 Tf", "48 770 Td", "18 TL"];
+      lines.forEach((line, i) => {
+        if (i === 0) ops.push(`(${toAsciiPdfText(line)}) Tj`);
+        else ops.push(`T* (${toAsciiPdfText(line)}) Tj`);
+      });
+      ops.push("ET");
+      return ops.join("\n");
+    }
+
+    const pageContents = [];
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1) {
+        pageContents.push(
+          makePageStream([
+            `MATHVIZ THPT - DE THI MAU (TRANG ${p}/${totalPages})`,
+            "------------------------------------------------------------",
+            title,
+            `Truong: ${school} | Nam hoc: ${year}`,
+            `Khoi lop: ${grade} | Ky thi: ${term} | Thoi gian: ${duration} phut`,
+            "",
+            "CAU TRUC PHIEU TRA LOI CHUAN BO GD&DT (THANG DIEM 10):",
+            "  Phan I  : 12 cau Trac nghiem nhieu lua chon (0.25d / cau = 3.0d)",
+            "  Phan II : 4 cau Dung / Sai (moi cau 4 y a, b, c, d = 4.0d)",
+            "            (1 y = 0.1d | 2 y = 0.25d | 3 y = 0.5d | 4 y = 1.0d)",
+            "  Phan III: 6 cau Tra loi ngan (0.5d / cau = 3.0d)",
+            "",
+            hasKey
+              ? "De nay DA CO dap an chuan de he thong tu dong cham diem."
+              : "De nay se duoc gui Giao vien cham va nhan xet sau khi nop.",
+            solutionPage
+              ? `Trang loi giai chi tiet: Trang ${solutionPage} (bam 'Xem loi giai PDF').`
+              : "Luu y: Bai thi danh cho muc dich xem truoc khi chua nap file goc.",
+            "",
+            `Duong dan file goc: ${pdfExam?.pdfPath || ""}`,
+          ])
+        );
+      } else if (solutionPage && p === solutionPage) {
+        const keyLines = [
+          `TRANG LOI GIAI & DAP AN CHI TIET (TRANG ${p}/${totalPages})`,
+          "------------------------------------------------------------",
+          title,
+          "",
+        ];
+        if (hasKey && pdfExam.answerKey) {
+          const p1 = (pdfExam.answerKey.part1 || []).map((x, idx) => `${idx + 1}:${x}`).join("  ");
+          keyLines.push("Phan I (12 TN): " + p1);
+          keyLines.push("Phan II (4 D/S):");
+          (pdfExam.answerKey.part2 || []).forEach((q, idx) => {
+            const txt = (q.sub || []).map((b, j) => `${TF_SUB_LABELS[j]}) ${b ? "D" : "S"}`).join("  ");
+            keyLines.push(`  Cau ${idx + 1}: ${txt}`);
+          });
+          keyLines.push("Phan III (6 TLN): " + (pdfExam.answerKey.part3 || []).map((x, idx) => `${idx + 1}:${x}`).join("  "));
+        } else {
+          keyLines.push("1. Chuyen doi cong thuc va xet dieu kien xac dinh truoc khi giai.");
+          keyLines.push("2. Kiem tra ky cac truong hop bien va dau dao ham / tham so.");
+          keyLines.push("3. Doi chieu ket qua o phieu ben phai va nop bai de GV nhan xet.");
+        }
+        pageContents.push(makePageStream(keyLines));
+      } else {
+        const midLines = [
+          `NOI DUNG DE THI - TRANG ${p}/${totalPages}`,
+          "------------------------------------------------------------",
+          title,
+          "",
+          `Cau hoi minh hoa trang ${p}: Hay su dung phieu tra loi 3 phan ben phai`,
+          "de ghi nhan dap an cho tung cau trong bo de nay.",
+        ];
+        if (p === totalPages && hasKey && pdfExam.answerKey && !solutionPage) {
+          midLines.push("");
+          midLines.push("THONG TIN: De co dap an tu dong cham khi nop bai.");
+        }
+        pageContents.push(makePageStream(midLines));
+      }
+    }
+
+    const objects = [];
+    const pageObjNums = [];
+    // 1: Catalog, 2: Pages, 3: Font
+    objects.push(null); // placeholder 1
+    objects.push(null); // placeholder 2
+    objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"); // 3
+
+    for (let i = 0; i < totalPages; i++) {
+      const contentNum = 4 + i * 2;
+      const pageNum = contentNum + 1;
+      const stream = pageContents[i];
+      objects.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+      objects.push(
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentNum} 0 R >>`
+      );
+      pageObjNums.push(`${pageNum} 0 R`);
+    }
+
+    objects[0] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objects[1] = `<< /Type /Pages /Kids [ ${pageObjNums.join(" ")} ] /Count ${totalPages} >>`;
+
+    const encoder = new TextEncoder();
+    const parts = ["%PDF-1.4\n"];
+    let offset = encoder.encode(parts[0]).length;
+    const offsets = [0];
+
+    for (let i = 0; i < objects.length; i++) {
+      offsets.push(offset);
+      const chunk = `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+      parts.push(chunk);
+      offset += encoder.encode(chunk).length;
+    }
+
+    const xrefOffset = offset;
+    parts.push(`xref\n0 ${objects.length + 1}\n`);
+    parts.push("0000000000 65535 f \n");
+    for (let i = 1; i < offsets.length; i++) {
+      parts.push(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+    }
+    parts.push(`trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+    const blob = new Blob([parts.join("")], { type: "application/pdf" });
+    activePdfBlobUrl = URL.createObjectURL(blob);
+    return activePdfBlobUrl;
   }
 
   /* ==================== 1. index.html ==================== */
@@ -173,6 +310,7 @@
     const valC = document.getElementById("valC");
     const valD = document.getElementById("valD");
     const label = document.getElementById("heroFnLabel");
+    const extremaEl = document.getElementById("heroExtremaInfo");
 
     const drawHero = () => {
       const a = parseFloat(sliderA?.value ?? "1") || 0;
@@ -193,6 +331,18 @@
         if (label) {
           label.textContent = `Đồ thị mẫu: ${window.MathVizG12.formatFormula(a, b, c, d)}`;
         }
+        if (extremaEl && typeof window.MathVizG12.getExtrema === "function") {
+          const extrema = window.MathVizG12.getExtrema(a, b, c, d);
+          if (Math.abs(a) < 1e-9) {
+            extremaEl.textContent = "Trường hợp suy biến (a = 0): đồ thị không phải hàm bậc 3.";
+          } else if (extrema.length === 2) {
+            const fmt = (n) => window.MathViz.formatNum(n);
+            extremaEl.textContent =
+              `2 cực trị tự động: C₁(${fmt(extrema[0].x)}; ${fmt(extrema[0].y)}) • C₂(${fmt(extrema[1].x)}; ${fmt(extrema[1].y)})`;
+          } else {
+            extremaEl.textContent = "Δ' = b² − 3ac ≤ 0: Hàm số không có cực trị (đơn điệu trên ℝ).";
+          }
+        }
       }
     };
 
@@ -202,29 +352,49 @@
     window.addEventListener("resize", drawHero);
     drawHero();
 
+    const kpiTopics = document.getElementById("homeKpiTopics");
+    const kpiTools = document.getElementById("homeKpiTools");
+    const kpiQuestions = document.getElementById("homeKpiQuestions");
+    const kpiExams = document.getElementById("homeKpiExams");
     const kpiValues = document.querySelectorAll(".kpi-grid .kpi-value");
+
     const api = getApi();
-    if (api && kpiValues.length >= 3) {
+    if (api) {
       try {
-        const [topics, questions, exams] = await Promise.all([
+        const [topics, lessons, questions, exams, pdfExams] = await Promise.all([
           api.getAll("topics"),
+          api.getAll("lessons"),
           api.getAll("questions"),
           api.getAll("exams"),
+          api.getAll("pdfExams"),
         ]);
-        if (Array.isArray(topics)) kpiValues[0].textContent = `${topics.length} Chuyên đề`;
-        if (Array.isArray(questions)) kpiValues[2].textContent = `${questions.length}+ Câu hỏi`;
-        if (Array.isArray(exams)) kpiValues[3].textContent = `${exams.length} Đề thi`;
+        const tEl = kpiTopics || kpiValues[0];
+        const toolEl = kpiTools || kpiValues[1];
+        const qEl = kpiQuestions || kpiValues[2];
+        const eEl = kpiExams || kpiValues[3];
+
+        if (tEl && Array.isArray(topics)) tEl.textContent = `${topics.length} Chuyên đề`;
+        if (toolEl && Array.isArray(lessons)) toolEl.textContent = `${lessons.length} Công cụ 2D/3D`;
+        if (qEl && Array.isArray(questions)) {
+          const pdfCount = Array.isArray(pdfExams) ? pdfExams.length : 0;
+          qEl.textContent = pdfCount > 0 ? `${questions.length} Câu • ${pdfCount} Đề PDF` : `${questions.length} Câu hỏi`;
+        }
+        if (eEl && Array.isArray(exams)) eEl.textContent = `${exams.length} Đề luyện & Thi 90p`;
       } catch {}
     }
 
+    const loggedIn = isLoggedIn();
+    const featuredIds = ["t-12-01", "t-12-04", "t-11-06"];
     const featuredCtas = document.querySelectorAll(".list-panel .list-row-actions a");
-    const loggedIn = isLoggedInStudent();
-    featuredCtas.forEach((a) => {
+    featuredCtas.forEach((a, idx) => {
+      const tid = a.getAttribute("data-topic-id") || featuredIds[idx] || "t-12-01";
+      const target = `lesson-view.html?topicId=${encodeURIComponent(tid)}`;
       if (loggedIn) {
-        a.href = "lesson-view.html";
+        a.href = target;
         a.textContent = "Học ngay →";
       } else {
-        a.href = "login.html?next=lesson-view.html";
+        a.href = `login.html?next=${encodeURIComponent(target)}`;
+        a.textContent = "Đăng nhập để học";
       }
     });
   }
@@ -240,17 +410,33 @@
     const resetBtn = document.getElementById("resetFilterBtn");
     const emptyResetBtn = document.getElementById("emptyResetBtn");
     const savedBadge = document.getElementById("savedCountBadge");
+    const statesEl = document.getElementById("topicsStates");
 
     let allTopics = [];
     let allLessons = [];
     let savedIds = readStorageArray(SAVED_TOPICS_KEY);
-    const loggedIn = isLoggedInStudent();
+    const loggedIn = isLoggedIn();
 
     const updateSavedBadge = () => {
       if (!savedBadge) return;
       savedBadge.textContent = loggedIn
-        ? `Đã lưu: ${savedIds.length} chuyên đề`
-        : `Tổng: ${allTopics.length} chương GDPT 2018`;
+        ? `Đã lưu: ${savedIds.length} / ${allTopics.length} chương`
+        : `${allTopics.length} chương chuẩn GDPT 2018`;
+    };
+
+    const syncBranchOptions = () => {
+      if (!branchFilter || allTopics.length === 0) return;
+      const current = branchFilter.value || "all";
+      const branches = Array.from(
+        new Set(allTopics.map((t) => String(t.branch || t.subject || "").trim()).filter(Boolean))
+      );
+      if (branches.length === 0) return;
+      branchFilter.innerHTML =
+        '<option value="all">Tất cả phân môn</option>' +
+        branches.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+      if (branches.includes(current) || current === "all") {
+        branchFilter.value = current;
+      }
     };
 
     const renderTopics = () => {
@@ -259,14 +445,15 @@
       const branch = branchFilter?.value || "all";
 
       const filtered = allTopics.filter((t) => {
+        const topicBranch = String(t.branch || t.subject || "");
         const matchKw =
           !kw ||
-          t.title.toLowerCase().includes(kw) ||
-          (t.description || "").toLowerCase().includes(kw);
+          String(t.title || "").toLowerCase().includes(kw) ||
+          String(t.description || "").toLowerCase().includes(kw) ||
+          topicBranch.toLowerCase().includes(kw);
         const matchGrade =
-          grade === "all" || String(t.grade || "").includes(grade);
-        const matchBranch =
-          branch === "all" || (t.subject || "") === branch;
+          grade === "all" || String(t.grade || "").replace(/\D/g, "") === String(grade);
+        const matchBranch = branch === "all" || topicBranch === branch;
         return matchKw && matchGrade && matchBranch;
       });
 
@@ -279,34 +466,60 @@
       toggleSectionState("topicsStates", [listEl], "ready");
       listEl.innerHTML = filtered
         .map((t) => {
-          const isSaved = savedIds.includes(Number(t.id));
-          const topicLessons = allLessons.filter((l) => Number(l.topicId) === Number(t.id));
+          const tid = String(t.id);
+          const isSaved = savedIds.includes(tid);
+          const gradeNum = String(t.grade || "12").replace(/\D/g, "") || "12";
+          const topicBranch = t.branch || t.subject || "Toán THPT";
+          const topicLessons = allLessons
+            .filter((l) => String(l.topicId) === tid)
+            .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+
           const roadmapHtml = topicLessons.length
-            ? topicLessons.map((l) => `<li>${l.title}</li>`).join("")
-            : "<li>Bài 1: Khái niệm & Lý thuyết trọng tâm</li><li>Bài 2: Bài tập vận dụng & Trực quan hóa</li>";
+            ? topicLessons
+                .map(
+                  (l) =>
+                    `<li class="mt-2">• <strong>${escapeHtml(l.title)}</strong>${l.vizTitle ? ` <span class="badge badge-secondary">${escapeHtml(l.vizTitle)}</span>` : ""}</li>`
+                )
+                .join("")
+            : '<li class="mt-2">• Bài học đang được Giáo viên cập nhật.</li>';
+
+          const nextLessonUrl = `lesson-view.html?topicId=${encodeURIComponent(tid)}`;
+          const quizUrl = `quiz-taking.html?topicId=${encodeURIComponent(tid)}`;
 
           const actionsHtml = loggedIn
             ? `
-              <button type="button" class="btn btn-sm ${isSaved ? "btn-success" : "btn-outline"}" data-save-topic="${t.id}">
+              <button type="button" class="btn btn-outline btn-sm" data-toggle-roadmap="${escapeHtml(tid)}">Xem lộ trình (${topicLessons.length})</button>
+              <button type="button" class="btn btn-sm ${isSaved ? "btn-success" : "btn-outline"}" data-save-topic="${escapeHtml(tid)}">
                 ${isSaved ? "✓ Đã lưu" : "+ Lưu lộ trình"}
               </button>
-              <a href="lesson-view.html?topicId=${t.id}" class="btn btn-primary btn-sm">Học ngay</a>
+              <a href="${quizUrl}" class="btn btn-secondary btn-sm">Luyện đề</a>
+              <a href="${nextLessonUrl}" class="btn btn-primary btn-sm">Vào học →</a>
             `
             : `
-              <button type="button" class="btn btn-outline btn-sm" data-toggle-roadmap="${t.id}">Xem lộ trình</button>
-              <a href="login.html?next=lesson-view.html" class="btn btn-primary btn-sm">Đăng nhập để học</a>
+              <button type="button" class="btn btn-outline btn-sm" data-toggle-roadmap="${escapeHtml(tid)}">Xem lộ trình (${topicLessons.length} bài)</button>
+              <a href="login.html?next=${encodeURIComponent(nextLessonUrl)}" class="btn btn-primary btn-sm">Đăng nhập để học</a>
             `;
 
           return `
             <article class="list-row list-row--stack">
-              <div class="flex items-center justify-between flex-wrap gap-2 w-full">
-                <div>
-                  <div class="list-row-title">${t.title}</div>
-                  <div class="list-row-meta">${t.grade || "G12"} • ${t.subject || "Toán"} — ${t.description || ""}</div>
+              <div class="flex items-center justify-between flex-wrap gap-2" style="width:100%">
+                <div style="flex:1;min-width:220px">
+                  <div class="list-row-title">${escapeHtml(t.title)}</div>
+                  <div class="list-row-meta">Lớp ${escapeHtml(gradeNum)} • ${escapeHtml(topicBranch)} • ${topicLessons.length} bài học — ${escapeHtml(t.description || "")}</div>
                 </div>
-                <div class="list-row-actions">${actionsHtml}</div>
+                <div class="list-row-actions flex-wrap">${actionsHtml}</div>
               </div>
-              <ul id="roadmap-${t.id}" class="is-hidden text-muted mt-2">${roadmapHtml}</ul>
+              <div id="roadmap-${escapeHtml(tid)}" class="is-hidden mt-2" style="width:100%;padding:12px 14px;background:#FFFFFF;border:1px solid var(--color-border);border-radius:var(--radius-md)">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <strong class="text-primary">Lộ trình bài học (${topicLessons.length} bài)</strong>
+                  ${
+                    loggedIn
+                      ? `<a href="${nextLessonUrl}" class="btn btn-primary btn-sm">Bắt đầu học →</a>`
+                      : `<a href="login.html?next=${encodeURIComponent(nextLessonUrl)}" class="btn btn-primary btn-sm">Đăng nhập để học ngay</a>`
+                  }
+                </div>
+                <ul class="text-muted">${roadmapHtml}</ul>
+              </div>
             </article>
           `;
         })
@@ -324,20 +537,22 @@
       const roadmapBtn = e.target.closest("[data-toggle-roadmap]");
       if (roadmapBtn) {
         const id = roadmapBtn.getAttribute("data-toggle-roadmap");
-        const ul = document.getElementById(`roadmap-${id}`);
-        if (ul) {
-          const hidden = ul.classList.toggle("is-hidden");
-          roadmapBtn.textContent = hidden ? "Xem lộ trình" : "Ẩn lộ trình";
+        const box = document.getElementById(`roadmap-${id}`);
+        if (box) {
+          const hidden = box.classList.toggle("is-hidden");
+          const countMatch = (roadmapBtn.textContent || "").match(/\(\d+[^)]*\)/);
+          const suffix = countMatch ? ` ${countMatch[0]}` : "";
+          roadmapBtn.textContent = hidden ? `Xem lộ trình${suffix}` : "Ẩn lộ trình";
         }
         return;
       }
 
-      const btn = e.target.closest("[data-save-topic]");
-      if (!btn) return;
-      const id = Number(btn.getAttribute("data-save-topic"));
+      const saveBtn = e.target.closest("[data-save-topic]");
+      if (!saveBtn) return;
+      const id = String(saveBtn.getAttribute("data-save-topic"));
       if (savedIds.includes(id)) {
         savedIds = savedIds.filter((x) => x !== id);
-        showToast("Đã bỏ lưu chuyên đề.", "info");
+        showToast("Đã bỏ lưu chuyên đề khỏi lộ trình.", "info");
       } else {
         savedIds.push(id);
         showToast("Đã lưu chuyên đề vào lộ trình!", "success");
@@ -353,24 +568,37 @@
     resetBtn?.addEventListener("click", resetFilters);
     emptyResetBtn?.addEventListener("click", resetFilters);
 
-    toggleSectionState("topicsStates", [listEl], "loading");
-    try {
-      const api = getApi();
-      if (api) {
+    const loadData = async () => {
+      toggleSectionState("topicsStates", [listEl], "loading");
+      try {
+        const api = getApi();
+        if (!api) throw new Error("API chưa sẵn sàng.");
         const [topicsRes, lessonsRes] = await Promise.all([
           api.getAll("topics"),
           api.getAll("lessons", { status: "published" }),
         ]);
-        allTopics = Array.isArray(topicsRes) && topicsRes.length ? topicsRes : FALLBACK_TOPICS;
+        allTopics = (Array.isArray(topicsRes) ? topicsRes : [])
+          .filter((t) => t.status !== "cancelled")
+          .sort((a, b) => {
+            const ga = Number(String(a.grade || 12).replace(/\D/g, "")) || 12;
+            const gb = Number(String(b.grade || 12).replace(/\D/g, "")) || 12;
+            if (ga !== gb) return ga - gb;
+            return (Number(a.order) || 99) - (Number(b.order) || 99);
+          });
         allLessons = Array.isArray(lessonsRes) ? lessonsRes : [];
-      } else {
-        allTopics = FALLBACK_TOPICS;
+        syncBranchOptions();
+        updateSavedBadge();
+        renderTopics();
+      } catch {
+        toggleSectionState("topicsStates", [listEl], "error");
       }
-      updateSavedBadge();
-      renderTopics();
-    } catch {
-      toggleSectionState("topicsStates", [listEl], "error");
+    };
+
+    if (statesEl) {
+      statesEl.querySelector(".state-card--error button")?.addEventListener("click", loadData);
     }
+
+    await loadData();
   }
 
   /* ==================== 3. sample-library.html ==================== */
@@ -382,20 +610,23 @@
     const gradeFilter = document.getElementById("sampleGradeFilter");
     const termFilter = document.getElementById("sampleTermFilter");
     const resetBtn = document.getElementById("sampleResetBtn");
+    const emptyResetBtn = document.getElementById("sampleEmptyResetBtn");
     const countBadge = document.getElementById("sampleCountBadge");
-    const loggedIn = isLoggedInStudent();
+    const headerCta = document.getElementById("sampleHeaderCta");
+    const statesEl = document.getElementById("sampleStates");
+    const loggedIn = isLoggedIn();
 
-    let allPdfExams = buildSamplePdfExams();
-
-    const api = getApi();
-    if (api) {
-      try {
-        const dbExams = await api.getAll("exams", { status: "published" });
-        if (Array.isArray(dbExams) && dbExams.length >= 60) {
-          allPdfExams = dbExams;
-        }
-      } catch {}
+    if (headerCta) {
+      if (loggedIn) {
+        headerCta.href = "mock-exam.html?mode=mcq";
+        headerCta.textContent = "Vào phòng thi thử 50 câu →";
+      } else {
+        headerCta.href = `login.html?next=${encodeURIComponent("mock-exam.html")}`;
+        headerCta.textContent = "Đăng nhập để thi thử 50 câu";
+      }
     }
+
+    let allPdfExams = [];
 
     const renderExams = () => {
       const kw = (searchInput?.value || "").trim().toLowerCase();
@@ -403,13 +634,16 @@
       const term = termFilter?.value || "all";
 
       const filtered = allPdfExams.filter((ex) => {
-        const matchKw = !kw || ex.title.toLowerCase().includes(kw);
-        const matchGrade = grade === "all" || String(ex.grade || "").includes(grade);
-        const matchTerm = term === "all" || String(ex.term || "") === term;
+        const haystack = [ex.title, ex.school, ex.year, ex.term, `lớp ${ex.grade}`].join(" ").toLowerCase();
+        const matchKw = !kw || haystack.includes(kw);
+        const matchGrade = grade === "all" || String(ex.grade) === String(grade);
+        const matchTerm = term === "all" || String(ex.term) === String(term);
         return matchKw && matchGrade && matchTerm;
       });
 
-      if (countBadge) countBadge.textContent = `${filtered.length} đề PDF`;
+      if (countBadge) {
+        countBadge.textContent = `${filtered.length} / ${allPdfExams.length} đề PDF`;
+      }
 
       if (filtered.length === 0) {
         listEl.innerHTML = "";
@@ -423,17 +657,23 @@
           const targetUrl = `mock-exam.html?pdfExamId=${encodeURIComponent(ex.id)}`;
           const ctaHref = loggedIn ? targetUrl : `login.html?next=${encodeURIComponent(targetUrl)}`;
           const ctaText = loggedIn ? "Làm đề thi này →" : "Đăng nhập thi thử";
+          const hasKey = Boolean(ex.hasAnswerKey || ex.answerKey);
+          const badges = [];
+          if (hasKey) badges.push('<span class="badge badge-success">Có đáp án tự chấm</span>');
+          if (ex.solutionPage) badges.push(`<span class="badge badge-secondary">Lời giải tr. ${escapeHtml(ex.solutionPage)}</span>`);
+          if (!hasKey && !ex.solutionPage) badges.push('<span class="badge badge-primary">PDF chuẩn</span>');
+
           return `
-            <div class="list-row">
+            <article class="list-row">
               <div>
-                <div class="list-row-title">${ex.title}</div>
-                <div class="list-row-meta">Lớp ${ex.grade || "12"} • ${ex.term || "THPT"} • ${ex.questionCount || 50} câu • ${ex.durationMinute || 90} phút</div>
+                <div class="list-row-title">${escapeHtml(ex.title)}</div>
+                <div class="list-row-meta">Lớp ${escapeHtml(ex.grade)} • ${escapeHtml(ex.term)} • ${escapeHtml(ex.school || "THPT")} • ${escapeHtml(ex.durationMinute || 90)} phút (${escapeHtml(ex.year || "2025-2026")})</div>
               </div>
-              <div class="list-row-actions">
-                <span class="badge badge-success">PDF chuẩn</span>
+              <div class="list-row-actions flex-wrap">
+                ${badges.join("")}
                 <a href="${ctaHref}" class="btn btn-primary btn-sm">${ctaText}</a>
               </div>
-            </div>
+            </article>
           `;
         })
         .join("");
@@ -450,8 +690,26 @@
     gradeFilter?.addEventListener("change", renderExams);
     termFilter?.addEventListener("change", renderExams);
     resetBtn?.addEventListener("click", reset);
+    emptyResetBtn?.addEventListener("click", reset);
 
-    renderExams();
+    const loadData = async () => {
+      toggleSectionState("sampleStates", [listEl], "loading");
+      try {
+        const api = getApi();
+        if (!api) throw new Error("API chưa sẵn sàng.");
+        const dbPdfExams = await api.getAll("pdfExams");
+        allPdfExams = (Array.isArray(dbPdfExams) ? dbPdfExams : []).filter((e) => e.status !== "cancelled");
+        renderExams();
+      } catch {
+        toggleSectionState("sampleStates", [listEl], "error");
+      }
+    };
+
+    if (statesEl) {
+      statesEl.querySelector(".state-card--error button")?.addEventListener("click", loadData);
+    }
+
+    await loadData();
   }
 
   /* ==================== 4. quiz-taking.html ==================== */
@@ -464,52 +722,89 @@
     const retryWrongBtn = document.getElementById("retryWrongBtn");
     const resultBanner = document.getElementById("resultBanner");
     const scoreText = document.getElementById("scoreText");
+    const titleEl = document.getElementById("quizPageTitle");
+    const subtitleEl = document.getElementById("quizPageSubtitle");
+    const topicSelect = document.getElementById("quizTopicSelect");
+    const statesEl = document.getElementById("quizStates");
 
-    let questions = [];
+    const params = new URLSearchParams(window.location.search);
+    let selectedTopicId = params.get("topicId") || "";
+    let allTopics = [];
+    let allQuestions = [];
     let activeQuestions = [];
     let userAnswers = {};
     let submitted = false;
     let remainingSec = 15 * 60;
     let timerId = null;
 
-    const startTimer = () => {
+    const startTimer = (seconds) => {
       if (timerId) clearInterval(timerId);
+      remainingSec = seconds;
+      if (timerBadge) {
+        timerBadge.textContent = formatTimer(remainingSec);
+        timerBadge.classList.remove("badge-danger");
+        timerBadge.classList.add("badge-warning");
+      }
       timerId = setInterval(() => {
         if (submitted || remainingSec <= 0) {
           clearInterval(timerId);
-          if (!submitted && remainingSec <= 0) gradeQuiz();
+          if (!submitted && remainingSec <= 0) gradeQuiz(true);
           return;
         }
         remainingSec -= 1;
-        if (timerBadge) timerBadge.textContent = formatTimer(remainingSec);
+        if (timerBadge) {
+          timerBadge.textContent = formatTimer(remainingSec);
+          if (remainingSec <= 120) {
+            timerBadge.classList.remove("badge-warning");
+            timerBadge.classList.add("badge-danger");
+          }
+        }
       }, 1000);
     };
 
     const renderQuestions = () => {
       if (activeQuestions.length === 0) {
+        container.innerHTML = "";
         toggleSectionState("quizStates", [container], "empty");
+        if (submitBtn) submitBtn.disabled = true;
         return;
       }
+
       toggleSectionState("quizStates", [container], "ready");
+      if (submitBtn) submitBtn.disabled = submitted;
 
       container.innerHTML = activeQuestions
         .map((q, idx) => {
-          const chosen = userAnswers[q.id] || "";
+          const qid = String(q.id);
+          const chosen = userAnswers[qid] || "";
           const isCorrect = submitted && chosen === q.correctAnswer;
           const isWrong = submitted && chosen !== q.correctAnswer;
+          const options = Array.isArray(q.options) ? q.options : [];
+
           return `
             <article class="card ${isCorrect ? "card--success" : isWrong ? "card--warning" : ""}">
-              <p class="font-semibold mb-3">Câu ${idx + 1}: ${q.content}</p>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <p class="font-semibold m-0">Câu ${idx + 1}: ${escapeHtml(q.content)}</p>
+                ${
+                  submitted
+                    ? `<span class="badge ${isCorrect ? "badge-success" : "badge-danger"}">${isCorrect ? "Đúng" : "Sai"}</span>`
+                    : `<span class="badge badge-primary">${escapeHtml(q.difficulty || "luyện tập")}</span>`
+                }
+              </div>
               <div class="form-row-2">
-                ${(q.options || [])
-                  .map((opt) => {
-                    const letter = opt.trim().charAt(0);
-                    const checked = chosen === letter ? "checked" : "";
+                ${options
+                  .map((opt, optIdx) => {
+                    const norm = normalizeOption(opt, optIdx);
+                    const isPicked = chosen === norm.letter;
+                    const isKey = submitted && norm.letter === q.correctAnswer;
+                    const checked = isPicked ? "checked" : "";
                     const disabled = submitted ? "disabled" : "";
                     return `
-                      <label class="list-row">
-                        <input type="radio" name="q_${q.id}" value="${letter}" ${checked} ${disabled}>
-                        <span>${opt}</span>
+                      <label class="list-row ${isKey ? "list-row--correct" : ""}" style="cursor:${submitted ? "default" : "pointer"}">
+                        <span class="flex items-center gap-2">
+                          <input type="radio" name="q_${escapeHtml(qid)}" value="${escapeHtml(norm.letter)}" ${checked} ${disabled}>
+                          <span><strong>${escapeHtml(norm.letter)}.</strong> ${escapeHtml(norm.text)}</span>
+                        </span>
                       </label>
                     `;
                   })
@@ -517,7 +812,14 @@
               </div>
               ${
                 submitted && isWrong
-                  ? `<div class="mt-3 text-muted"><strong>Đáp án đúng: ${q.correctAnswer}.</strong> ${q.explanation || ""} <em>(Mẹo: ${q.tip || ""})</em></div>`
+                  ? `
+                    <div class="tip-box mt-4">
+                      <strong class="tip-box-title">Đáp án đúng: ${escapeHtml(q.correctAnswer)}</strong>
+                      ${q.explanation ? `<p class="tip-box-text"><strong>Lời giải:</strong> ${escapeHtml(q.explanation)}</p>` : ""}
+                      ${q.tip ? `<p class="tip-box-text"><strong>Mẹo giải nhanh:</strong> ${escapeHtml(q.tip)}</p>` : ""}
+                      ${q.trap ? `<p class="tip-box-text"><strong>Bẫy thường gặp:</strong> ${escapeHtml(q.trap)}</p>` : ""}
+                    </div>
+                  `
                   : ""
               }
             </article>
@@ -526,8 +828,8 @@
         .join("");
     };
 
-    const gradeQuiz = async () => {
-      if (submitted) return;
+    const gradeQuiz = async (autoSubmit = false) => {
+      if (submitted || activeQuestions.length === 0) return;
       submitted = true;
       if (submitBtn) submitBtn.disabled = true;
       if (timerId) clearInterval(timerId);
@@ -535,99 +837,181 @@
       let correctCount = 0;
       const wrongList = [];
       const answerDetails = [];
+
       activeQuestions.forEach((q) => {
-        const selected = userAnswers[q.id] || null;
-        const isCorrect = selected === q.correctAnswer;
-        answerDetails.push({ questionId: q.id, selected, isCorrect });
-        if (isCorrect) {
-          correctCount += 1;
-        } else {
-          wrongList.push(q);
-        }
+        const qid = String(q.id);
+        const selected = userAnswers[qid] || null;
+        const correct = String(q.correctAnswer || "").trim();
+        const isCorrect = Boolean(correct) && selected === correct;
+        answerDetails.push({
+          questionId: q.id,
+          topicId: q.topicId || selectedTopicId || "",
+          selected,
+          correct,
+          isCorrect,
+        });
+        if (isCorrect) correctCount += 1;
+        else wrongList.push(q);
       });
 
-      const score = Math.round(((correctCount / Math.max(1, activeQuestions.length)) * 10) * 10) / 10;
+      const score = Math.round(((correctCount / activeQuestions.length) * 10) * 100) / 100;
       const api = getApi();
+      const user = getCurrentUser();
+
       if (api) {
         try {
-          const user = getCurrentUser();
           await api.create("attempts", {
-            studentId: user?.id || 5,
-            examId: 1,
+            studentId: user ? user.id : "u-01",
+            examId: selectedTopicId ? `quiz-${selectedTopicId}` : "e-01",
+            topicId: selectedTopicId || (activeQuestions[0] && activeQuestions[0].topicId) || "",
+            examType: "quiz",
             score,
+            autoScore: score,
             answers: answerDetails,
             teacherFeedback: "",
             submittedAt: new Date().toISOString(),
             status: "graded",
           });
-        } catch {}
+        } catch (err) {
+          showToast(err?.message || "Không thể lưu kết quả bài làm.", "error");
+        }
       }
 
       resultBanner?.classList.remove("is-hidden");
       if (scoreText) {
-        scoreText.textContent = `Kết quả: ${correctCount}/${activeQuestions.length} câu đúng (${score.toFixed(1)}/10)`;
+        scoreText.textContent = `Kết quả: ${correctCount}/${activeQuestions.length} câu đúng (${score.toFixed(2)}/10)`;
       }
       if (wrongList.length > 0) {
         retryWrongBtn?.classList.remove("is-hidden");
+        retryWrongBtn.textContent = `Làm lại ${wrongList.length} câu sai`;
+      } else {
+        retryWrongBtn?.classList.add("is-hidden");
+      }
+
+      renderQuestions();
+      showToast(
+        autoSubmit
+          ? `Hết giờ! Đã tự động nộp bài: ${score.toFixed(2)}/10.`
+          : `Đã chấm xong: ${correctCount}/${activeQuestions.length} câu đúng (${score.toFixed(2)}/10).`,
+        "success"
+      );
+    };
+
+    const startTopicQuiz = (topicId) => {
+      selectedTopicId = topicId || "";
+      submitted = false;
+      userAnswers = {};
+      resultBanner?.classList.add("is-hidden");
+      retryWrongBtn?.classList.add("is-hidden");
+
+      const pool = selectedTopicId
+        ? allQuestions.filter((q) => String(q.topicId) === String(selectedTopicId))
+        : allQuestions;
+      activeQuestions = pool.slice(0, 10);
+
+      const topicObj = allTopics.find((t) => String(t.id) === String(selectedTopicId));
+      if (titleEl) {
+        titleEl.textContent = topicObj
+          ? `Đề luyện: ${topicObj.title} (${activeQuestions.length} câu)`
+          : `Đề luyện tổng hợp (${activeQuestions.length} câu)`;
+      }
+      if (subtitleEl) {
+        subtitleEl.textContent = "Chọn đáp án, nộp bài để chấm tức thì, khóa nộp trùng và xem lời giải câu sai.";
+      }
+
+      if (activeQuestions.length > 0) {
+        startTimer(Math.max(5, activeQuestions.length * 3) * 60);
+      } else if (timerId) {
+        clearInterval(timerId);
       }
       renderQuestions();
-      showToast(`Đã chấm xong: ${correctCount}/${activeQuestions.length} câu đúng.`, "success");
     };
 
     container.addEventListener("change", (e) => {
       const input = e.target.closest('input[type="radio"]');
       if (!input || submitted) return;
-      const qId = Number(input.name.replace("q_", ""));
+      const qId = String(input.name).replace(/^q_/, "");
       userAnswers[qId] = input.value;
     });
 
-    submitBtn?.addEventListener("click", gradeQuiz);
+    submitBtn?.addEventListener("click", () => gradeQuiz(false));
+
     retryWrongBtn?.addEventListener("click", () => {
-      const wrongList = activeQuestions.filter((q) => userAnswers[q.id] !== q.correctAnswer);
+      const wrongList = activeQuestions.filter((q) => userAnswers[String(q.id)] !== q.correctAnswer);
       if (wrongList.length === 0) return;
       activeQuestions = wrongList;
       userAnswers = {};
       submitted = false;
-      if (submitBtn) submitBtn.disabled = false;
       resultBanner?.classList.add("is-hidden");
       retryWrongBtn?.classList.add("is-hidden");
-      remainingSec = wrongList.length * 180;
-      if (timerBadge) timerBadge.textContent = formatTimer(remainingSec);
-      startTimer();
+      startTimer(wrongList.length * 180);
       renderQuestions();
+      showToast(`Bắt đầu làm lại ${wrongList.length} câu sai.`, "info");
     });
 
-    toggleSectionState("quizStates", [container], "loading");
-    try {
-      const api = getApi();
-      const params = new URLSearchParams(window.location.search);
-      const topicId = params.get("topicId");
-      const loaded = api
-        ? await api.getAll("questions", topicId ? { topicId } : {})
-        : FALLBACK_QUESTIONS;
-      questions = (Array.isArray(loaded) && loaded.length ? loaded : FALLBACK_QUESTIONS).slice(0, 5);
-      activeQuestions = [...questions];
-      renderQuestions();
-      startTimer();
-    } catch {
-      toggleSectionState("quizStates", [container], "error");
+    topicSelect?.addEventListener("change", () => {
+      startTopicQuiz(topicSelect.value);
+    });
+
+    const loadData = async () => {
+      toggleSectionState("quizStates", [container], "loading");
+      try {
+        const api = getApi();
+        if (!api) throw new Error("API chưa sẵn sàng.");
+        const [topicsRes, questionsRes] = await Promise.all([
+          api.getAll("topics"),
+          api.getAll("questions", { status: "active" }),
+        ]);
+        allTopics = Array.isArray(topicsRes) ? topicsRes : [];
+        allQuestions = Array.isArray(questionsRes) ? questionsRes : [];
+
+        if (topicSelect) {
+          const topicsWithQuestions = allTopics.filter((t) =>
+            allQuestions.some((q) => String(q.topicId) === String(t.id))
+          );
+          topicSelect.innerHTML =
+            '<option value="">Tất cả chuyên đề (Tổng hợp)</option>' +
+            topicsWithQuestions
+              .map((t) => `<option value="${escapeHtml(t.id)}">Lớp ${escapeHtml(t.grade)} — ${escapeHtml(t.title)}</option>`)
+              .join("");
+          topicSelect.value = selectedTopicId;
+        }
+
+        if (!selectedTopicId) {
+          activeQuestions = allQuestions.slice(0, 5);
+          if (titleEl) titleEl.textContent = `Đề luyện nhanh tổng hợp (${activeQuestions.length} câu)`;
+          startTimer(15 * 60);
+          renderQuestions();
+        } else {
+          startTopicQuiz(selectedTopicId);
+        }
+      } catch {
+        toggleSectionState("quizStates", [container], "error");
+      }
+    };
+
+    if (statesEl) {
+      statesEl.querySelector(".state-card--error button")?.addEventListener("click", loadData);
     }
+
+    await loadData();
   }
 
   /* ==================== 5. mock-exam.html ==================== */
-  function initMockExamPage() {
+  async function initMockExamPage() {
     const omrGrid = document.getElementById("omrGrid");
-    if (!omrGrid) return;
+    const pdfPanel = document.getElementById("pdfExamPanel");
+    if (!omrGrid || !pdfPanel) return;
 
     const modePdfBtn = document.getElementById("modePdfBtn");
     const modeMcqBtn = document.getElementById("modeMcqBtn");
-    const pdfPanel = document.getElementById("pdfExamPanel");
     const mcqPanel = document.getElementById("mcqExamPanel");
 
     const pdfGradeFilter = document.getElementById("pdfExamGradeFilter");
     const pdfTermFilter = document.getElementById("pdfExamTermFilter");
     const pdfExamSelect = document.getElementById("pdfExamSelect");
     const jumpSolutionBtn = document.getElementById("jumpSolutionBtn");
+    const openRawPdfLink = document.getElementById("openRawPdfLink");
     const mockPdfFrame = document.getElementById("mockPdfFrame");
     const mockPdfNotice = document.getElementById("mockPdfNotice");
     const pdfAnswerSheet = document.getElementById("pdfAnswerSheet");
@@ -637,151 +1021,418 @@
     const mcqQuestionsList = document.getElementById("mcqQuestionsList");
     const timerEl = document.getElementById("examTimer");
     const answeredEl = document.getElementById("answeredCount");
-    const submitBtn = document.getElementById("submitExamBtn");
+    const submitTopBtn = document.getElementById("submitExamBtn");
     const resultBox = document.getElementById("examResult");
     const scoreTitle = document.getElementById("examScoreTitle");
     const scoreMeta = document.getElementById("examScoreMeta");
 
-    const pdfExams = buildSamplePdfExams();
-    let currentPdfExam = pdfExams[0];
+    const params = new URLSearchParams(window.location.search);
+    const paramPdfId = params.get("pdfExamId") || "";
+    const paramMode = params.get("mode") || "";
+
+    let currentMode = paramMode === "mcq" && !paramPdfId ? "mcq" : "pdf";
+    let allPdfExams = [];
+    let currentPdfExam = null;
+    let pdfSubmitted = false;
+    let pdfAnswers = { part1: {}, part2: {}, part3: {} };
+
+    let allQuestions = [];
+    const perPage = 10;
+    let currentPage = 1;
+    let mcqAnswers = {};
+    let mcqSubmitted = false;
+    let remainingSec = 90 * 60;
+    let timerId = null;
+
+    const countPdfAnswered = () => {
+      const p1 = Object.values(pdfAnswers.part1).filter(Boolean).length;
+      let p2 = 0;
+      for (let q = 1; q <= 4; q++) {
+        const sub = pdfAnswers.part2[q] || {};
+        if (Object.keys(sub).length > 0) p2 += 1;
+      }
+      const p3 = Object.values(pdfAnswers.part3).filter((v) => String(v || "").trim() !== "").length;
+      return { p1, p2, p3, total: p1 + p2 + p3 };
+    };
+
+    const updateAnsweredBadge = () => {
+      if (!answeredEl) return;
+      if (currentMode === "pdf") {
+        const c = countPdfAnswered();
+        answeredEl.textContent = `Đã làm: ${c.total} / 22 (TN ${c.p1}/12 • Đ/S ${c.p2}/4 • TLN ${c.p3}/6)`;
+      } else {
+        const done = Object.values(mcqAnswers).filter(Boolean).length;
+        answeredEl.textContent = `Đã tô: ${done} / ${allQuestions.length}`;
+      }
+    };
 
     const switchMode = (mode) => {
-      const isPdf = mode === "pdf";
-      pdfPanel?.classList.toggle("is-hidden", !isPdf);
+      currentMode = mode === "mcq" ? "mcq" : "pdf";
+      const isPdf = currentMode === "pdf";
+      pdfPanel.classList.toggle("is-hidden", !isPdf);
       mcqPanel?.classList.toggle("is-hidden", isPdf);
       modePdfBtn?.classList.toggle("btn-primary", isPdf);
       modePdfBtn?.classList.toggle("btn-secondary", !isPdf);
       modeMcqBtn?.classList.toggle("btn-primary", !isPdf);
       modeMcqBtn?.classList.toggle("btn-secondary", isPdf);
+      if (submitTopBtn) {
+        submitTopBtn.disabled = isPdf ? pdfSubmitted : mcqSubmitted;
+        submitTopBtn.textContent = isPdf ? "Nộp bài PDF" : "Nộp bài 50 câu";
+      }
+      updateAnsweredBadge();
     };
 
-    modePdfBtn?.addEventListener("click", () => switchMode("pdf"));
-    modeMcqBtn?.addEventListener("click", () => switchMode("mcq"));
-
-    const renderPdfSelect = () => {
-      const g = pdfGradeFilter?.value || "all";
-      const t = pdfTermFilter?.value || "all";
-      const filtered = pdfExams.filter(
-        (ex) => (g === "all" || ex.grade === g) && (t === "all" || ex.term === t)
-      );
-      if (pdfExamSelect) {
-        pdfExamSelect.innerHTML = filtered
-          .map((ex) => `<option value="${ex.id}">${ex.title}</option>`)
-          .join("");
-        currentPdfExam = filtered[0] || pdfExams[0];
-        if (currentPdfExam) pdfExamSelect.value = currentPdfExam.id;
-      }
-      if (mockPdfNotice && currentPdfExam) {
-        mockPdfNotice.textContent = `Đang chọn: ${currentPdfExam.title}`;
-      }
-    };
-
-    pdfGradeFilter?.addEventListener("change", renderPdfSelect);
-    pdfTermFilter?.addEventListener("change", renderPdfSelect);
-    pdfExamSelect?.addEventListener("change", () => {
-      currentPdfExam = pdfExams.find((ex) => ex.id === pdfExamSelect.value) || pdfExams[0];
-      if (mockPdfNotice && currentPdfExam) {
-        mockPdfNotice.textContent = `Đang chọn: ${currentPdfExam.title}`;
-      }
-    });
-
-    jumpSolutionBtn?.addEventListener("click", () => {
-      const solPage = currentPdfExam?.solutionPage || 5;
-      if (mockPdfFrame && mockPdfFrame.src) {
-        mockPdfFrame.src = `${mockPdfFrame.src.split("#")[0]}#page=${solPage}`;
-      }
-      showToast(`Đã chuyển tới trang lời giải (#page=${solPage}).`, "info");
-    });
-
-    if (pdfAnswerSheet) {
-      const tnHtml = Array.from({ length: 12 }, (_, i) => `
-        <div class="list-row">
-          <strong>TN ${i + 1}</strong>
-          <div class="flex gap-2">
-            ${["A", "B", "C", "D"].map((o) => `<label class="check-label"><input type="radio" name="pdf_tn_${i + 1}" value="${o}"> ${o}</label>`).join("")}
-          </div>
-        </div>
-      `).join("");
-      const dsHtml = Array.from({ length: 4 }, (_, i) => `
-        <div class="list-row">
-          <strong>Đ/S ${i + 1}</strong>
-          <div class="flex gap-2">
-            ${["Đ", "S"].map((o) => `<label class="check-label"><input type="radio" name="pdf_ds_${i + 1}" value="${o}"> ${o}</label>`).join("")}
-          </div>
-        </div>
-      `).join("");
-      const tlnHtml = Array.from({ length: 6 }, (_, i) => `
-        <div class="list-row">
-          <strong>TLN ${i + 1}</strong>
-          <input type="text" class="form-control" name="pdf_tln_${i + 1}" placeholder="Nhập đáp số...">
-        </div>
-      `).join("");
-      pdfAnswerSheet.innerHTML = `
-        <div><strong>Phần I: 12 câu Trắc nghiệm</strong>${tnHtml}</div>
-        <div><strong>Phần II: 4 câu Đúng / Sai</strong>${dsHtml}</div>
-        <div><strong>Phần III: 6 câu Trả lời ngắn</strong>${tlnHtml}</div>
-      `;
-    }
-
-    submitPdfExamBtn?.addEventListener("click", async () => {
-      const api = getApi();
-      const user = getCurrentUser();
-      const score = currentPdfExam?.answerKey ? 8.5 : 0;
-      if (api) {
-        try {
-          await api.create("attempts", {
-            studentId: user?.id || 5,
-            examId: currentPdfExam?.id || "pdf-1",
-            score,
-            teacherFeedback: "",
-            submittedAt: new Date().toISOString(),
-            status: currentPdfExam?.answerKey ? "graded" : "pending_review",
-          });
-        } catch {}
-      }
-      resultBox?.classList.remove("is-hidden");
-      if (scoreTitle) scoreTitle.textContent = currentPdfExam?.answerKey ? `Điểm tự động: ${score.toFixed(1)} / 10.0` : "Đã nộp bài PDF — Chờ Giáo viên chấm";
-      if (scoreMeta) scoreMeta.textContent = `Đề: ${currentPdfExam?.title || ""}`;
-      showToast("Đã nộp phiếu trả lời đề PDF!", "success");
-    });
-
-    const total = 50;
-    const perPage = 10;
-    let currentPage = 1;
-    const answers = new Array(total).fill(null);
-    const keyPattern = ["C", "A", "A", "B", "D"];
-    let remainingSec = 90 * 60;
-    let submitted = false;
-
-    const updateAnsweredCount = () => {
-      const count = answers.filter(Boolean).length;
-      if (answeredEl) answeredEl.textContent = `Đã tô: ${count} / ${total}`;
-    };
-
-    const renderMcqPage = () => {
-      if (!mcqQuestionsList || !mcqPagination) return;
-      const start = (currentPage - 1) * perPage;
-      const end = Math.min(total, start + perPage);
-      mcqQuestionsList.innerHTML = Array.from({ length: end - start }, (_, idx) => {
-        const qIdx = start + idx;
-        const qNum = qIdx + 1;
+    const renderPdfSheet = () => {
+      if (!pdfAnswerSheet) return;
+      const part1Html = Array.from({ length: 12 }, (_, i) => {
+        const qNum = i + 1;
+        const picked = pdfAnswers.part1[qNum] || "";
         return `
-          <div id="mcq_q_${qNum}" class="list-row list-row--stack">
-            <strong>Câu ${qNum}:</strong> Chọn đáp án đúng cho câu hỏi số ${qNum} (Mã đề 101).
-            <div class="flex gap-3 mt-2">
-              ${["A", "B", "C", "D"]
-                .map((opt) => `<label class="check-label"><input type="radio" name="mcq_q_${qNum}" value="${opt}" ${answers[qIdx] === opt ? "checked" : ""}> ${opt}</label>`)
-                .join("")}
+          <div class="list-row">
+            <strong>Câu ${qNum}</strong>
+            <div class="flex gap-2 flex-wrap">
+              ${LETTERS.map(
+                (opt) =>
+                  `<label class="check-label"><input type="radio" name="pdf_p1_${qNum}" value="${opt}" ${picked === opt ? "checked" : ""} ${pdfSubmitted ? "disabled" : ""}> ${opt}</label>`
+              ).join("")}
             </div>
           </div>
         `;
       }).join("");
 
-      const totalPages = Math.ceil(total / perPage);
+      const part2Html = Array.from({ length: 4 }, (_, i) => {
+        const qNum = i + 1;
+        const subMap = pdfAnswers.part2[qNum] || {};
+        return `
+          <div class="tf-card">
+            <strong>Câu ${qNum} (Đúng / Sai — 4 ý)</strong>
+            ${TF_SUB_LABELS.map((sub, j) => {
+              const val = subMap[j];
+              return `
+                <div class="tf-statement">
+                  <span>Ý ${sub})</span>
+                  <div class="tf-options">
+                    <button type="button" class="tf-option-btn ${val === true ? "is-selected" : ""}" data-tf-q="${qNum}" data-tf-s="${j}" data-tf-v="true" ${pdfSubmitted ? "disabled" : ""}>Đúng</button>
+                    <button type="button" class="tf-option-btn ${val === false ? "is-selected" : ""}" data-tf-q="${qNum}" data-tf-s="${j}" data-tf-v="false" ${pdfSubmitted ? "disabled" : ""}>Sai</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+
+      const part3Html = Array.from({ length: 6 }, (_, i) => {
+        const qNum = i + 1;
+        const val = pdfAnswers.part3[qNum] || "";
+        return `
+          <label class="short-answer-item">
+            <strong class="form-label">Câu ${qNum}</strong>
+            <input type="text" class="short-answer-input" data-tln-q="${qNum}" value="${escapeHtml(val)}" placeholder="VD: 4.5" ${pdfSubmitted ? "disabled" : ""}>
+          </label>
+        `;
+      }).join("");
+
+      pdfAnswerSheet.innerHTML = `
+        <div class="sheet-section">
+          <div class="sheet-section-header">
+            <h3 class="sheet-section-title">Phần I: 12 câu Trắc nghiệm (3.0đ)</h3>
+            <span class="badge badge-primary">0.25đ / câu</span>
+          </div>
+          <div class="form-stack">${part1Html}</div>
+        </div>
+        <div class="sheet-section">
+          <div class="sheet-section-header">
+            <h3 class="sheet-section-title">Phần II: 4 câu Đúng / Sai (4.0đ)</h3>
+            <span class="badge badge-secondary">1→0.1 | 2→0.25 | 3→0.5 | 4→1.0</span>
+          </div>
+          <div class="form-stack">${part2Html}</div>
+        </div>
+        <div class="sheet-section">
+          <div class="sheet-section-header">
+            <h3 class="sheet-section-title">Phần III: 6 câu Trả lời ngắn (3.0đ)</h3>
+            <span class="badge badge-warning">0.5đ / câu</span>
+          </div>
+          <div class="short-answer-grid">${part3Html}</div>
+        </div>
+      `;
+    };
+
+    const loadSelectedPdf = (exam) => {
+      currentPdfExam = exam || null;
+      pdfSubmitted = false;
+      pdfAnswers = { part1: {}, part2: {}, part3: {} };
+      if (submitPdfExamBtn) submitPdfExamBtn.disabled = false;
+      if (submitTopBtn && currentMode === "pdf") submitTopBtn.disabled = false;
+      resultBox?.classList.add("is-hidden");
+
+      if (!currentPdfExam) {
+        if (mockPdfFrame) mockPdfFrame.src = "about:blank";
+        if (mockPdfNotice) mockPdfNotice.textContent = "Không có đề PDF phù hợp với bộ lọc.";
+        if (jumpSolutionBtn) jumpSolutionBtn.disabled = true;
+        renderPdfSheet();
+        updateAnsweredBadge();
+        return;
+      }
+
+      const blobUrl = buildPreviewPdfBlobUrl(currentPdfExam);
+      if (mockPdfFrame) {
+        mockPdfFrame.src = `${blobUrl}#page=1`;
+      }
+      if (jumpSolutionBtn) {
+        const hasSol = Boolean(currentPdfExam.solutionPage);
+        jumpSolutionBtn.disabled = !hasSol;
+        jumpSolutionBtn.textContent = hasSol
+          ? `Xem lời giải PDF (tr. ${currentPdfExam.solutionPage})`
+          : "Chưa có trang lời giải";
+      }
+      if (openRawPdfLink) {
+        openRawPdfLink.href = currentPdfExam.pdfPath || "#";
+        openRawPdfLink.classList.toggle("is-hidden", !currentPdfExam.pdfPath);
+      }
+      if (mockPdfNotice) {
+        const statusTxt = currentPdfExam.answerKey
+          ? "Có đáp án chuẩn (tự chấm thang 10 ngay khi nộp)."
+          : "Chưa có đáp án tự động (nộp để Giáo viên chấm & nhận xét).";
+        mockPdfNotice.textContent = `${currentPdfExam.title} • ${currentPdfExam.durationMinute || 90} phút • ${statusTxt}`;
+      }
+
+      renderPdfSheet();
+      updateAnsweredBadge();
+    };
+
+    const renderPdfSelect = (preferredId) => {
+      const g = pdfGradeFilter?.value || "all";
+      const t = pdfTermFilter?.value || "all";
+      const filtered = allPdfExams.filter(
+        (ex) => (g === "all" || String(ex.grade) === String(g)) && (t === "all" || String(ex.term) === String(t))
+      );
+      if (pdfExamSelect) {
+        pdfExamSelect.innerHTML = filtered
+          .map((ex) => `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.title)}</option>`)
+          .join("");
+      }
+      const chosen =
+        filtered.find((ex) => preferredId && String(ex.id) === String(preferredId)) ||
+        filtered[0] ||
+        null;
+      if (chosen && pdfExamSelect) pdfExamSelect.value = chosen.id;
+      loadSelectedPdf(chosen);
+    };
+
+    pdfAnswerSheet?.addEventListener("change", (e) => {
+      const radio = e.target.closest('input[type="radio"]');
+      if (radio && !pdfSubmitted && String(radio.name).startsWith("pdf_p1_")) {
+        const qNum = Number(radio.name.replace("pdf_p1_", ""));
+        pdfAnswers.part1[qNum] = radio.value;
+        updateAnsweredBadge();
+      }
+    });
+
+    pdfAnswerSheet?.addEventListener("input", (e) => {
+      const inp = e.target.closest("[data-tln-q]");
+      if (!inp || pdfSubmitted) return;
+      const qNum = Number(inp.getAttribute("data-tln-q"));
+      pdfAnswers.part3[qNum] = inp.value;
+      updateAnsweredBadge();
+    });
+
+    pdfAnswerSheet?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tf-q]");
+      if (!btn || pdfSubmitted) return;
+      const qNum = Number(btn.getAttribute("data-tf-q"));
+      const subIdx = Number(btn.getAttribute("data-tf-s"));
+      const val = btn.getAttribute("data-tf-v") === "true";
+      if (!pdfAnswers.part2[qNum]) pdfAnswers.part2[qNum] = {};
+      pdfAnswers.part2[qNum][subIdx] = val;
+
+      const row = btn.closest(".tf-options");
+      row?.querySelectorAll(".tf-option-btn").forEach((b) => {
+        b.classList.toggle("is-selected", b === btn);
+      });
+      updateAnsweredBadge();
+    });
+
+    const submitPdfExam = async () => {
+      if (pdfSubmitted || !currentPdfExam) return;
+      pdfSubmitted = true;
+      if (submitPdfExamBtn) submitPdfExamBtn.disabled = true;
+      if (submitTopBtn && currentMode === "pdf") submitTopBtn.disabled = true;
+
+      const key = currentPdfExam.answerKey || null;
+      const answerRecords = [];
+      let p1Score = 0;
+      let p2Score = 0;
+      let p3Score = 0;
+      let p1Correct = 0;
+      let p3Correct = 0;
+
+      for (let i = 0; i < 12; i++) {
+        const sel = pdfAnswers.part1[i + 1] || null;
+        const cor = key && Array.isArray(key.part1) ? key.part1[i] : null;
+        const ok = key ? sel === cor : false;
+        if (ok) {
+          p1Correct += 1;
+          p1Score += 0.25;
+        }
+        answerRecords.push({ part: "I", label: `Câu ${i + 1} (TN)`, selected: sel, correct: cor, isCorrect: ok });
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const subObj = pdfAnswers.part2[i + 1] || {};
+        const keySub = key && Array.isArray(key.part2) && key.part2[i] ? key.part2[i].sub : null;
+        let subCorrect = 0;
+        const selLabel = TF_SUB_LABELS.map((_, j) =>
+          subObj[j] === true ? "Đ" : subObj[j] === false ? "S" : "_"
+        ).join("-");
+        const corLabel = keySub
+          ? keySub.map((b) => (b ? "Đ" : "S")).join("-")
+          : null;
+        if (keySub) {
+          for (let j = 0; j < 4; j++) {
+            if (subObj[j] === keySub[j]) subCorrect += 1;
+          }
+          p2Score += TF_SCORE_MAP[subCorrect] || 0;
+        }
+        answerRecords.push({
+          part: "II",
+          label: `Câu ${i + 1} (Đ/S)`,
+          selected: selLabel,
+          correct: corLabel,
+          isCorrect: keySub ? subCorrect === 4 : false,
+        });
+      }
+
+      for (let i = 0; i < 6; i++) {
+        const sel = String(pdfAnswers.part3[i + 1] || "").trim();
+        const cor = key && Array.isArray(key.part3) ? String(key.part3[i] ?? "") : null;
+        const ok = key ? isShortAnswerMatch(sel, cor) : false;
+        if (ok) {
+          p3Correct += 1;
+          p3Score += 0.5;
+        }
+        answerRecords.push({ part: "III", label: `Câu ${i + 1} (TLN)`, selected: sel || null, correct: cor, isCorrect: ok });
+      }
+
+      const totalScore = key ? Math.round((p1Score + p2Score + p3Score) * 100) / 100 : 0;
+      const api = getApi();
+      const user = getCurrentUser();
+      if (api) {
+        try {
+          await api.create("attempts", {
+            studentId: user ? user.id : "u-01",
+            examId: currentPdfExam.id,
+            examType: "pdf_exam",
+            score: totalScore,
+            autoScore: key ? totalScore : null,
+            answers: answerRecords,
+            teacherFeedback: "",
+            submittedAt: new Date().toISOString(),
+            status: "pending_review",
+          });
+        } catch (err) {
+          showToast(err?.message || "Không thể lưu bài làm PDF.", "error");
+        }
+      }
+
+      renderPdfSheet();
+      resultBox?.classList.remove("is-hidden");
+      if (key) {
+        if (scoreTitle) scoreTitle.textContent = `Điểm tự chấm đề PDF: ${totalScore.toFixed(2)} / 10.0`;
+        if (scoreMeta) {
+          scoreMeta.textContent = `Đề: ${currentPdfExam.title} • Phần I: ${p1Correct}/12 (${p1Score.toFixed(2)}đ) • Phần II: ${p2Score.toFixed(2)}/4.0đ • Phần III: ${p3Correct}/6 (${p3Score.toFixed(2)}đ). Đã lưu chờ Giáo viên nhận xét.`;
+        }
+        showToast(`Đã chấm đề PDF: ${totalScore.toFixed(2)}/10!`, "success");
+      } else {
+        if (scoreTitle) scoreTitle.textContent = "Đã nộp bài PDF — Chờ Giáo viên chấm";
+        if (scoreMeta) scoreMeta.textContent = `Đề: ${currentPdfExam.title}. Phiếu trả lời 3 phần đã được gửi về mục Quản lý đề & chấm của Giáo viên.`;
+        showToast("Đã nộp phiếu trả lời 3 phần cho Giáo viên chấm!", "success");
+      }
+    };
+
+    pdfGradeFilter?.addEventListener("change", () => renderPdfSelect());
+    pdfTermFilter?.addEventListener("change", () => renderPdfSelect());
+    pdfExamSelect?.addEventListener("change", () => {
+      const found = allPdfExams.find((ex) => String(ex.id) === String(pdfExamSelect.value));
+      loadSelectedPdf(found || null);
+    });
+    jumpSolutionBtn?.addEventListener("click", () => {
+      const solPage = Number(currentPdfExam?.solutionPage) || 0;
+      if (!solPage || !mockPdfFrame) {
+        showToast("Đề này chưa có thông tin trang lời giải PDF.", "warning");
+        return;
+      }
+      const base = (mockPdfFrame.src || "").split("#")[0];
+      if (base) mockPdfFrame.src = `${base}#page=${solPage}`;
+      showToast(`Đã nhảy tới trang lời giải (#page=${solPage}).`, "info");
+    });
+    submitPdfExamBtn?.addEventListener("click", submitPdfExam);
+
+    // Chế độ 2: 50 câu hỏi thật phân trang 10 câu/trang + OMR 50 ô
+    const renderMcqPage = () => {
+      if (!mcqQuestionsList || !mcqPagination) return;
+      const total = allQuestions.length;
+      const start = (currentPage - 1) * perPage;
+      const end = Math.min(total, start + perPage);
+
+      mcqQuestionsList.innerHTML = allQuestions
+        .slice(start, end)
+        .map((q, idx) => {
+          const qNum = start + idx + 1;
+          const picked = mcqAnswers[qNum] || "";
+          const options = Array.isArray(q.options) ? q.options : [];
+          const isCorrect = mcqSubmitted && picked === q.correctAnswer;
+          const isWrong = mcqSubmitted && picked !== q.correctAnswer;
+          return `
+            <div id="mcq_q_${qNum}" class="list-row list-row--stack ${isCorrect ? "list-row--correct" : ""}">
+              <div class="flex items-center justify-between flex-wrap gap-2" style="width:100%">
+                <strong style="overflow-wrap:anywhere;min-width:0;flex:1">Câu ${qNum}: ${escapeHtml(q.content)}</strong>
+                ${mcqSubmitted ? `<span class="badge ${isCorrect ? "badge-success" : "badge-danger"}">${isCorrect ? "Đúng" : `Đáp án ${escapeHtml(q.correctAnswer)}`}</span>` : ""}
+              </div>
+              <div class="form-row-2 mt-2" style="width:100%">
+                ${options
+                  .map((opt, optIdx) => {
+                    const norm = normalizeOption(opt, optIdx);
+                    return `
+                      <label class="check-label">
+                        <input type="radio" name="mcq_q_${qNum}" value="${escapeHtml(norm.letter)}" ${picked === norm.letter ? "checked" : ""} ${mcqSubmitted ? "disabled" : ""}>
+                        <span><strong>${escapeHtml(norm.letter)}.</strong> ${escapeHtml(norm.text)}</span>
+                      </label>
+                    `;
+                  })
+                  .join("")}
+              </div>
+              ${isWrong && q.explanation ? `<p class="form-hint mt-2"><strong>Lời giải:</strong> ${escapeHtml(q.explanation)}</p>` : ""}
+            </div>
+          `;
+        })
+        .join("");
+
+      const totalPages = Math.max(1, Math.ceil(total / perPage));
       mcqPagination.innerHTML = Array.from({ length: totalPages }, (_, i) => {
         const p = i + 1;
         return `<button type="button" class="btn btn-sm ${p === currentPage ? "btn-primary" : "btn-outline"}" data-mcq-page="${p}">Trang ${p}</button>`;
       }).join("");
+    };
+
+    const renderOmrGrid = () => {
+      omrGrid.innerHTML = allQuestions
+        .map((_, idx) => {
+          const qNum = idx + 1;
+          const picked = mcqAnswers[qNum] || "";
+          return `
+            <div class="list-row list-row--stack ${picked ? "card--info" : ""}" data-omr-jump="${qNum}" style="padding:8px 10px;cursor:pointer">
+              <strong style="font-size:0.8rem">Câu ${qNum}${picked ? ` (${escapeHtml(picked)})` : ""}</strong>
+              <div class="flex gap-2 flex-wrap">
+                ${LETTERS.map(
+                  (opt) =>
+                    `<label class="check-label" style="font-size:0.78rem"><input type="radio" name="omr_${qNum}" value="${opt}" ${picked === opt ? "checked" : ""} ${mcqSubmitted ? "disabled" : ""}> ${opt}</label>`
+                ).join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     };
 
     mcqPagination?.addEventListener("click", (e) => {
@@ -793,29 +1444,15 @@
 
     mcqQuestionsList?.addEventListener("change", (e) => {
       const input = e.target.closest('input[type="radio"]');
-      if (!input || submitted) return;
-      const qIdx = Number(input.name.replace("mcq_q_", "")) - 1;
-      answers[qIdx] = input.value;
-      const omrRadio = omrGrid.querySelector(`input[name="omr_${qIdx + 1}"][value="${input.value}"]`);
-      if (omrRadio) omrRadio.checked = true;
-      updateAnsweredCount();
+      if (!input || mcqSubmitted) return;
+      const qNum = Number(String(input.name).replace("mcq_q_", ""));
+      mcqAnswers[qNum] = input.value;
+      renderOmrGrid();
+      updateAnsweredBadge();
     });
 
-    omrGrid.innerHTML = Array.from({ length: total }, (_, idx) => {
-      const qNum = idx + 1;
-      return `
-        <div class="list-row list-row--stack" data-omr-jump="${qNum}">
-          <strong>Câu ${qNum}</strong>
-          <div class="flex gap-2">
-            ${["A", "B", "C", "D"]
-              .map((opt) => `<label class="check-label"><input type="radio" name="omr_${qNum}" value="${opt}"> ${opt}</label>`)
-              .join("")}
-          </div>
-        </div>
-      `;
-    }).join("");
-
     omrGrid.addEventListener("click", (e) => {
+      if (e.target.closest('input[type="radio"], label')) return;
       const card = e.target.closest("[data-omr-jump]");
       if (!card) return;
       const qNum = Number(card.getAttribute("data-omr-jump"));
@@ -829,111 +1466,309 @@
 
     omrGrid.addEventListener("change", (e) => {
       const input = e.target.closest('input[type="radio"]');
-      if (!input || submitted) return;
-      const qIdx = Number(input.name.replace("omr_", "")) - 1;
-      answers[qIdx] = input.value;
+      if (!input || mcqSubmitted) return;
+      const qNum = Number(String(input.name).replace("omr_", ""));
+      mcqAnswers[qNum] = input.value;
+      const targetPage = Math.ceil(qNum / perPage);
+      if (targetPage !== currentPage) currentPage = targetPage;
       renderMcqPage();
-      updateAnsweredCount();
+      renderOmrGrid();
+      updateAnsweredBadge();
     });
 
-    const timerId = setInterval(() => {
-      if (submitted || remainingSec <= 0) {
-        clearInterval(timerId);
-        if (!submitted && remainingSec <= 0) submitExam(true);
-        return;
-      }
-      remainingSec -= 1;
-      if (timerEl) timerEl.textContent = formatTimer(remainingSec);
-    }, 1000);
+    const submitMcqExam = async (force = false) => {
+      if (mcqSubmitted) return;
+      const total = allQuestions.length;
+      const answeredCount = Object.values(mcqAnswers).filter(Boolean).length;
 
-    async function submitExam(force = false) {
-      if (submitted) return;
-      const answeredCount = answers.filter(Boolean).length;
       if (!force && answeredCount < total) {
-        showToast(`Bạn còn ${total - answeredCount} câu chưa tô. Bấm nộp lần nữa để xác nhận.`, "warning");
-        if (!submitBtn.dataset.warned) {
-          submitBtn.dataset.warned = "1";
+        if (!submitTopBtn?.dataset.warned) {
+          if (submitTopBtn) submitTopBtn.dataset.warned = "1";
+          showToast(`Bạn còn ${total - answeredCount} câu bỏ trống. Bấm "Nộp bài" lần nữa để xác nhận.`, "warning");
           return;
         }
       }
 
-      submitted = true;
-      clearInterval(timerId);
+      mcqSubmitted = true;
+      if (submitTopBtn) {
+        submitTopBtn.disabled = true;
+        delete submitTopBtn.dataset.warned;
+      }
+      if (timerId) clearInterval(timerId);
 
       let correct = 0;
-      for (let i = 0; i < total; i++) {
-        if (answers[i] === keyPattern[i % keyPattern.length]) {
-          correct += 1;
-        }
-      }
+      const answerDetails = allQuestions.map((q, idx) => {
+        const qNum = idx + 1;
+        const selected = mcqAnswers[qNum] || null;
+        const isCorrect = selected === q.correctAnswer;
+        if (isCorrect) correct += 1;
+        return {
+          questionId: q.id,
+          topicId: q.topicId || "",
+          selected,
+          correct: q.correctAnswer,
+          isCorrect,
+        };
+      });
 
-      const score = Math.round(((correct / total) * 10) * 10) / 10;
-      resultBox?.classList.remove("is-hidden");
-      if (scoreTitle) scoreTitle.textContent = `Điểm quy đổi THPT: ${score.toFixed(1)} / 10.0`;
-      if (scoreMeta) scoreMeta.textContent = `Số câu đúng: ${correct}/${total} • Đã tô: ${answeredCount}/${total}`;
-
+      const score = total > 0 ? Math.round(((correct / total) * 10) * 100) / 100 : 0;
       const api = getApi();
+      const user = getCurrentUser();
       if (api) {
         try {
-          const user = getCurrentUser();
           await api.create("attempts", {
-            studentId: user?.id || 5,
-            examId: 2,
+            studentId: user ? user.id : "u-01",
+            examId: "e-06",
+            examType: "mock_exam",
             score,
-            correctByDang: { tim_cuc_tri: correct },
-            answers: [],
+            autoScore: score,
+            answers: answerDetails,
             teacherFeedback: "",
             submittedAt: new Date().toISOString(),
             status: "graded",
           });
-        } catch {}
+        } catch (err) {
+          showToast(err?.message || "Không thể lưu kết quả thi thử.", "error");
+        }
       }
-      showToast(`Đã nộp bài! Điểm của bạn: ${score.toFixed(1)}/10`, "success");
-    }
 
-    submitBtn?.addEventListener("click", () => submitExam(false));
-    renderPdfSelect();
-    renderMcqPage();
-    switchMode("pdf");
+      renderMcqPage();
+      renderOmrGrid();
+      resultBox?.classList.remove("is-hidden");
+      if (scoreTitle) scoreTitle.textContent = `Điểm quy đổi THPT: ${score.toFixed(2)} / 10.0`;
+      if (scoreMeta) scoreMeta.textContent = `Số câu đúng: ${correct}/${total} • Đã tô: ${answeredCount}/${total}`;
+      showToast(`Đã nộp bài thi thử 50 câu! Điểm: ${score.toFixed(2)}/10.`, "success");
+    };
+
+    modePdfBtn?.addEventListener("click", () => switchMode("pdf"));
+    modeMcqBtn?.addEventListener("click", () => switchMode("mcq"));
+    submitTopBtn?.addEventListener("click", () => {
+      if (currentMode === "pdf") submitPdfExam();
+      else submitMcqExam(false);
+    });
+
+    const startExamTimer = () => {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (remainingSec <= 0) {
+          clearInterval(timerId);
+          if (currentMode === "mcq" && !mcqSubmitted) submitMcqExam(true);
+          return;
+        }
+        remainingSec -= 1;
+        if (timerEl) timerEl.textContent = formatTimer(remainingSec);
+      }, 1000);
+    };
+
+    try {
+      const api = getApi();
+      if (!api) throw new Error("API chưa sẵn sàng.");
+      const [pdfRes, qRes] = await Promise.all([
+        api.getAll("pdfExams"),
+        api.getAll("questions", { status: "active" }),
+      ]);
+      allPdfExams = (Array.isArray(pdfRes) ? pdfRes : []).filter((e) => e.status !== "cancelled");
+      allQuestions = (Array.isArray(qRes) ? qRes : []).slice(0, 50);
+
+      if (paramPdfId) {
+        const target = allPdfExams.find((ex) => String(ex.id) === String(paramPdfId));
+        if (target) {
+          if (pdfGradeFilter) pdfGradeFilter.value = String(target.grade);
+          if (pdfTermFilter) pdfTermFilter.value = String(target.term);
+        }
+      }
+
+      renderPdfSelect(paramPdfId);
+      renderMcqPage();
+      renderOmrGrid();
+      switchMode(currentMode);
+      startExamTimer();
+    } catch {
+      toggleSectionState("mockExamStates", [pdfPanel, mcqPanel], "error");
+    }
   }
 
   /* ==================== 6. my-progress.html ==================== */
   async function initProgressPage() {
-    const states = document.getElementById("progressStates");
-    if (!states) return;
-
-    const kpiValues = document.querySelectorAll(".kpi-card .kpi-value");
     const historyList = document.getElementById("attemptHistoryList");
+    const statesEl = document.getElementById("progressStates");
+    if (!historyList || !statesEl) return;
+
+    const avgEl = document.getElementById("progAvgScore") || document.querySelectorAll(".kpi-card .kpi-value")[0];
+    const doneEl = document.getElementById("progLessonsDone") || document.querySelectorAll(".kpi-card .kpi-value")[1];
+    const accEl = document.getElementById("progAccuracy") || document.querySelectorAll(".kpi-card .kpi-value")[2];
+    const weakEl = document.getElementById("progWeakTopic") || document.querySelectorAll(".kpi-card .kpi-value")[3];
+    const scoreChart = document.getElementById("scoreChart") || document.querySelector(".progress-chart");
+    const topicAccuracyList = document.getElementById("topicAccuracyList");
+
     const api = getApi();
     if (!api) return;
 
-    try {
-      const [attempts, lessons] = await Promise.all([
-        api.getAll("attempts"),
-        api.getAll("lessons"),
-      ]);
-      if (Array.isArray(attempts) && attempts.length > 0 && kpiValues.length >= 2) {
-        const avg = attempts.reduce((sum, a) => sum + (Number(a.score) || 0), 0) / attempts.length;
-        kpiValues[0].textContent = avg.toFixed(1);
-      }
-      if (Array.isArray(lessons) && kpiValues.length >= 2) {
-        const doneCount = lessons.filter((l) => l.completed).length;
-        kpiValues[1].textContent = `${doneCount} / ${lessons.length}`;
-      }
-      if (historyList && Array.isArray(attempts)) {
-        historyList.innerHTML = attempts
-          .map((a) => `
-            <article class="list-row">
-              <div>
-                <div class="list-row-title">Lần làm bài #${a.id} — Điểm: ${Number(a.score || 0).toFixed(1)}/10</div>
-                <div class="list-row-meta">Nhận xét của Giáo viên: <strong>${a.teacherFeedback || a.feedback || "Chưa có nhận xét"}</strong></div>
-              </div>
-              <span class="badge ${a.status === "graded" ? "badge-success" : "badge-warning"}">${a.status === "graded" ? "Đã chấm" : "Chờ chấm"}</span>
-            </article>
-          `)
+    const loadData = async () => {
+      toggleSectionState("progressStates", [historyList], "loading");
+      try {
+        const [attemptsRaw, lessons, questions, topics, exams, pdfExams] = await Promise.all([
+          api.getAll("attempts"),
+          api.getAll("lessons"),
+          api.getAll("questions"),
+          api.getAll("topics"),
+          api.getAll("exams"),
+          api.getAll("pdfExams"),
+        ]);
+
+        const user = getCurrentUser();
+        const studentAttempts = (Array.isArray(attemptsRaw) ? attemptsRaw : [])
+          .filter((a) => !user || user.role !== "student" || String(a.studentId) === String(user.id))
+          .sort((a, b) => new Date(b.submittedAt || b.createdAt || 0) - new Date(a.submittedAt || a.createdAt || 0));
+
+        const questionMap = new Map((questions || []).map((q) => [String(q.id), q]));
+        const topicMap = new Map((topics || []).map((t) => [String(t.id), t]));
+        const examTitleMap = new Map();
+        (exams || []).forEach((e) => examTitleMap.set(String(e.id), e.title));
+        (pdfExams || []).forEach((e) => examTitleMap.set(String(e.id), e.title));
+
+        // Tính KPI 1: Điểm TB
+        if (avgEl) {
+          if (studentAttempts.length > 0) {
+            const avg = studentAttempts.reduce((sum, a) => sum + (Number(a.score) || 0), 0) / studentAttempts.length;
+            avgEl.textContent = avg.toFixed(2);
+          } else {
+            avgEl.textContent = "0.0";
+          }
+        }
+
+        // Tính KPI 2: Bài giảng đã hoàn thành
+        if (doneEl && Array.isArray(lessons)) {
+          const doneCount = lessons.filter((l) => l.completed === true).length;
+          doneEl.textContent = `${doneCount} / ${lessons.length}`;
+        }
+
+        // Phân tích đúng/sai theo từng câu & chuyên đề
+        let totalAns = 0;
+        let correctAns = 0;
+        const topicStats = new Map();
+
+        studentAttempts.forEach((a) => {
+          (Array.isArray(a.answers) ? a.answers : []).forEach((ans) => {
+            totalAns += 1;
+            if (ans.isCorrect) correctAns += 1;
+            const q = ans.questionId ? questionMap.get(String(ans.questionId)) : null;
+            const tid = String(ans.topicId || q?.topicId || a.topicId || "");
+            if (tid && topicMap.has(tid)) {
+              const cur = topicStats.get(tid) || { topic: topicMap.get(tid), total: 0, correct: 0 };
+              cur.total += 1;
+              if (ans.isCorrect) cur.correct += 1;
+              topicStats.set(tid, cur);
+            }
+          });
+        });
+
+        const accuracyPct = totalAns > 0 ? Math.round((correctAns / totalAns) * 100) : 0;
+        if (accEl) accEl.textContent = `${accuracyPct}%`;
+
+        const topicRows = Array.from(topicStats.values())
+          .map((row) => ({ ...row, pct: row.total > 0 ? Math.round((row.correct / row.total) * 100) : 0 }))
+          .sort((a, b) => a.pct - b.pct);
+
+        if (weakEl) {
+          weakEl.textContent = topicRows.length > 0 ? topicRows[0].topic.title.replace(/^Chương\s+[IVX\d]+:\s*/i, "") : "Chưa có dữ liệu";
+        }
+
+        // Render biểu đồ điểm số (tối đa 6 lần gần nhất, từ cũ → mới)
+        if (scoreChart) {
+          const recent = studentAttempts.slice(0, 6).reverse();
+          if (recent.length === 0) {
+            scoreChart.innerHTML = '<p class="text-muted">Chưa có lần làm bài nào để vẽ biểu đồ.</p>';
+          } else {
+            scoreChart.innerHTML = recent
+              .map((a, idx) => {
+                const sc = Math.max(0, Math.min(10, Number(a.score) || 0));
+                const barHeight = Math.max(18, Math.round((sc / 10) * 160));
+                const barClass = sc >= 8 ? "progress-bar--success" : sc >= 5 ? "progress-bar--primary" : "progress-bar--secondary";
+                return `
+                  <div class="progress-chart-item">
+                    <div class="progress-bar ${barClass}" style="height:${barHeight}px" title="Điểm: ${sc.toFixed(2)}/10"></div>
+                    <small class="text-muted">Lần ${idx + 1} (${sc.toFixed(1)})</small>
+                  </div>
+                `;
+              })
+              .join("");
+          }
+        }
+
+        // Render tỷ lệ đúng theo chuyên đề + gợi ý ôn tập
+        if (topicAccuracyList) {
+          if (topicRows.length === 0) {
+            topicAccuracyList.innerHTML =
+              '<div class="list-row"><div class="list-row-meta">Hãy làm đề luyện theo chuyên đề để hệ thống phân tích điểm yếu.</div><a href="quiz-taking.html" class="btn btn-primary btn-sm">Luyện ngay</a></div>';
+          } else {
+            topicAccuracyList.innerHTML = topicRows
+              .map((row) => {
+                const badgeClass = row.pct >= 80 ? "badge-success" : row.pct >= 50 ? "badge-primary" : "badge-warning";
+                const needReview = row.pct < 70;
+                return `
+                  <div class="list-row">
+                    <div>
+                      <div class="list-row-title">${escapeHtml(row.topic.title)}</div>
+                      <div class="list-row-meta">Đúng ${row.correct}/${row.total} câu${needReview ? " • Gợi ý ôn lại chuyên đề này" : ""}</div>
+                    </div>
+                    <div class="list-row-actions">
+                      <span class="badge ${badgeClass}">${row.pct}%</span>
+                      <a href="lesson-view.html?topicId=${encodeURIComponent(row.topic.id)}" class="btn btn-secondary btn-sm">Ôn bài</a>
+                      <a href="quiz-taking.html?topicId=${encodeURIComponent(row.topic.id)}" class="btn btn-outline btn-sm">Luyện lại</a>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+          }
+        }
+
+        // Render lịch sử bài làm & nhận xét Giáo viên
+        if (studentAttempts.length === 0) {
+          historyList.innerHTML = "";
+          toggleSectionState("progressStates", [historyList], "empty");
+          return;
+        }
+
+        toggleSectionState("progressStates", [historyList], "ready");
+        historyList.innerHTML = studentAttempts
+          .map((a) => {
+            const label =
+              examTitleMap.get(String(a.examId)) ||
+              (a.topicId && topicMap.has(String(a.topicId)) ? `Đề luyện: ${topicMap.get(String(a.topicId)).title}` : `Bài làm #${a.id}`);
+            const typeLabel = a.examType === "pdf_exam" ? "Đề PDF" : a.examType === "mock_exam" ? "Thi thử 50 câu" : "Đề luyện";
+            const feedback = String(a.teacherFeedback || a.feedback || "").trim();
+            return `
+              <article class="list-row">
+                <div>
+                  <div class="list-row-title">${escapeHtml(label)} — <span class="text-primary">${Number(a.score || 0).toFixed(2)}/10</span></div>
+                  <div class="list-row-meta">Loại: ${typeLabel} • Nộp ngày ${escapeHtml(formatDateVi(a.submittedAt || a.createdAt))}</div>
+                  <div class="list-row-meta mt-2">
+                    Nhận xét của Giáo viên:
+                    ${
+                      feedback
+                        ? `<strong class="text-success">${escapeHtml(feedback)}</strong>`
+                        : '<span class="text-muted">Chưa có nhận xét</span>'
+                    }
+                  </div>
+                </div>
+                <div class="list-row-actions">
+                  <span class="badge ${a.status === "graded" ? "badge-success" : "badge-warning"}">
+                    ${a.status === "graded" ? "Đã chấm" : "Chờ GV chấm"}
+                  </span>
+                </div>
+              </article>
+            `;
+          })
           .join("");
+      } catch {
+        toggleSectionState("progressStates", [historyList], "error");
       }
-    } catch {}
+    };
+
+    statesEl.querySelector(".state-card--error button")?.addEventListener("click", loadData);
+    await loadData();
   }
 
   /* ==================== 7. formula-sheet.html ==================== */
@@ -945,6 +1780,8 @@
     const topicSelect = document.getElementById("formulaTopic");
     const onlyPinnedCheck = document.getElementById("onlyPinnedCheck");
     const pinnedCountEl = document.getElementById("pinnedCount");
+    const emptyResetBtn = document.getElementById("formulaEmptyResetBtn");
+    const statesEl = document.getElementById("formulaStates");
 
     let formulas = [];
     let pinnedIds = readStorageArray(PINNED_FORMULAS_KEY);
@@ -953,21 +1790,27 @@
       if (pinnedCountEl) pinnedCountEl.textContent = `Đã ghim: ${pinnedIds.length}`;
     };
 
+    const syncGroupOptions = () => {
+      if (!topicSelect || formulas.length === 0) return;
+      const groups = Array.from(new Set(formulas.map((f) => String(f.group || f.topic || "").trim()).filter(Boolean)));
+      topicSelect.innerHTML =
+        '<option value="all">Tất cả 6 nhóm công thức</option>' +
+        groups.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+    };
+
     const renderFormulas = () => {
       const kw = (searchInput?.value || "").trim().toLowerCase();
-      const topic = topicSelect?.value || "all";
+      const groupFilter = topicSelect?.value || "all";
       const onlyPinned = Boolean(onlyPinnedCheck?.checked);
 
       const filtered = formulas.filter((f) => {
-        const matchKw =
-          !kw ||
-          f.title.toLowerCase().includes(kw) ||
-          (f.expression || "").toLowerCase().includes(kw) ||
-          (f.note || "").toLowerCase().includes(kw);
-        const topicLabel = f.topic || "";
-        const matchTopic = topic === "all" || topicLabel.includes(topic);
-        const matchPinned = !onlyPinned || pinnedIds.includes(Number(f.id));
-        return matchKw && matchTopic && matchPinned;
+        const fid = String(f.id);
+        const fGroup = String(f.group || f.topic || "");
+        const haystack = [f.title, f.expression, f.note, fGroup].join(" ").toLowerCase();
+        const matchKw = !kw || haystack.includes(kw);
+        const matchGroup = groupFilter === "all" || fGroup === groupFilter;
+        const matchPinned = !onlyPinned || pinnedIds.includes(fid);
+        return matchKw && matchGroup && matchPinned;
       });
 
       if (filtered.length === 0) {
@@ -977,36 +1820,69 @@
       }
 
       toggleSectionState("formulaStates", [listEl], "ready");
-      listEl.innerHTML = filtered
-        .map((f) => {
-          const isPinned = pinnedIds.includes(Number(f.id));
+
+      // Gom theo nhóm để dễ tra cứu
+      const grouped = new Map();
+      filtered.forEach((f) => {
+        const g = f.group || f.topic || "Công thức khác";
+        if (!grouped.has(g)) grouped.set(g, []);
+        grouped.get(g).push(f);
+      });
+
+      listEl.innerHTML = Array.from(grouped.entries())
+        .map(([groupName, items]) => {
+          const rowsHtml = items
+            .map((f) => {
+              const fid = String(f.id);
+              const isPinned = pinnedIds.includes(fid);
+              return `
+                <article class="list-row ${isPinned ? "card--warning" : ""}">
+                  <div>
+                    <div class="list-row-title">${escapeHtml(f.title)}</div>
+                    <div class="list-row-meta"><strong class="text-primary" style="font-family:var(--font-mono)">${escapeHtml(f.expression)}</strong></div>
+                    ${f.note ? `<div class="list-row-meta">${escapeHtml(f.note)}</div>` : ""}
+                  </div>
+                  <div class="list-row-actions">
+                    <span class="badge badge-secondary">${escapeHtml(f.group || f.topic || "")}</span>
+                    <button type="button" class="btn btn-sm ${isPinned ? "btn-primary" : "btn-outline"}" data-pin-formula="${escapeHtml(fid)}">
+                      ${isPinned ? "★ Đã ghim" : "☆ Ghim"}
+                    </button>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
           return `
-            <article class="list-row">
-              <div>
-                <div class="list-row-title">${f.title}</div>
-                <div class="list-row-meta"><strong>${f.expression}</strong> — ${f.note || ""}</div>
+            <section class="list-panel mb-4">
+              <div class="card-header mb-0">
+                <h2 class="card-title">${escapeHtml(groupName)}</h2>
+                <span class="badge badge-primary">${items.length} công thức</span>
               </div>
-              <div class="list-row-actions">
-                <button type="button" class="btn btn-sm ${isPinned ? "btn-warning" : "btn-outline"}" data-pin-formula="${f.id}">
-                  ${isPinned ? "★ Đã ghim" : "☆ Ghim"}
-                </button>
-              </div>
-            </article>
+              <div class="list-rows">${rowsHtml}</div>
+            </section>
           `;
         })
         .join("");
     };
 
+    const resetFilters = () => {
+      if (searchInput) searchInput.value = "";
+      if (topicSelect) topicSelect.value = "all";
+      if (onlyPinnedCheck) onlyPinnedCheck.checked = false;
+      renderFormulas();
+    };
+
     listEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-pin-formula]");
       if (!btn) return;
-      const id = Number(btn.getAttribute("data-pin-formula"));
+      const id = String(btn.getAttribute("data-pin-formula"));
       if (pinnedIds.includes(id)) {
         pinnedIds = pinnedIds.filter((x) => x !== id);
         showToast("Đã bỏ ghim công thức.", "info");
       } else {
         pinnedIds.push(id);
-        showToast("Đã ghim công thức để ôn tập!", "success");
+        showToast("Đã ghim công thức để ôn tập trước giờ thi!", "success");
       }
       writeStorageArray(PINNED_FORMULAS_KEY, pinnedIds);
       updatePinnedCount();
@@ -1016,17 +1892,29 @@
     searchInput?.addEventListener("input", renderFormulas);
     topicSelect?.addEventListener("change", renderFormulas);
     onlyPinnedCheck?.addEventListener("change", renderFormulas);
+    emptyResetBtn?.addEventListener("click", resetFilters);
 
-    toggleSectionState("formulaStates", [listEl], "loading");
-    try {
-      const api = getApi();
-      const loaded = api ? await api.getAll("formulas") : FALLBACK_FORMULAS;
-      formulas = Array.isArray(loaded) && loaded.length ? loaded : FALLBACK_FORMULAS;
-      updatePinnedCount();
-      renderFormulas();
-    } catch {
-      toggleSectionState("formulaStates", [listEl], "error");
+    const loadData = async () => {
+      toggleSectionState("formulaStates", [listEl], "loading");
+      try {
+        const api = getApi();
+        if (!api) throw new Error("API chưa sẵn sàng.");
+        const loaded = await api.getAll("formulas");
+        formulas = (Array.isArray(loaded) ? loaded : []).filter((f) => f.status !== "archived");
+        syncGroupOptions();
+        updatePinnedCount();
+        renderFormulas();
+      } catch {
+        toggleSectionState("formulaStates", [listEl], "error");
+      }
+    };
+
+    if (statesEl) {
+      statesEl.querySelector(".state-card--error button")?.addEventListener("click", loadData);
+      statesEl.querySelector(".state-card--empty button")?.addEventListener("click", resetFilters);
     }
+
+    await loadData();
   }
 
   /* ==================== 8. lesson-view.html ==================== */
@@ -1087,7 +1975,7 @@
     const populateExplorer = () => {
       if (!explorerSelect) return;
       explorerSelect.innerHTML = allTools
-        .map((t) => `<option value="${t.id}">[${t.grade}] ${t.id.toUpperCase()} — ${t.title}</option>`)
+        .map((t) => `<option value="${t.id}">[${t.grade}] ${t.id.toUpperCase()} — ${escapeHtml(t.title)}</option>`)
         .join("");
       explorerSelect.value = currentToolId;
     };
@@ -1096,7 +1984,7 @@
       const tools = getFilteredTools();
       const chapters = Array.from(new Set(tools.map((t) => t.chapter)));
       if (chapterSelect) {
-        chapterSelect.innerHTML = chapters.map((c) => `<option value="${c}">${c}</option>`).join("");
+        chapterSelect.innerHTML = chapters.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
         const currentTool = window.MathVizLab.getById(currentToolId);
         if (currentTool && chapters.includes(currentTool.chapter)) {
           chapterSelect.value = currentTool.chapter;
@@ -1105,7 +1993,7 @@
       const ch = chapterSelect?.value || chapters[0];
       const inChapter = tools.filter((t) => t.chapter === ch);
       if (lessonSelect) {
-        lessonSelect.innerHTML = inChapter.map((t) => `<option value="${t.id}">${t.title}</option>`).join("");
+        lessonSelect.innerHTML = inChapter.map((t) => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join("");
         if (inChapter.some((t) => t.id === currentToolId)) {
           lessonSelect.value = currentToolId;
         } else if (inChapter[0]) {
@@ -1132,7 +2020,7 @@
               `y' |    ${a > 0 ? "+" : "-"}   0   ${a > 0 ? "-" : "+"}   0   ${a > 0 ? "+" : "-"}\n` +
               `y  |        ${window.MathViz.formatNum(e1.y)}        ${window.MathViz.formatNum(e2.y)}`;
           } else {
-            variationTable.textContent = `Δ' ≤ 0: Hàm số đơn điệu trên ℝ`;
+            variationTable.textContent = "Δ' ≤ 0: Hàm số đơn điệu trên ℝ";
           }
         }
       } else if (tool.mode === "3d") {
@@ -1180,12 +2068,14 @@
           ["d", -4, 4, 0.5],
         ];
         controlsContainer.innerHTML = specs
-          .map(([k, min, max, step]) => `
+          .map(
+            ([k, min, max, step]) => `
             <label class="form-group">
               <span class="form-label">${k} = <strong id="labVal_${k}">${labState[k] ?? 0}</strong></span>
               <input type="range" data-lab-param="${k}" min="${min}" max="${max}" step="${step}" value="${labState[k] ?? 0}">
             </label>
-          `)
+          `
+          )
           .join("");
         controlsContainer.querySelectorAll("[data-lab-param]").forEach((sl) => {
           sl.addEventListener("input", () => {
@@ -1201,17 +2091,17 @@
 
     const updatePdfPanel = (matchedLesson, tool) => {
       if (!sgkPdfFrame || !sgkPdfNotice) return;
-      const baseUrl = matchedLesson?.pdfUrl || "";
+      const baseUrl = matchedLesson?.sgkPdfPath || matchedLesson?.pdfUrl || "";
       const page = matchedLesson?.sgkPage || 1;
       if (sgkPageInput) sgkPageInput.value = page;
       if (baseUrl) {
         const full = `${baseUrl}#page=${page}`;
-        sgkPdfFrame.src = full;
-        sgkPdfFrame.classList.remove("is-hidden");
+        sgkPdfFrame.src = "about:blank";
+        sgkPdfFrame.classList.add("is-hidden");
         if (sgkNewTabLink) sgkNewTabLink.href = full;
-        sgkPdfNotice.textContent = `Đang mở SGK (${tool.grade}) trang ${page}.`;
+        sgkPdfNotice.textContent = `SGK tham chiếu (${tool.grade}) trang ${page}: ${baseUrl}`;
       } else {
-        sgkPdfFrame.src = "";
+        sgkPdfFrame.src = "about:blank";
         sgkPdfFrame.classList.add("is-hidden");
         if (sgkNewTabLink) sgkNewTabLink.href = "#";
         sgkPdfNotice.textContent = `Bài "${tool.title}" chưa gắn tệp PDF SGK trong db.json.`;
@@ -1231,14 +2121,16 @@
       currentToolId = tool.id;
       labState = window.MathVizLab.createDefaultState(currentToolId);
 
-      const matched = dbLessons.find((l) => l.vizId === currentToolId || `l-${String(l.id).padStart(2, "0")}` === currentToolId);
+      const matched = dbLessons.find(
+        (l) => String(l.id) === currentToolId || String(l.vizId) === currentToolId
+      );
       if (topicBadge) topicBadge.textContent = `${tool.grade} • ${tool.chapter}`;
       if (lessonTitle) lessonTitle.textContent = matched?.title || tool.title;
       if (lessonBody) {
-        lessonBody.innerHTML = `<p class="m-0">${matched?.content || `Trực quan hóa tương tác cho bài: <strong>${tool.title}</strong>.`}</p>`;
+        lessonBody.innerHTML = `<p class="m-0">${escapeHtml(matched?.content || `Trực quan hóa tương tác cho bài: ${tool.title}.`)}</p>`;
       }
-      if (tipTexts.length > 0 && matched?.tip) {
-        tipTexts[0].textContent = matched.tip;
+      if (tipTexts.length > 0 && matched?.tips) {
+        tipTexts[0].textContent = matched.tips;
       }
       if (markDoneBtn) {
         const done = Boolean(matched?.completed);
@@ -1268,11 +2160,11 @@
 
     sgkGoPageBtn?.addEventListener("click", () => {
       const p = Math.max(1, parseInt(sgkPageInput?.value || "1", 10));
-      const base = (sgkPdfFrame?.src || "").split("#")[0];
-      if (base) {
+      const base = (sgkNewTabLink?.href || "").split("#")[0];
+      if (base && base !== "#") {
         const full = `${base}#page=${p}`;
-        sgkPdfFrame.src = full;
         if (sgkNewTabLink) sgkNewTabLink.href = full;
+        showToast(`Đã cập nhật liên kết SGK tới trang ${p}.`, "info");
       }
     });
 
@@ -1283,7 +2175,7 @@
     chapterSelect?.addEventListener("change", () => {
       const tools = getFilteredTools().filter((t) => t.chapter === chapterSelect.value);
       if (lessonSelect) {
-        lessonSelect.innerHTML = tools.map((t) => `<option value="${t.id}">${t.title}</option>`).join("");
+        lessonSelect.innerHTML = tools.map((t) => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join("");
       }
       if (tools[0]) selectTool(tools[0].id);
     });
@@ -1316,7 +2208,7 @@
       if (!dragging) return;
       const dx = e.clientX - lastX;
       lastX = e.clientX;
-      labState.angle = ((Number(labState.angle ?? 35) + dx) % 360 + 360) % 360;
+      labState.angle = (((Number(labState.angle ?? 35) + dx) % 360) + 360) % 360;
       const angleSlider = document.getElementById("labAngleSlider");
       const angleVal = document.getElementById("labAngleVal");
       if (angleSlider) angleSlider.value = Math.round(labState.angle);
@@ -1328,7 +2220,7 @@
     });
 
     markDoneBtn?.addEventListener("click", async () => {
-      const matched = dbLessons.find((l) => l.vizId === currentToolId || `l-${String(l.id).padStart(2, "0")}` === currentToolId);
+      const matched = dbLessons.find((l) => String(l.id) === currentToolId || String(l.vizId) === currentToolId);
       if (api && matched) {
         try {
           await api.update("lessons", matched.id, { completed: true });
@@ -1344,11 +2236,14 @@
 
     const params = new URLSearchParams(window.location.search);
     const paramId = params.get("id") || params.get("vizId");
+    const paramTopicId = params.get("topicId");
     if (paramId && window.MathVizLab.getById(paramId)) {
       currentToolId = paramId;
-    } else if (paramId) {
-      const padded = `l-${String(paramId).padStart(2, "0")}`;
-      if (window.MathVizLab.getById(padded)) currentToolId = padded;
+    } else if (paramTopicId && dbLessons.length > 0) {
+      const firstLesson = dbLessons.find((l) => String(l.topicId) === String(paramTopicId));
+      if (firstLesson && window.MathVizLab.getById(firstLesson.id)) {
+        currentToolId = firstLesson.id;
+      }
     }
 
     toggleSectionState("lessonStates", [lessonGrid], "ready");
