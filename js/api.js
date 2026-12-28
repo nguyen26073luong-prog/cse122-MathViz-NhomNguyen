@@ -3,7 +3,8 @@
 
   const DB_STORAGE_KEY = "mathviz_db_v5";
   const MODE_STORAGE_KEY = "mathviz_api_mode";
-  const SESSION_STORAGE_KEY = "mathviz_session_v1";
+  const SESSION_STORAGE_KEY = "mathviz_session";
+  const CONFIG_STORAGE_KEY = "mathviz_system_config";
   const JSON_SERVER_BASE = "http://localhost:3000";
   const SIMULATED_DELAY_MS = 120;
 
@@ -365,6 +366,81 @@
       const seed = await fetchSeedFromJson();
       writeLocalDB(seed);
       return clone(seed);
+    },
+
+    async resetDb() {
+      return this.resetDB();
+    },
+
+    async list(col, filters) {
+      return this.getAll(col, filters);
+    },
+
+    getConfig() {
+      const defaults = {
+        siteName: "MathViz THPT",
+        allowSelfRegister: true,
+        requireTeacherApproval: true,
+        defaultExamDuration: 90,
+        maintenanceMode: false,
+      };
+      try {
+        const raw = global.localStorage.getItem(CONFIG_STORAGE_KEY);
+        if (!raw) return defaults;
+        return { ...defaults, ...JSON.parse(raw) };
+      } catch (e) {
+        return defaults;
+      }
+    },
+
+    saveConfig(patch) {
+      const next = { ...this.getConfig(), ...(patch || {}) };
+      try {
+        global.localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(next));
+      } catch (e) {}
+      return next;
+    },
+
+    async register(payload) {
+      const data = payload || {};
+      const email = String(data.email || "").trim().toLowerCase();
+      const password = String(data.password || "");
+      const fullName = String(data.fullName || data.name || "").trim();
+      const role = data.role === "teacher" ? "teacher" : "student";
+      if (!fullName || !email || password.length < 6) {
+        throw new Error("Vui lòng nhập đầy đủ họ tên, email và mật khẩu (>= 6 ký tự).");
+      }
+      const users = await this.getAll("users", { includeDeleted: true });
+      if (users.some((u) => String(u.email || "").toLowerCase() === email)) {
+        throw new Error("Email này đã được đăng ký trong hệ thống.");
+      }
+      const created = await this.create("users", {
+        fullName,
+        email,
+        password,
+        role,
+        grade: data.grade ? Number(data.grade) : 12,
+        className: data.className || (role === "teacher" ? "GV" : "12A1"),
+        status: role === "teacher" ? "pending" : "active",
+      });
+      return sanitizeUser(created);
+    },
+
+    async requestPasswordReset(email) {
+      const normalized = String(email || "").trim().toLowerCase();
+      if (!normalized || !normalized.includes("@")) {
+        throw new Error("Vui lòng nhập địa chỉ email hợp lệ.");
+      }
+      const users = await this.getAll("users", { includeDeleted: true });
+      const exists = users.some((u) => String(u.email || "").toLowerCase() === normalized);
+      if (!exists) {
+        throw new Error("Không tìm thấy tài khoản với email này.");
+      }
+      return { ok: true, email: normalized };
+    },
+
+    clearSession() {
+      this.logout();
     },
 
     async login(email, password) {
