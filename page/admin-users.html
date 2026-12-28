@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản lý Tài khoản &amp; Phân quyền — MathViz THPT Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,59 +34,67 @@
 
       <div class="sidebar-footer">
         <a href="profile.html" class="sidebar-link">Hồ sơ cá nhân</a>
-        <a href="login.html" class="sidebar-link">Đăng xuất</a>
+        <a href="login.html" class="sidebar-link js-logout-link">Đăng xuất</a>
       </div>
     </aside>
 
     <main class="main-content">
       <header class="page-header">
-        <h1 class="page-title">Quản lý Tài khoản &amp; Phân quyền</h1>
+        <div>
+          <h1 class="page-title">Quản lý Tài khoản &amp; Phân quyền</h1>
+          <p class="page-subtitle">Duyệt tài khoản Giáo viên, phân quyền và vô hiệu hóa mềm (giữ toàn bộ lịch sử)</p>
+        </div>
         <button type="button" class="btn btn-primary" id="btnAddUser">+ Thêm tài khoản</button>
       </header>
 
-      <section class="kpi-grid" aria-label="Thống kê tài khoản">
+      <section class="kpi-grid kpi-grid--4" aria-label="Thống kê tài khoản">
         <article class="kpi-card">
-          <p class="kpi-value kpi-value--primary">1,180</p>
+          <p class="kpi-value kpi-value--primary" id="kpiStudents">0</p>
           <h2 class="kpi-label">Học sinh</h2>
         </article>
         <article class="kpi-card">
-          <p class="kpi-value kpi-value--secondary">48</p>
+          <p class="kpi-value kpi-value--secondary" id="kpiTeachers">0</p>
           <h2 class="kpi-label">Giáo viên</h2>
         </article>
         <article class="kpi-card">
-          <p class="kpi-value kpi-value--danger">12</p>
+          <p class="kpi-value kpi-value--warning" id="kpiPendingUsers">0</p>
+          <h2 class="kpi-label">Chờ duyệt</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--danger" id="kpiDisabledUsers">0</p>
           <h2 class="kpi-label">Đã vô hiệu hóa</h2>
         </article>
       </section>
 
+      <section class="card" aria-label="Bộ lọc tìm kiếm tài khoản">
+        <div class="toolbar">
+          <div class="toolbar-group toolbar-group--search">
+            <input type="search" id="userSearchInput" class="form-control" placeholder="Tìm theo họ tên, email, lớp...">
+          </div>
+          <div class="toolbar-group">
+            <select id="userRoleFilter" class="form-select" aria-label="Lọc theo vai trò">
+              <option value="all">Tất cả vai trò</option>
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+            <select id="userStatusFilter" class="form-select" aria-label="Lọc theo trạng thái">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Hoạt động</option>
+              <option value="pending">Chờ duyệt</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
+            <button type="button" id="userResetFilterBtn" class="btn btn-outline btn-sm">Xóa bộ lọc</button>
+          </div>
+        </div>
+      </section>
+
       <section class="list-panel" aria-labelledby="userListHeading">
-        <h2 class="card-title" id="userListHeading">Danh sách tài khoản người dùng</h2>
-
-        <ul class="list-rows">
-          <li class="list-row">
-            <span class="list-row-title">sv_minhquan@thpt.edu.vn — Minh Quân</span>
-            <span class="list-row-meta">Vai trò: Học sinh • Lớp 12A1</span>
-            <div class="list-row-actions">
-              <span class="badge badge-success">Hoạt động</span>
-            </div>
-          </li>
-
-          <li class="list-row">
-            <span class="list-row-title">gv_lananh@thpt.edu.vn — Phạm Lan Anh</span>
-            <span class="list-row-meta">Vai trò: Giáo viên Toán • Chờ duyệt</span>
-            <div class="list-row-actions">
-              <span class="badge badge-warning">Chờ duyệt</span>
-            </div>
-          </li>
-
-          <li class="list-row">
-            <span class="list-row-title">user_test01@thpt.edu.vn — Tài khoản cũ</span>
-            <span class="list-row-meta">Đã khóa đăng nhập (giữ lịch sử)</span>
-            <div class="list-row-actions">
-              <span class="badge badge-danger">Vô hiệu hóa</span>
-            </div>
-          </li>
-        </ul>
+        <div class="card-header mb-0">
+          <h2 class="card-title" id="userListHeading">Danh sách tài khoản người dùng</h2>
+          <span class="badge badge-primary" id="userResultCount">0 tài khoản</span>
+        </div>
+        <ul class="list-rows" id="adminUsersList"></ul>
       </section>
 
       <section class="state-grid is-hidden" id="admin-users-states" aria-label="Các trạng thái giao diện">
@@ -97,8 +106,8 @@
         </article>
         <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
           <h2 class="state-title">Không tìm thấy tài khoản phù hợp</h2>
-          <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc vai trò.</p>
-          <button type="button" class="btn btn-primary btn-sm">Xóa bộ lọc</button>
+          <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc vai trò / trạng thái.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="userEmptyResetBtn">Xóa bộ lọc</button>
         </article>
         <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
           <h2 class="state-title">Không thể tải danh sách tài khoản</h2>
@@ -109,6 +118,64 @@
     </main>
   </div>
 
+  <div class="modal-backdrop" id="user-form-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="userFormModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="userFormModalTitle">Thêm tài khoản mới</h2>
+        <button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>
+      </div>
+      <form id="userForm" class="form-stack" novalidate>
+        <input type="hidden" id="userFormId">
+        <div class="form-group">
+          <label class="form-label" for="userFormFullName">Họ và tên</label>
+          <input type="text" id="userFormFullName" class="form-control" placeholder="VD: Nguyễn Văn Bình" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userFormEmail">Email</label>
+          <input type="email" id="userFormEmail" class="form-control" placeholder="binh.12a1@thpt.edu.vn" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="userFormRole">Vai trò</label>
+            <select id="userFormRole" class="form-select">
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="userFormStatus">Trạng thái</label>
+            <select id="userFormStatus" class="form-select">
+              <option value="active">Hoạt động</option>
+              <option value="pending">Chờ duyệt</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="userFormGradeGroup">
+          <label class="form-label" for="userFormGrade">Khối lớp (Học sinh)</label>
+          <select id="userFormGrade" class="form-select">
+            <option value="12">Lớp 12</option>
+            <option value="11">Lớp 11</option>
+            <option value="10">Lớp 10</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userFormPassword">Mật khẩu</label>
+          <input type="password" id="userFormPassword" class="form-control" placeholder="Tối thiểu 6 ký tự">
+          <p class="form-hint" id="userFormPasswordHint">Bắt buộc tối thiểu 6 ký tự khi tạo mới.</p>
+        </div>
+        <p class="form-error is-hidden" id="userFormError" role="alert"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>
+          <button type="submit" class="btn btn-primary btn-sm">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast-container" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages-manage.js"></script>
 </body>
 </html>

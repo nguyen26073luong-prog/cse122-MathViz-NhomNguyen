@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hồ sơ cá nhân — MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,23 +14,38 @@
 <body class="centered-page">
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand-logo">MathViz THPT</a>
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">∑</span>
+        <span>MathViz THPT</span>
+      </a>
       <nav class="topbar-nav" aria-label="Điều hướng chính">
-        <a href="admin-dashboard.html" class="topbar-link">Bảng điều khiển</a>
+        <a href="admin-dashboard.html" class="topbar-link" id="profileDashboardLink">Bảng điều khiển</a>
         <a href="profile.html" class="topbar-link active" aria-current="page">Hồ sơ cá nhân</a>
       </nav>
       <div class="topbar-actions">
-        <a href="login.html" class="btn btn-outline btn-sm">Đăng xuất</a>
+        <a href="login.html" class="btn btn-outline btn-sm js-logout-link">Đăng xuất</a>
       </div>
     </div>
   </header>
 
   <main class="centered-main">
     <section class="auth-card" aria-labelledby="profileHeading">
-      <span class="badge badge-success">Hồ sơ cá nhân</span>
-      <h1 class="auth-title" id="profileHeading">Nguyễn Minh Quân — Học sinh 12A1</h1>
+      <span class="badge badge-success" id="profileRoleBadge">Hồ sơ cá nhân</span>
+      <h1 class="auth-title" id="profileHeading">Hồ sơ cá nhân</h1>
 
       <form class="form-stack" id="profileForm" action="#" method="post" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="profileEmail">Email tài khoản</label>
+          <input
+            class="form-control"
+            type="email"
+            id="profileEmail"
+            name="email"
+            readonly
+            disabled
+          >
+        </div>
+
         <div class="form-group">
           <label class="form-label" for="profileFullName">Họ và tên hiển thị</label>
           <input
@@ -37,17 +53,16 @@
             type="text"
             id="profileFullName"
             name="fullName"
-            value="Nguyễn Minh Quân"
-            placeholder="Nguyễn Minh Quân"
+            placeholder="Nhập họ và tên"
             autocomplete="name"
             required
           >
         </div>
 
-        <div class="form-group">
+        <div class="form-group" id="profileGradeGroup">
           <label class="form-label" for="profileGrade">Khối lớp</label>
           <select class="form-select" id="profileGrade" name="grade">
-            <option value="12" selected>Lớp 12</option>
+            <option value="12">Lớp 12</option>
             <option value="11">Lớp 11</option>
             <option value="10">Lớp 10</option>
           </select>
@@ -64,12 +79,14 @@
 
         <div class="flex items-center gap-3 flex-wrap">
           <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
-          <a href="admin-dashboard.html" class="btn btn-outline">Quay lại</a>
+          <a href="index.html" class="btn btn-outline" id="profileBackLink">Quay lại</a>
         </div>
       </form>
     </section>
   </main>
 
   <div class="toast-container" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages-manage.js"></script>
 </body>
 </html>

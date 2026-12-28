@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 — Không tìm thấy trang | MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,10 +18,14 @@
       <h1 class="error-title" id="error404Heading">Không tìm thấy trang hoặc bài giảng</h1>
       <p class="error-desc">Đường dẫn bạn truy cập không tồn tại hoặc bài giảng đã được giáo viên đóng.</p>
       <div class="error-actions">
-        <a href="index.html" class="btn btn-primary">Quay về Trang chủ</a>
-        <button type="button" class="btn btn-outline" onclick="window.location.reload()">Thử lại</button>
+        <a href="index.html" class="btn btn-primary" id="error404HomeLink">Quay về Trang chủ</a>
+        <button type="button" class="btn btn-outline" id="error404BackBtn">Quay lại trang trước</button>
       </div>
     </section>
   </main>
+
+  <div class="toast-container" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages-manage.js"></script>
 </body>
 </html>
