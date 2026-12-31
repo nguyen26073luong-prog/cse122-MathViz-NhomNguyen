@@ -137,9 +137,14 @@
             <p class="state-desc">
               Không tìm thấy bài giảng nào theo bộ lọc hiện tại. Hãy xóa bộ lọc hoặc tạo bài mới.
             </p>
-            <button type="button" class="btn btn-primary btn-sm" data-open-lesson-modal>
-              + Tạo bài giảng mới
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline btn-sm" id="lesson-empty-reset-btn">
+                Xóa bộ lọc
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-lesson-modal>
+                + Tạo bài giảng mới
+              </button>
+            </div>
           </article>
           <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
             <h2 class="state-title">Không thể tải danh sách bài giảng</h2>
@@ -157,6 +162,7 @@
       id="lesson-editor-modal"
       role="dialog"
       aria-modal="true"
+      aria-hidden="true"
       aria-labelledby="lesson-form-heading"
     >
       <div class="modal modal--wide">
@@ -256,6 +262,7 @@
       id="topic-propose-modal"
       role="dialog"
       aria-modal="true"
+      aria-hidden="true"
       aria-labelledby="topic-propose-heading"
     >
       <div class="modal">

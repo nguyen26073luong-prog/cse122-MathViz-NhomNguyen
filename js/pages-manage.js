@@ -144,9 +144,11 @@
     var fullNameInput = document.getElementById('registerFullName');
     var emailInput = document.getElementById('registerEmail');
     var roleSelect = document.getElementById('registerRole');
+    var roleLabelEl = document.getElementById('registerRoleLabel');
     var gradeSelect = document.getElementById('registerGrade');
     var gradeHint = document.getElementById('registerRoleHint');
     var passwordInput = document.getElementById('registerPassword');
+    var confirmPasswordInput = document.getElementById('registerConfirmPassword');
 
     var feedback = {
       error: document.getElementById('registerError'),
@@ -155,16 +157,37 @@
       submit: form.querySelector('button[type="submit"]')
     };
 
+    var cfg = typeof API.getConfig === 'function' ? API.getConfig() : {};
+    var allowTeacherReg = cfg.allowTeacherSelfRegister !== false;
+
+    if (roleSelect && !allowTeacherReg) {
+      var teacherOpt = roleSelect.querySelector('option[value="teacher"]');
+      if (teacherOpt) {
+        teacherOpt.disabled = true;
+        teacherOpt.hidden = true;
+      }
+      if (roleSelect.value === 'teacher') {
+        roleSelect.value = 'student';
+      }
+    }
+
     function syncRoleGradeVisibility() {
-      var isTeacher = roleSelect && roleSelect.value === 'teacher';
+      var isTeacher = allowTeacherReg && roleSelect && roleSelect.value === 'teacher';
+      if (roleLabelEl) {
+        roleLabelEl.textContent = isTeacher ? 'Vai trò' : 'Vai trò & Khối lớp';
+      }
       if (gradeSelect) {
         gradeSelect.classList.toggle('is-hidden', isTeacher);
         gradeSelect.disabled = isTeacher;
       }
       if (gradeHint) {
-        gradeHint.textContent = isTeacher
-          ? 'Tài khoản Giáo viên sẽ ở trạng thái Chờ duyệt cho đến khi Quản trị viên phê duyệt.'
-          : 'Chọn khối lớp để hệ thống gợi ý lộ trình Toán phù hợp.';
+        if (!allowTeacherReg) {
+          gradeHint.textContent = 'Quản trị viên đang tạm tắt đăng ký Giáo viên. Chỉ hỗ trợ tự đăng ký tài khoản Học sinh.';
+        } else {
+          gradeHint.textContent = isTeacher
+            ? 'Tài khoản Giáo viên sẽ ở trạng thái Chờ duyệt cho đến khi Quản trị viên phê duyệt.'
+            : 'Chọn khối lớp để hệ thống gợi ý lộ trình Toán phù hợp.';
+        }
       }
     }
 
@@ -173,6 +196,15 @@
       syncRoleGradeVisibility();
     }
 
+    function clearRegisterError() {
+      if (feedback.error) feedback.error.classList.add('is-hidden');
+    }
+    [fullNameInput, emailInput, roleSelect, gradeSelect, passwordInput, confirmPasswordInput].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('input', clearRegisterError);
+      el.addEventListener('change', clearRegisterError);
+    });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var fullName = (fullNameInput ? fullNameInput.value : '').trim();
@@ -180,6 +212,7 @@
       var role = roleSelect ? roleSelect.value : 'student';
       var grade = role === 'student' && gradeSelect ? gradeSelect.value : null;
       var password = passwordInput ? passwordInput.value : '';
+      var confirmPassword = confirmPasswordInput ? confirmPasswordInput.value : password;
 
       if (fullName.length < 2) {
         toggleFormFeedback(feedback, 'error', 'Vui lòng nhập họ và tên tối thiểu 2 ký tự.');
@@ -191,6 +224,10 @@
       }
       if (password.length < 6) {
         toggleFormFeedback(feedback, 'error', 'Mật khẩu phải có tối thiểu 6 ký tự.');
+        return;
+      }
+      if (confirmPasswordInput && confirmPassword !== password) {
+        toggleFormFeedback(feedback, 'error', 'Mật khẩu nhập lại không khớp.');
         return;
       }
       if (role === 'student' && !grade) {
@@ -333,7 +370,9 @@
       var patch = { fullName: fullName };
       if (session.role === 'student') {
         patch.grade = grade;
-        patch.className = grade + 'A1';
+        patch.className = (String(grade) === String(session.grade) && session.className)
+          ? session.className
+          : (grade + 'A1');
       }
 
       toggleFormFeedback(feedback, 'loading');
@@ -363,9 +402,19 @@
 
     if (page === '403.html') {
       var homeLink403 = document.getElementById('error403HomeLink');
+      var desc403 = document.getElementById('error403Desc') || document.querySelector('.error-desc');
       var roleInfo = document.getElementById('error403RoleInfo');
       var switchBtn = document.getElementById('error403SwitchBtn');
       if (session) {
+        if (desc403) {
+          if (session.role === 'teacher') {
+            desc403.textContent = 'Trang này dành riêng cho vai trò Quản trị viên (Admin).';
+          } else if (session.role === 'student') {
+            desc403.textContent = 'Trang này dành riêng cho vai trò Giáo viên hoặc Quản trị viên.';
+          } else {
+            desc403.textContent = 'Tài khoản hiện tại không đủ quyền để truy cập trang này.';
+          }
+        }
         if (homeLink403) {
           homeLink403.setAttribute('href', roleHome(session.role));
           homeLink403.textContent = 'Về trang ' + roleLabel(session.role);
@@ -417,9 +466,9 @@
     function loadDashboard() {
       setStateView(statesEl, 'loading');
       return Promise.all([
-        API.list('users'),
-        API.list('topics'),
-        API.list('exams'),
+        API.list('users', { includeDeleted: true }),
+        API.list('topics', { includeDeleted: true }),
+        API.list('exams', { includeDeleted: true }),
         API.list('attempts')
       ])
         .then(function (results) {
@@ -429,7 +478,7 @@
           var attempts = results[3] || [];
 
           var activeTopics = topics.filter(function (t) { return t.status === 'active'; });
-          var activeExams = exams.filter(function (e) { return e.status !== 'cancelled'; });
+          var activeExams = exams.filter(function (e) { return e.status === 'published' && !e.isDeleted; });
           var pendingTeachers = users.filter(function (u) { return u.role === 'teacher' && u.status === 'pending'; });
           var pendingTopics = topics.filter(function (t) { return t.status === 'pending'; });
 
@@ -730,7 +779,11 @@
           var isPending = user.status === 'pending';
           var metaParts = ['Vai trò: ' + roleLabel(user.role)];
           if (user.role === 'student' && user.grade) metaParts.push('Lớp ' + user.grade);
-          if (user.className && user.role !== 'student') metaParts.push(user.className);
+          if (user.role === 'teacher') {
+            metaParts.push(user.className && !/^\d+[A-Za-z]\d*$/.test(user.className) ? user.className : 'Tổ Toán THPT');
+          } else if (user.className && user.role !== 'student') {
+            metaParts.push(user.className);
+          }
           if (isSelf) metaParts.push('Tài khoản của bạn');
 
           var actionsHtml = statusBadge(user.status);
@@ -762,7 +815,7 @@
 
     function loadUsers() {
       setStateView(statesEl, 'loading');
-      API.list('users')
+      API.list('users', { includeDeleted: true })
         .then(function (rows) {
           allUsers = rows || [];
           updateKpis();
@@ -811,10 +864,22 @@
         } else if (action === 'edit') {
           openEditUserModal(user);
         } else if (action === 'disable') {
-          API.softDelete('users', id, 'disabled').then(function () {
-            showToast('Đã vô hiệu hóa tài khoản ' + user.fullName + ' (giữ lịch sử).', 'warning');
-            loadUsers();
-          });
+          var doDisable = function () {
+            API.softDelete('users', id, 'disabled').then(function () {
+              showToast('Đã vô hiệu hóa tài khoản ' + user.fullName + ' (giữ lịch sử).', 'warning');
+              loadUsers();
+            });
+          };
+          if (UI && typeof UI.openConfirmModal === 'function') {
+            UI.openConfirmModal({
+              title: 'Xác nhận vô hiệu hóa tài khoản',
+              message: 'Bạn có chắc chắn muốn vô hiệu hóa tài khoản "' + user.fullName + '" (' + user.email + ')? Dữ liệu lịch sử vẫn được giữ nguyên và có thể mở lại sau.',
+              confirmText: 'Vô hiệu hóa',
+              onConfirm: doDisable
+            });
+          } else {
+            doDisable();
+          }
         } else if (action === 'restore') {
           API.softDelete('users', id, 'active').then(function () {
             showToast('Đã mở lại tài khoản ' + user.fullName + '.', 'success');
@@ -860,13 +925,27 @@
         }
         if (formError) formError.classList.add('is-hidden');
 
+        var existingUser = editId
+          ? allUsers.find(function (u) { return String(u.id) === String(editId); })
+          : null;
+        var nextClassName = '';
+        if (role === 'student') {
+          nextClassName = (existingUser && existingUser.role === 'student' && String(existingUser.grade) === String(grade) && existingUser.className)
+            ? existingUser.className
+            : (grade + 'A1');
+        } else if (role === 'teacher') {
+          nextClassName = (existingUser && existingUser.role === 'teacher' && existingUser.className)
+            ? existingUser.className
+            : 'Tổ Toán THPT';
+        }
         var payload = {
           fullName: fullName,
           email: email,
           role: role,
           grade: grade,
-          className: role === 'student' ? (grade + 'A1') : (role === 'teacher' ? 'Tổ Toán THPT' : ''),
-          status: status
+          className: nextClassName,
+          status: status,
+          isDeleted: status === 'disabled'
         };
         if (password) payload.password = password;
 
@@ -924,9 +1003,17 @@
     var formError = document.getElementById('topicFormError');
 
     var allTopics = [];
+    var lessonCountByTopic = {};
+
+    function normalizeBranch(val) {
+      return String(val || '').replace(/\s*[-–—&]\s*/g, ' & ').replace(/\s+/g, ' ').trim();
+    }
 
     function sortTopics(rows) {
       return rows.slice().sort(function (a, b) {
+        var ga = Number(a.grade) || 0;
+        var gb = Number(b.grade) || 0;
+        if (ga !== gb) return ga - gb;
         var oa = Number(a.order) || 999;
         var ob = Number(b.order) || 999;
         if (oa !== ob) return oa - ob;
@@ -943,7 +1030,7 @@
       if (idInput) idInput.value = '';
       if (modalTitle) modalTitle.textContent = 'Thêm chuyên đề mới';
       if (orderInput) orderInput.value = String(maxOrder + 1);
-      if (lessonsInput) lessonsInput.value = '6';
+      if (lessonsInput) lessonsInput.value = '0';
       if (statusSelect) statusSelect.value = 'active';
       if (formError) formError.classList.add('is-hidden');
       openModal(modalId);
@@ -956,9 +1043,14 @@
       if (modalTitle) modalTitle.textContent = 'Chỉnh sửa chuyên đề';
       if (titleInput) titleInput.value = topic.title || '';
       if (gradeSelect) gradeSelect.value = String(topic.grade || '12');
-      if (branchSelect) branchSelect.value = topic.branch || 'Giải tích';
+      if (branchSelect) {
+        var normBranch = normalizeBranch(topic.branch || 'Giải tích');
+        branchSelect.value = normBranch;
+        if (!branchSelect.value) branchSelect.value = topic.branch || 'Giải tích';
+      }
       if (orderInput) orderInput.value = String(topic.order || 1);
-      if (lessonsInput) lessonsInput.value = String(topic.lessonCount || 0);
+      var realLessons = lessonCountByTopic[String(topic.id)];
+      if (lessonsInput) lessonsInput.value = String(realLessons != null ? realLessons : (topic.lessonCount || 0));
       if (statusSelect) statusSelect.value = topic.status || 'active';
       if (descInput) descInput.value = topic.description || '';
       if (formError) formError.classList.add('is-hidden');
@@ -988,7 +1080,7 @@
 
       var filtered = allTopics.filter(function (topic) {
         if (gradeVal !== 'all' && String(topic.grade) !== String(gradeVal)) return false;
-        if (branchVal !== 'all' && topic.branch !== branchVal) return false;
+        if (branchVal !== 'all' && normalizeBranch(topic.branch) !== normalizeBranch(branchVal)) return false;
         if (statusVal !== 'all' && topic.status !== statusVal) return false;
         if (keyword) {
           var haystack = [topic.title, topic.description, topic.branch, 'Lớp ' + topic.grade].join(' ').toLowerCase();
@@ -1037,10 +1129,12 @@
               ' <button type="button" class="btn btn-danger btn-sm" data-action="cancel" data-id="' + escapeHtml(topic.id) + '">Hủy</button>';
           }
 
+          var computedLessons = lessonCountByTopic[String(topic.id)] || 0;
+          var displayLessonCount = computedLessons;
           return (
             '<li class="list-row' + (isCancelled ? ' list-row--muted' : '') + '">' +
               '<span class="list-row-title">#' + escapeHtml(topic.order) + ' ' + escapeHtml(topic.title) + '</span>' +
-              '<span class="list-row-meta">Lớp ' + escapeHtml(topic.grade) + ' • ' + escapeHtml(topic.branch) + ' • ' + escapeHtml(topic.lessonCount || 0) + ' bài giảng</span>' +
+              '<span class="list-row-meta">Lớp ' + escapeHtml(topic.grade) + ' • ' + escapeHtml(topic.branch) + ' • ' + escapeHtml(displayLessonCount) + ' bài giảng</span>' +
               '<div class="list-row-actions">' + actionsHtml + '</div>' +
             '</li>'
           );
@@ -1049,13 +1143,18 @@
     }
 
     function swapOrder(idA, direction) {
-      var sorted = sortTopics(allTopics);
-      var idx = sorted.findIndex(function (t) { return String(t.id) === String(idA); });
+      var target = allTopics.find(function (t) { return String(t.id) === String(idA); });
+      if (!target) return;
+      var sameGrade = sortTopics(allTopics.filter(function (t) { return String(t.grade) === String(target.grade); }));
+      var idx = sameGrade.findIndex(function (t) { return String(t.id) === String(idA); });
       var targetIdx = direction === 'up' ? idx - 1 : idx + 1;
-      if (idx === -1 || targetIdx < 0 || targetIdx >= sorted.length) return;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= sameGrade.length) {
+        showToast('Chuyên đề đã nằm ở vị trí đầu/cuối của Lớp ' + target.grade + '.', 'info');
+        return;
+      }
 
-      var current = sorted[idx];
-      var neighbor = sorted[targetIdx];
+      var current = sameGrade[idx];
+      var neighbor = sameGrade[targetIdx];
       var currentOrder = Number(current.order) || (idx + 1);
       var neighborOrder = Number(neighbor.order) || (targetIdx + 1);
       if (currentOrder === neighborOrder) {
@@ -1067,16 +1166,27 @@
         API.update('topics', current.id, { order: neighborOrder }),
         API.update('topics', neighbor.id, { order: currentOrder })
       ]).then(function () {
-        showToast('Đã cập nhật thứ tự chuyên đề #' + neighborOrder + '.', 'success');
+        showToast('Đã cập nhật thứ tự chuyên đề Lớp ' + target.grade + ' (#' + neighborOrder + ').', 'success');
         loadTopics();
       });
     }
 
     function loadTopics() {
       setStateView(statesEl, 'loading');
-      API.list('topics')
-        .then(function (rows) {
-          allTopics = sortTopics(rows || []);
+      Promise.all([
+        API.list('topics', { includeDeleted: true }),
+        API.list('lessons', { includeDeleted: true })
+      ])
+        .then(function (results) {
+          var rows = results[0] || [];
+          var lessons = results[1] || [];
+          lessonCountByTopic = {};
+          lessons.forEach(function (l) {
+            if (!l || l.topicId == null) return;
+            var k = String(l.topicId);
+            lessonCountByTopic[k] = (lessonCountByTopic[k] || 0) + 1;
+          });
+          allTopics = sortTopics(rows);
           updateKpis();
           renderTopics();
         })
@@ -1094,8 +1204,10 @@
       renderTopics();
     }
 
+    var emptyResetBtn = document.getElementById('topicEmptyResetBtn');
     if (addBtn) addBtn.addEventListener('click', openCreateTopicModal);
     if (emptyAddBtn) emptyAddBtn.addEventListener('click', openCreateTopicModal);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
     if (searchInput) searchInput.addEventListener('input', renderTopics);
     if (gradeFilter) gradeFilter.addEventListener('change', renderTopics);
     if (branchFilter) branchFilter.addEventListener('change', renderTopics);
@@ -1128,10 +1240,22 @@
         } else if (action === 'edit') {
           openEditTopicModal(topic);
         } else if (action === 'cancel') {
-          API.softDelete('topics', id, 'cancelled').then(function () {
-            showToast('Đã hủy chuyên đề "' + topic.title + '" (giữ lịch sử).', 'warning');
-            loadTopics();
-          });
+          var doCancelTopic = function () {
+            API.softDelete('topics', id, 'cancelled').then(function () {
+              showToast('Đã hủy chuyên đề "' + topic.title + '" (giữ lịch sử).', 'warning');
+              loadTopics();
+            });
+          };
+          if (UI && typeof UI.openConfirmModal === 'function') {
+            UI.openConfirmModal({
+              title: 'Xác nhận hủy chuyên đề',
+              message: 'Bạn có chắc chắn muốn hủy mềm chuyên đề "' + topic.title + '"? Bạn có thể khôi phục lại bất cứ lúc nào.',
+              confirmText: 'Hủy chuyên đề',
+              onConfirm: doCancelTopic
+            });
+          } else {
+            doCancelTopic();
+          }
         } else if (action === 'restore') {
           API.softDelete('topics', id, 'active').then(function () {
             showToast('Đã khôi phục chuyên đề "' + topic.title + '".', 'success');
@@ -1182,6 +1306,7 @@
           order: Math.floor(order),
           lessonCount: Math.floor(lessonCount),
           status: status,
+          isDeleted: status === 'cancelled',
           description: description
         };
         if (!editId) {
@@ -1443,6 +1568,7 @@
       if (el) el.classList.toggle("is-hidden", !isReady);
     });
     statesSection.classList.toggle("is-hidden", isReady);
+    statesSection.classList.toggle("state-grid--single", !isReady);
     const loading = statesSection.querySelector(".state-card--loading");
     const empty = statesSection.querySelector(".state-card--empty");
     const error = statesSection.querySelector(".state-card--error");
@@ -1559,10 +1685,11 @@
       });
 
       if (filtered.length === 0) {
-        setSectionState(statesSection, [listPanel], "empty");
+        listContainer.innerHTML = "";
+        setSectionState(statesSection, [listContainer], "empty");
         return;
       }
-      setSectionState(statesSection, [listPanel], "ready");
+      setSectionState(statesSection, [listContainer], "ready");
 
       listContainer.innerHTML = filtered
         .slice(0, 30)
@@ -1599,7 +1726,7 @@
     }
 
     async function loadData() {
-      setSectionState(statesSection, [listPanel], "loading");
+      setSectionState(statesSection, [listContainer], "loading");
       try {
         const [lessons, topics] = await Promise.all([
           API.getAll("lessons", { includeDeleted: true }),
@@ -1613,7 +1740,7 @@
         renderList();
       } catch (err) {
         console.error("[lesson-editor]", err);
-        setSectionState(statesSection, [listPanel], "error");
+        setSectionState(statesSection, [listContainer], "error");
       }
     }
 
@@ -1765,13 +1892,39 @@
         const lesson = allLessons.find((l) => l.id === id);
         if (!lesson) return;
         const isClosed = lesson.status === "closed" || lesson.isDeleted;
-        try {
-          await API.softDelete("lessons", id, isClosed ? "published" : "closed");
-          showToast(isClosed ? "Đã mở lại bài giảng." : "Đã đóng bài giảng (lưu trữ an toàn).", isClosed ? "success" : "warning");
-          await loadData();
-        } catch (err) {
-          console.error(err);
-          showToast("Lỗi cập nhật trạng thái: " + err.message, "error");
+        const applyLessonToggle = async () => {
+          try {
+            if (isClosed) {
+              const restoreStatus = lesson.previousStatus === "draft" ? "draft" : "published";
+              await API.update("lessons", id, { status: restoreStatus, isDeleted: false, deletedAt: null });
+              showToast(
+                restoreStatus === "draft" ? "Đã mở lại bài giảng (khôi phục về Bản nháp)." : "Đã mở lại bài giảng.",
+                "success"
+              );
+            } else {
+              await API.update("lessons", id, {
+                previousStatus: lesson.status || "published",
+                status: "closed",
+                isDeleted: true,
+                deletedAt: new Date().toISOString(),
+              });
+              showToast("Đã đóng bài giảng (lưu trữ an toàn).", "warning");
+            }
+            await loadData();
+          } catch (err) {
+            console.error(err);
+            showToast("Lỗi cập nhật trạng thái: " + err.message, "error");
+          }
+        };
+        if (!isClosed && global.MathVizUI && typeof global.MathVizUI.openConfirmModal === "function") {
+          global.MathVizUI.openConfirmModal({
+            title: "Xác nhận đóng bài giảng",
+            message: `Bạn có chắc chắn muốn đóng bài giảng "${lesson.title}"? Dữ liệu sẽ được lưu trữ an toàn và có thể mở lại sau.`,
+            confirmText: "Đóng bài giảng",
+            onConfirm: applyLessonToggle,
+          });
+        } else {
+          await applyLessonToggle();
         }
       }
     });
@@ -1779,6 +1932,16 @@
     if (filterSearch) filterSearch.addEventListener("input", renderList);
     if (filterGrade) filterGrade.addEventListener("change", renderList);
     if (filterStatus) filterStatus.addEventListener("change", renderList);
+
+    const lessonResetBtn = document.getElementById("lesson-empty-reset-btn");
+    if (lessonResetBtn) {
+      lessonResetBtn.addEventListener("click", () => {
+        if (filterSearch) filterSearch.value = "";
+        if (filterGrade) filterGrade.value = "all";
+        if (filterStatus) filterStatus.value = "all";
+        renderList();
+      });
+    }
 
     const retryBtn = statesSection ? statesSection.querySelector(".state-card--error button") : null;
     if (retryBtn) retryBtn.addEventListener("click", loadData);
@@ -1829,7 +1992,7 @@
     function populateTopics() {
       if (!qTopic) return;
       qTopic.innerHTML = allTopics
-        .filter((t) => !t.isDeleted)
+        .filter((t) => !t.isDeleted && t.status === "active")
         .map((t) => `<option value="${escapeHtml(t.id)}">Lớp ${escapeHtml(t.grade)} — ${escapeHtml(t.title)}</option>`)
         .join("");
     }
@@ -1851,9 +2014,11 @@
       const status = filterStatus ? filterStatus.value : "all";
 
       const filtered = allQuestions.filter((q) => {
+        const isArchived = q.status === "archived" || q.isDeleted === true;
         if (dang !== "all" && q.dangBai !== dang) return false;
         if (diff !== "all" && q.difficulty !== diff) return false;
-        if (status !== "all" && q.status !== status) return false;
+        if (status === "archived" && !isArchived) return false;
+        if (status === "active" && isArchived) return false;
         if (kw) {
           const hay = `${q.content} ${q.tip || ""} ${q.trap || ""} ${q.dangBai}`.toLowerCase();
           if (!hay.includes(kw)) return false;
@@ -1862,10 +2027,11 @@
       });
 
       if (filtered.length === 0) {
-        setSectionState(statesSection, [listPanel], "empty");
+        listContainer.innerHTML = "";
+        setSectionState(statesSection, [listContainer], "empty");
         return;
       }
-      setSectionState(statesSection, [listPanel], "ready");
+      setSectionState(statesSection, [listContainer], "ready");
 
       listContainer.innerHTML = filtered
         .map((q) => {
@@ -1877,7 +2043,7 @@
                 <div class="list-row-meta">
                   Dạng: ${escapeHtml(DANG_BAI_LABELS[q.dangBai] || q.dangBai)} •
                   Độ khó: ${escapeHtml(DIFF_LABELS[q.difficulty] || q.difficulty)} •
-                  Đáp án đúng: <strong>${escapeHtml(q.correctAnswer)}</strong>
+                  Đáp án đúng: <strong>${escapeHtml(q.correctAnswer || q.answer || "A")}</strong>
                   ${q.trap ? " • Có cảnh báo bẫy" : ""}
                 </div>
               </div>
@@ -1894,7 +2060,7 @@
     }
 
     async function loadData() {
-      setSectionState(statesSection, [listPanel], "loading");
+      setSectionState(statesSection, [listContainer], "loading");
       try {
         const [questions, topics] = await Promise.all([
           API.getAll("questions", { includeDeleted: true }),
@@ -1907,7 +2073,7 @@
         renderList();
       } catch (err) {
         console.error("[question-bank]", err);
-        setSectionState(statesSection, [listPanel], "error");
+        setSectionState(statesSection, [listContainer], "error");
       }
     }
 
@@ -1943,7 +2109,7 @@
       if (qOptB) qOptB.value = opts[1] || "";
       if (qOptC) qOptC.value = opts[2] || "";
       if (qOptD) qOptD.value = opts[3] || "";
-      if (qAnswer) qAnswer.value = q.correctAnswer || "A";
+      if (qAnswer) qAnswer.value = q.correctAnswer || q.answer || "A";
       if (qTip) qTip.value = q.tip || "";
       if (qTrap) qTrap.value = q.trap || "";
       if (qExplanation) qExplanation.value = q.explanation || "";
@@ -1970,6 +2136,8 @@
 
       const topicId = qTopic ? qTopic.value : "t-12-01";
       const topic = allTopics.find((t) => t.id === topicId);
+      const id = qId ? qId.value : "";
+      const existingQ = id ? allQuestions.find((item) => item.id === id) : null;
       const payload = {
         topicId,
         grade: topic ? topic.grade : 12,
@@ -1978,14 +2146,15 @@
         content,
         options: opts,
         correctAnswer: qAnswer ? qAnswer.value : "A",
+        answer: qAnswer ? qAnswer.value : "A",
         tip: (qTip ? qTip.value : "").trim(),
         trap: (qTrap ? qTrap.value : "").trim(),
         explanation: (qExplanation ? qExplanation.value : "").trim(),
-        status: "active",
+        status: existingQ ? (existingQ.status || "active") : "active",
+        isDeleted: existingQ ? Boolean(existingQ.isDeleted) : false,
       };
 
       try {
-        const id = qId ? qId.value : "";
         if (id) {
           await API.update("questions", id, payload);
           showToast("Đã cập nhật câu hỏi thành công!", "success");
@@ -2016,13 +2185,25 @@
         const q = allQuestions.find((item) => item.id === id);
         if (!q) return;
         const isArchived = q.status === "archived" || q.isDeleted;
-        try {
-          await API.softDelete("questions", id, isArchived ? "active" : "archived");
-          showToast(isArchived ? "Đã khôi phục câu hỏi." : "Đã lưu trữ câu hỏi an toàn.", isArchived ? "success" : "warning");
-          await loadData();
-        } catch (err) {
-          console.error(err);
-          showToast("Lỗi cập nhật trạng thái: " + err.message, "error");
+        const applyArchiveToggle = async () => {
+          try {
+            await API.softDelete("questions", id, isArchived ? "active" : "archived");
+            showToast(isArchived ? "Đã khôi phục câu hỏi." : "Đã lưu trữ câu hỏi an toàn.", isArchived ? "success" : "warning");
+            await loadData();
+          } catch (err) {
+            console.error(err);
+            showToast("Lỗi cập nhật trạng thái: " + err.message, "error");
+          }
+        };
+        if (!isArchived && global.MathVizUI && typeof global.MathVizUI.openConfirmModal === "function") {
+          global.MathVizUI.openConfirmModal({
+            title: "Xác nhận lưu trữ câu hỏi",
+            message: "Bạn có chắc chắn muốn chuyển câu hỏi này vào kho lưu trữ? Câu hỏi sẽ không bị xóa cứng và có thể khôi phục sau.",
+            confirmText: "Lưu trữ câu hỏi",
+            onConfirm: applyArchiveToggle,
+          });
+        } else {
+          await applyArchiveToggle();
         }
       }
     });
@@ -2042,6 +2223,7 @@
         renderList();
       });
     }
+
     const retryBtn = statesSection ? statesSection.querySelector(".state-card--error button") : null;
     if (retryBtn) retryBtn.addEventListener("click", loadData);
 
@@ -2097,7 +2279,7 @@
       if (!examTopicSelect) return;
       examTopicSelect.innerHTML =
         allTopics
-          .filter((t) => !t.isDeleted)
+          .filter((t) => !t.isDeleted && t.status === "active")
           .map((t) => `<option value="${escapeHtml(t.id)}">Lớp ${escapeHtml(t.grade)} — ${escapeHtml(t.title)}</option>`)
           .join("") + `<option value="0">Tổng hợp toàn chương trình</option>`;
     }
@@ -2137,7 +2319,15 @@
             const stu = allUsers.find((u) => u.id === att.studentId);
             const ex = allExams.find((e) => e.id === att.examId);
             const pdf = allPdfExams.find((p) => p.id === att.examId);
-            const examName = ex ? ex.title : pdf ? pdf.title : att.examId;
+            const examName =
+              att.examTitle ||
+              (att.examId === "mock-50"
+                ? "Đề thi thử THPT Quốc gia (50 câu)"
+                : ex
+                  ? ex.title
+                  : pdf
+                    ? pdf.title
+                    : att.examId);
             return `
               <article class="list-row">
                 <div>
@@ -2213,7 +2403,15 @@
       const stu = allUsers.find((u) => u.id === att.studentId);
       const ex = allExams.find((e) => e.id === att.examId);
       const pdf = allPdfExams.find((p) => p.id === att.examId);
-      const examTitle = ex ? ex.title : pdf ? pdf.title : att.examId;
+      const examTitle =
+        att.examTitle ||
+        (att.examId === "mock-50"
+          ? "Đề thi thử THPT Quốc gia (50 câu)"
+          : ex
+            ? ex.title
+            : pdf
+              ? pdf.title
+              : att.examId);
 
       if (attemptIdInput) attemptIdInput.value = att.id;
       if (attemptScoreInput) attemptScoreInput.value = Number(att.score).toFixed(2);
@@ -2272,11 +2470,13 @@
       }
       if (!valid) return;
 
+      const examStatus = examStatusSelect ? examStatusSelect.value : "published";
       const payload = {
         title,
         topicId: examTopicSelect ? examTopicSelect.value : "0",
         durationMinute: duration,
-        status: examStatusSelect ? examStatusSelect.value : "published",
+        status: examStatus,
+        isDeleted: examStatus === "cancelled",
       };
 
       try {
@@ -2334,13 +2534,25 @@
         const ex = allExams.find((item) => item.id === id);
         if (!ex) return;
         const isCancelled = ex.status === "cancelled" || ex.isDeleted;
-        try {
-          await API.softDelete("exams", id, isCancelled ? "published" : "cancelled");
-          showToast(isCancelled ? "Đã mở lại đề thi." : "Đã hủy đề thi an toàn.", isCancelled ? "success" : "warning");
-          await loadData();
-        } catch (err) {
-          console.error(err);
-          showToast("Lỗi cập nhật đề thi: " + err.message, "error");
+        const applyCancelToggle = async () => {
+          try {
+            await API.softDelete("exams", id, isCancelled ? "published" : "cancelled");
+            showToast(isCancelled ? "Đã mở lại đề thi." : "Đã hủy đề thi an toàn.", isCancelled ? "success" : "warning");
+            await loadData();
+          } catch (err) {
+            console.error(err);
+            showToast("Lỗi cập nhật đề thi: " + err.message, "error");
+          }
+        };
+        if (!isCancelled && global.MathVizUI && typeof global.MathVizUI.openConfirmModal === "function") {
+          global.MathVizUI.openConfirmModal({
+            title: "Xác nhận hủy đề thi",
+            message: `Bạn có chắc chắn muốn hủy mềm đề thi "${ex.title}"? Lịch sử bài làm vẫn được giữ nguyên và có thể mở lại sau.`,
+            confirmText: "Hủy đề thi",
+            onConfirm: applyCancelToggle,
+          });
+        } else {
+          await applyCancelToggle();
         }
       }
     });
@@ -2402,7 +2614,7 @@
           const y = baseBottom - barH;
           return `
             <g>
-              <text x="${x + 35}" y="${y - 6}" text-anchor="middle" fill="${b.color}" font-size="11" font-weight="700">${b.count} HS</text>
+              <text x="${x + 35}" y="${y - 6}" text-anchor="middle" fill="${b.color}" font-size="11" font-weight="700">${b.count} bài</text>
               <rect x="${x}" y="${y}" width="70" height="${barH}" rx="6" fill="${b.color}" />
               <text x="${x + 35}" y="150" text-anchor="middle" fill="#64748B" font-size="12" font-weight="500">${b.label}</text>
             </g>`;
@@ -2522,6 +2734,7 @@
 
     if (filterSelect) filterSelect.addEventListener("change", renderStats);
     if (exportBtn) exportBtn.addEventListener("click", exportCsv);
+
     const retryBtn = statesSection ? statesSection.querySelector(".state-card--error button") : null;
     if (retryBtn) retryBtn.addEventListener("click", loadData);
 

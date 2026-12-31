@@ -13,7 +13,7 @@
 
 **MathViz THPT** là ứng dụng Web nguyên mẫu hỗ trợ giảng dạy và học tập môn Toán THPT (Lớp 10, 11, 12) theo chương trình **GDPT 2018** với định hướng **trực quan hóa kiến thức**:
 
-- **78 công cụ trực quan hóa 2D/3D** (HTML5 Canvas & SVG): **Lớp 10 (27)**, **Lớp 11 (27)**, **Lớp 12 (24)** — kéo thanh trượt hệ số `a, b, c, d` quan sát cực trị/điểm uốn/tiệm cận và xoay khối hình học không gian 3D (`0–360°`).
+- **78 công cụ trực quan hóa 2D/3D** (HTML5 Canvas & SVG): **Lớp 10 (27)**, **Lớp 11 (33)**, **Lớp 12 (18)** — kéo thanh trượt hệ số `a, b, c, d` quan sát cực trị/điểm uốn/tiệm cận và xoay khối hình học không gian 3D (`0–360°`).
 - **24 chương GDPT 2018** (Lớp 10: 9, Lớp 11: 9, Lớp 12: 6) gắn **6 cuốn SGK Toán THPT – Kết nối tri thức** (siêu dữ liệu trong `db.json` collection `textbooks`).
 - **Kho 60 đề thi PDF chuẩn cấu trúc 3 phần Bộ GD&ĐT** (20 đề/khối lớp; **17 đề** có `answerKey` tự chấm thang 10 và **33 đề** có `solutionPage` nhảy thẳng tới lời giải).
 - **Ngân hàng 50 câu hỏi** gắn sẵn **Mẹo giải nhanh & Bẫy thường gặp**, phòng **luyện đề & thi thử 90 phút** (phiếu tô OMR 50 câu, làm lại câu sai) và **24 công thức chia 6 nhóm** có ghim `localStorage`.
@@ -27,7 +27,7 @@
 ```bash
 npx serve . -l 5500
 ```
-Mở trình duyệt tại **`http://localhost:5500`** (tệp `index.html` gốc tự chuyển hướng sang `./page/index.html`). Tệp `serve.json` đã tắt `cleanUrls` (`{"cleanUrls": false}`) để giữ nguyên đuôi `.html` và tránh lỗi chuyển hướng `301`.
+Mở trình duyệt tại **`http://localhost:5500`** (tệp `index.html` gốc tự chuyển hướng sang `./page/index.html`). Tệp `serve.json` ở thư mục gốc đã tắt `cleanUrls` (`{"cleanUrls": false}`) để giữ nguyên đuôi `.html` và tránh lỗi chuyển hướng `301`. *(Trên PowerShell nếu bị chặn `.ps1`, chạy `npx.cmd serve . -l 5500`.)*
 
 ### Cách 2 — Dùng Python (không cần Node.js)
 ```bash
@@ -37,7 +37,7 @@ python -m http.server 5500
 ### Tùy chọn chạy kèm JSON Server (Mock REST API)
 Mặc định ứng dụng dùng `localStorage` khởi tạo từ `db.json`. Nếu muốn chạy API thật trên cổng `3000`:
 ```bash
-npx json-server --watch db.json --port 3000
+npx json-server --watch data/db.json --port 3000
 ```
 Sau đó mở trang kèm tham số **`?api=server`** (ví dụ: `http://localhost:5500/page/index.html?api=server`), hoặc đổi về **`?api=local`** để dùng lại `localStorage`.
 
@@ -78,8 +78,9 @@ Sau đó mở trang kèm tham số **`?api=server`** (ví dụ: `http://localhos
 ```text
 cse122-MathViz-NhomNguyen/
 ├── index.html                    # Chuyển hướng gốc → ./page/index.html
-├── serve.json                    # Cấu hình {"cleanUrls": false}
-├── db.json                       # Cơ sở dữ liệu mẫu (9 collections GDPT 2018)
+├── serve.json                    # Cấu hình {"cleanUrls": false} cho npx serve (đặt ở gốc để tự nhận)
+├── data/
+│   └── db.json                   # Cơ sở dữ liệu mẫu (9 collections GDPT 2018)
 ├── .gitignore
 ├── README.md
 ├── css/
@@ -90,8 +91,8 @@ cse122-MathViz-NhomNguyen/
 │   ├── main.js                   # MathVizUI (RBAC, Modal, Toast, Navigation, Sidebar ☰)
 │   ├── math-viz.js               # Engine lõi 2D/3D & MathVizLab registry
 │   ├── math-viz-g10.js           # Công cụ trực quan hóa Toán 10 (27 công cụ)
-│   ├── math-viz-g11.js           # Công cụ trực quan hóa Toán 11 (27 công cụ)
-│   ├── math-viz-g12.js           # Công cụ trực quan hóa Toán 12 (24 công cụ)
+│   ├── math-viz-g11.js           # Công cụ trực quan hóa Toán 11 (33 công cụ)
+│   ├── math-viz-g12.js           # Công cụ trực quan hóa Toán 12 (18 công cụ)
 │   ├── pages-student.js          # Logic 8 màn hình Khách & Học sinh
 │   ├── pages-manage.js           # Logic 6 trang Auth/Shared, 3 Admin & 4 Giáo viên
 │   └── modules/

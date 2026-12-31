@@ -759,6 +759,57 @@
     syncModalBodyLock();
   }
 
+  var activeConfirmCallback = null;
+
+  function openConfirmModal(options) {
+    var opts = options || {};
+    var backdrop = document.getElementById('systemConfirmModal');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'systemConfirmModal';
+      backdrop.className = 'modal-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.setAttribute('aria-labelledby', 'systemConfirmTitle');
+      backdrop.innerHTML =
+        '<div class="modal">' +
+          '<div class="modal-header">' +
+            '<h2 class="card-title" id="systemConfirmTitle">Xác nhận thao tác</h2>' +
+            '<button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>' +
+          '</div>' +
+          '<p class="text-muted mb-4" id="systemConfirmMessage"></p>' +
+          '<div class="flex flex-wrap gap-3 justify-end">' +
+            '<button type="button" class="btn btn-outline js-close-modal">Hủy</button>' +
+            '<button type="button" class="btn btn-danger-solid" id="systemConfirmOkBtn">Xác nhận</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(backdrop);
+
+      var okBtnEl = backdrop.querySelector('#systemConfirmOkBtn');
+      if (okBtnEl) {
+        okBtnEl.addEventListener('click', function () {
+          var cb = activeConfirmCallback;
+          activeConfirmCallback = null;
+          closeModal(backdrop);
+          if (typeof cb === 'function') cb();
+        });
+      }
+    }
+
+    var titleEl = backdrop.querySelector('#systemConfirmTitle');
+    var msgEl = backdrop.querySelector('#systemConfirmMessage');
+    var okBtn = backdrop.querySelector('#systemConfirmOkBtn');
+    if (titleEl) titleEl.textContent = opts.title || 'Xác nhận thao tác';
+    if (msgEl) msgEl.textContent = opts.message || 'Bạn có chắc chắn muốn thực hiện thao tác này?';
+    if (okBtn) {
+      okBtn.textContent = opts.confirmText || 'Xác nhận';
+      okBtn.className = 'btn ' + (opts.confirmClass || 'btn-danger-solid');
+    }
+    activeConfirmCallback = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+    return openModal(backdrop);
+  }
+
   function logout(redirectUrl) {
     if (global.MathVizAPI && typeof global.MathVizAPI.clearSession === 'function') {
       global.MathVizAPI.clearSession();
@@ -810,7 +861,7 @@
     var nav = topbar.querySelector('.topbar-nav');
     var page = getCurrentPage();
 
-    // Đảm bảo có nút ☰ trên mobile cho trang topbar không dùng sidebar
+    // Đảm bảo có nút ☰ trên tablet/mobile (<=1023px) cho trang topbar không dùng sidebar
     if (nav && !document.querySelector('.sidebar') && !topbar.querySelector('.topbar-menu-btn')) {
       var menuBtn = document.createElement('button');
       menuBtn.type = 'button';
@@ -818,9 +869,26 @@
       menuBtn.setAttribute('aria-label', 'Mở menu điều hướng');
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.textContent = '☰';
-      menuBtn.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
+
+      function setTopbarMenuOpen(open) {
+        nav.classList.toggle('is-open', open);
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.textContent = open ? '✕' : '☰';
+        menuBtn.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setTopbarMenuOpen(!nav.classList.contains('is-open'));
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth < 1024) setTopbarMenuOpen(false);
+        });
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024 && nav.classList.contains('is-open')) {
+          setTopbarMenuOpen(false);
+        }
       });
       var inner = topbar.querySelector('.topbar-inner');
       if (inner) {
@@ -850,8 +918,8 @@
         actions.innerHTML =
           '<a href="' + escapeHtml(roleHome(session.role)) + '" class="btn btn-secondary btn-sm">Vào ' + escapeHtml(roleLabel(session.role)) + '</a>' +
           '<a href="profile.html" class="user-pill user-pill--compact">' +
-            '<span class="badge badge-primary user-pill-avatar">' + escapeHtml(getInitials(session.fullName)) + '</span>' +
-            '<span class="user-pill-name">' + escapeHtml(session.fullName) + '</span>' +
+            '<span class="badge badge-primary user-pill-avatar">' + escapeHtml(getInitials(session.fullName || session.name)) + '</span>' +
+            '<span class="user-pill-name">' + escapeHtml(session.fullName || session.name || 'Người dùng') + '</span>' +
           '</a>' +
           '<a href="login.html" class="btn btn-outline btn-sm js-logout-link">Đăng xuất</a>';
       } else {
@@ -865,7 +933,7 @@
     // Các trang Học sinh: giữ nguyên timer/count badges, chỉ đồng bộ user-pill & đăng xuất
     if (session) {
       var pill = actions.querySelector('.user-pill');
-      var displayName = session.fullName || 'Người dùng';
+      var displayName = session.fullName || session.name || 'Người dùng';
       var shortMeta = session.role === 'student' && session.grade
         ? displayName + ' (Lớp ' + session.grade + ')'
         : displayName;
@@ -900,7 +968,7 @@
         header.appendChild(userMeta);
       }
       userMeta.innerHTML =
-        '<span class="sidebar-user-name">' + escapeHtml(session.fullName || 'Người dùng') + '</span>' +
+        '<span class="sidebar-user-name">' + escapeHtml(session.fullName || session.name || 'Người dùng') + '</span>' +
         '<span>' + escapeHtml(session.email || roleLabel(session.role)) + '</span>';
     }
 
@@ -941,6 +1009,8 @@
         overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
       }
       toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.textContent = open ? '✕' : '☰';
+      toggleBtn.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
       document.body.classList.toggle('sidebar-open', open);
     }
 
@@ -1029,6 +1099,7 @@
     setStateView: setStateView,
     openModal: openModal,
     closeModal: closeModal,
+    openConfirmModal: openConfirmModal,
     roleHome: roleHome,
     roleLabel: roleLabel,
     getCurrentPage: getCurrentPage,

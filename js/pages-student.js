@@ -3,6 +3,31 @@
 
   const SAVED_TOPICS_KEY = "mathviz_saved_topics";
   const PINNED_FORMULAS_KEY = "mathviz_pinned_formulas";
+  const COMPLETED_BY_USER_KEY = "mathviz_completed_by_user";
+
+  function getCompletedLessonIds(userId) {
+    try {
+      const raw = window.localStorage.getItem(COMPLETED_BY_USER_KEY);
+      const map = raw ? JSON.parse(raw) : {};
+      const key = String(userId || "guest");
+      return Array.isArray(map[key]) ? map[key].map(String) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function addCompletedLessonId(userId, lessonId) {
+    try {
+      const raw = window.localStorage.getItem(COMPLETED_BY_USER_KEY);
+      const map = raw && typeof JSON.parse(raw) === "object" ? JSON.parse(raw) : {};
+      const key = String(userId || "guest");
+      const list = Array.isArray(map[key]) ? map[key].map(String) : [];
+      const lid = String(lessonId);
+      if (!list.includes(lid)) list.push(lid);
+      map[key] = list;
+      window.localStorage.setItem(COMPLETED_BY_USER_KEY, JSON.stringify(map));
+    } catch {}
+  }
 
   const FALLBACK_TOPICS = [
     { id: 1, title: "Chương 1: Mệnh đề và Tập hợp", grade: "G10", subject: "Giải tích", description: "Mệnh đề toán học, tập hợp và các phép toán trên tập hợp." },
@@ -68,10 +93,64 @@
 
   function getCurrentUser() {
     try {
-      const raw = window.localStorage.getItem("mathviz_current_user") || window.localStorage.getItem("currentUser");
+      if (window.MathVizAPI && typeof window.MathVizAPI.getSession === "function") {
+        const s = window.MathVizAPI.getSession();
+        if (s) return s;
+      }
+      const raw =
+        window.localStorage.getItem("mathviz_session") ||
+        window.localStorage.getItem("mathviz_current_user") ||
+        window.localStorage.getItem("currentUser");
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
+    }
+  }
+
+  function getQuestionCorrectAnswer(q) {
+    if (!q || typeof q !== "object") return "";
+    return String(q.correctAnswer || q.answer || "").trim().toUpperCase();
+  }
+
+  function escapeHtml(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function normalizeBranchName(val) {
+    return String(val || "")
+      .replace(/\s*[-–—&]\s*/g, " & ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function isDrivePreviewUrl(url) {
+    return /^https?:\/\/drive\.google\.com\/file\/d\/[^/]+\/(preview|view)/i.test(String(url || ""));
+  }
+
+  function toDriveViewUrl(url) {
+    return String(url || "").replace(/\/preview(\?.*)?$/i, "/view");
+  }
+
+  const pdfAvailabilityCache = new Map();
+  async function checkPdfAvailable(url) {
+    if (!url) return false;
+    const key = String(url);
+    if (isDrivePreviewUrl(key)) return true;
+    if (pdfAvailabilityCache.has(key)) return pdfAvailabilityCache.get(key);
+    try {
+      const res = await fetch(encodeURI(key), { method: "HEAD" });
+      const ct = (res.headers.get("content-type") || "").toLowerCase();
+      const ok = res.ok && (ct.includes("pdf") || ct.includes("octet-stream"));
+      pdfAvailabilityCache.set(key, ok);
+      return ok;
+    } catch {
+      pdfAvailabilityCache.set(key, false);
+      return false;
     }
   }
 
@@ -124,13 +203,18 @@
   }
 
   function showToast(message, type = "info") {
-    const container = document.getElementById("toastContainer");
+    if (window.MathVizUI && typeof window.MathVizUI.showToast === "function") {
+      window.MathVizUI.showToast(message, type);
+      return;
+    }
+    const container = document.getElementById("toastContainer") || document.querySelector(".toast-container");
     if (!container) return;
+    const variant = type === "danger" ? "error" : type;
     const toast = document.createElement("div");
-    toast.className = `toast toast-${type}`;
+    toast.className = `toast toast--${variant}`;
     toast.textContent = message;
     container.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
+    setTimeout(() => toast.remove(), 3200);
   }
 
   function toggleSectionState(sectionId, mainEls, mode) {
@@ -142,12 +226,14 @@
 
     if (mode === "ready") {
       section.classList.add("is-hidden");
+      section.classList.remove("state-grid--single");
       mainEls.forEach((el) => el?.classList.remove("is-hidden"));
       return;
     }
 
     mainEls.forEach((el) => el?.classList.add("is-hidden"));
     section.classList.remove("is-hidden");
+    section.classList.add("state-grid--single");
     loading?.classList.toggle("is-hidden", mode !== "loading");
     empty?.classList.toggle("is-hidden", mode !== "empty");
     error?.classList.toggle("is-hidden", mode !== "error");
@@ -203,30 +289,65 @@
     drawHero();
 
     const kpiValues = document.querySelectorAll(".kpi-grid .kpi-value");
+    const featuredList = document.getElementById("featuredTopicsList");
+    const loggedIn = isLoggedInStudent();
     const api = getApi();
-    if (api && kpiValues.length >= 3) {
+    if (api) {
       try {
-        const [topics, questions, exams] = await Promise.all([
+        const [topics, lessons, questions] = await Promise.all([
           api.getAll("topics"),
+          api.getAll("lessons"),
           api.getAll("questions"),
-          api.getAll("exams"),
         ]);
-        if (Array.isArray(topics)) kpiValues[0].textContent = `${topics.length} Chuyên đề`;
-        if (Array.isArray(questions)) kpiValues[2].textContent = `${questions.length}+ Câu hỏi`;
-        if (Array.isArray(exams)) kpiValues[3].textContent = `${exams.length} Đề thi`;
+        if (kpiValues.length >= 3) {
+          if (Array.isArray(topics)) kpiValues[0].textContent = `${topics.length} Chuyên đề`;
+          if (Array.isArray(questions)) kpiValues[2].textContent = `${questions.length}+ Câu hỏi`;
+        }
+        if (featuredList && Array.isArray(topics) && topics.length > 0) {
+          const featuredMeta = [
+            { id: "t-12-01", badge: "Trọng tâm THPT", badgeCls: "badge-primary", btnCls: "btn-primary", guestLabel: "Đăng nhập để học" },
+            { id: "t-12-05", badge: "Mô phỏng 3D", badgeCls: "badge-secondary", btnCls: "btn-secondary", guestLabel: "Đăng nhập để xem" },
+            { id: "t-11-06", badge: "Nền tảng", badgeCls: "badge-success", btnCls: "btn-outline", guestLabel: "Đăng nhập luyện đề" },
+          ];
+          const lessonList = Array.isArray(lessons) ? lessons.filter((l) => !l.isDeleted && l.status !== "closed") : [];
+          const rows = featuredMeta
+            .map((cfg) => {
+              const t = topics.find((x) => String(x.id) === cfg.id);
+              if (!t) return "";
+              const cnt = lessonList.filter((l) => String(l.topicId) === String(t.id)).length;
+              const target = `lesson-view.html?topicId=${encodeURIComponent(t.id)}`;
+              const href = loggedIn ? target : `login.html?next=${encodeURIComponent(target)}`;
+              const ctaText = loggedIn ? "Học ngay →" : cfg.guestLabel;
+              return `
+                <article class="list-row">
+                  <div class="list-row-title">${escapeHtml(t.title)}</div>
+                  <div class="list-row-meta">Lớp ${escapeHtml(t.grade)} • ${escapeHtml(t.branch)} • ${cnt} bài giảng</div>
+                  <div class="list-row-actions">
+                    <span class="badge ${cfg.badgeCls}">${cfg.badge}</span>
+                    <a href="${href}" class="btn ${cfg.btnCls} btn-sm">${ctaText}</a>
+                  </div>
+                </article>
+              `;
+            })
+            .filter(Boolean);
+          if (rows.length > 0) {
+            featuredList.innerHTML = rows.join("");
+          }
+        }
       } catch {}
     }
 
-    const featuredCtas = document.querySelectorAll(".list-panel .list-row-actions a");
-    const loggedIn = isLoggedInStudent();
-    featuredCtas.forEach((a) => {
-      if (loggedIn) {
-        a.href = "lesson-view.html";
-        a.textContent = "Học ngay →";
-      } else {
-        a.href = "login.html?next=lesson-view.html";
-      }
-    });
+    if (!featuredList) {
+      const featuredCtas = document.querySelectorAll(".list-panel .list-row-actions a");
+      featuredCtas.forEach((a) => {
+        if (loggedIn) {
+          a.href = "lesson-view.html";
+          a.textContent = "Học ngay →";
+        } else {
+          a.href = "login.html?next=lesson-view.html";
+        }
+      });
+    }
   }
 
   /* ==================== 2. topics.html ==================== */
@@ -265,8 +386,9 @@
           (t.description || "").toLowerCase().includes(kw);
         const matchGrade =
           grade === "all" || String(t.grade || "").includes(grade);
+        const topicBranch = t.branch || t.subject || "";
         const matchBranch =
-          branch === "all" || (t.subject || "") === branch;
+          branch === "all" || normalizeBranchName(topicBranch) === normalizeBranchName(branch);
         return matchKw && matchGrade && matchBranch;
       });
 
@@ -279,34 +401,38 @@
       toggleSectionState("topicsStates", [listEl], "ready");
       listEl.innerHTML = filtered
         .map((t) => {
-          const isSaved = savedIds.includes(Number(t.id));
-          const topicLessons = allLessons.filter((l) => Number(l.topicId) === Number(t.id));
+          const tid = String(t.id);
+          const isSaved = savedIds.map(String).includes(tid);
+          const topicBranch = t.branch || t.subject || "Toán THPT";
+          const gradeLabel = String(t.grade || "12").startsWith("G") ? String(t.grade) : `Lớp ${t.grade || "12"}`;
+          const topicLessons = allLessons.filter((l) => String(l.topicId) === tid);
           const roadmapHtml = topicLessons.length
-            ? topicLessons.map((l) => `<li>${l.title}</li>`).join("")
-            : "<li>Bài 1: Khái niệm & Lý thuyết trọng tâm</li><li>Bài 2: Bài tập vận dụng & Trực quan hóa</li>";
+            ? topicLessons.map((l) => `<li>${escapeHtml(l.title)}</li>`).join("")
+            : "<li>Chưa có bài giảng xuất bản trong chuyên đề này.</li>";
 
           const actionsHtml = loggedIn
             ? `
-              <button type="button" class="btn btn-sm ${isSaved ? "btn-success" : "btn-outline"}" data-save-topic="${t.id}">
+              <button type="button" class="btn btn-outline btn-sm" data-toggle-roadmap="${escapeHtml(tid)}" data-lesson-count="${topicLessons.length}">Xem lộ trình (${topicLessons.length} bài)</button>
+              <button type="button" class="btn btn-sm ${isSaved ? "btn-success" : "btn-outline"}" data-save-topic="${escapeHtml(tid)}">
                 ${isSaved ? "✓ Đã lưu" : "+ Lưu lộ trình"}
               </button>
-              <a href="lesson-view.html?topicId=${t.id}" class="btn btn-primary btn-sm">Học ngay</a>
+              <a href="lesson-view.html?topicId=${encodeURIComponent(tid)}" class="btn btn-primary btn-sm">Học ngay</a>
             `
             : `
-              <button type="button" class="btn btn-outline btn-sm" data-toggle-roadmap="${t.id}">Xem lộ trình</button>
-              <a href="login.html?next=lesson-view.html" class="btn btn-primary btn-sm">Đăng nhập để học</a>
+              <button type="button" class="btn btn-outline btn-sm" data-toggle-roadmap="${escapeHtml(tid)}" data-lesson-count="${topicLessons.length}">Xem lộ trình (${topicLessons.length} bài)</button>
+              <a href="login.html?next=${encodeURIComponent("lesson-view.html?topicId=" + tid)}" class="btn btn-primary btn-sm">Đăng nhập để học</a>
             `;
 
           return `
             <article class="list-row list-row--stack">
               <div class="flex items-center justify-between flex-wrap gap-2 w-full">
                 <div>
-                  <div class="list-row-title">${t.title}</div>
-                  <div class="list-row-meta">${t.grade || "G12"} • ${t.subject || "Toán"} — ${t.description || ""}</div>
+                  <div class="list-row-title">${escapeHtml(t.title)}</div>
+                  <div class="list-row-meta">${escapeHtml(gradeLabel)} • ${escapeHtml(topicBranch)} — ${escapeHtml(t.description || "")}</div>
                 </div>
                 <div class="list-row-actions">${actionsHtml}</div>
               </div>
-              <ul id="roadmap-${t.id}" class="is-hidden text-muted mt-2">${roadmapHtml}</ul>
+              <ul id="roadmap-${escapeHtml(tid)}" class="is-hidden text-muted mt-2">${roadmapHtml}</ul>
             </article>
           `;
         })
@@ -327,19 +453,23 @@
         const ul = document.getElementById(`roadmap-${id}`);
         if (ul) {
           const hidden = ul.classList.toggle("is-hidden");
-          roadmapBtn.textContent = hidden ? "Xem lộ trình" : "Ẩn lộ trình";
+          const count = roadmapBtn.getAttribute("data-lesson-count");
+          roadmapBtn.textContent = hidden
+            ? (count !== null ? `Xem lộ trình (${count} bài)` : "Xem lộ trình")
+            : "Ẩn lộ trình";
         }
         return;
       }
 
       const btn = e.target.closest("[data-save-topic]");
       if (!btn) return;
-      const id = Number(btn.getAttribute("data-save-topic"));
-      if (savedIds.includes(id)) {
-        savedIds = savedIds.filter((x) => x !== id);
+      const id = String(btn.getAttribute("data-save-topic"));
+      const normalized = savedIds.map(String);
+      if (normalized.includes(id)) {
+        savedIds = normalized.filter((x) => x !== id);
         showToast("Đã bỏ lưu chuyên đề.", "info");
       } else {
-        savedIds.push(id);
+        savedIds = [...normalized, id];
         showToast("Đã lưu chuyên đề vào lộ trình!", "success");
       }
       writeStorageArray(SAVED_TOPICS_KEY, savedIds);
@@ -390,12 +520,14 @@
     const api = getApi();
     if (api) {
       try {
-        const dbExams = await api.getAll("exams", { status: "published" });
-        if (Array.isArray(dbExams) && dbExams.length >= 60) {
-          allPdfExams = dbExams;
+        const dbPdfExams = await api.getAll("pdfExams");
+        if (Array.isArray(dbPdfExams) && dbPdfExams.length > 0) {
+          allPdfExams = dbPdfExams;
         }
       } catch {}
     }
+
+    const emptyResetBtn = document.getElementById("sampleEmptyResetBtn");
 
     const renderExams = () => {
       const kw = (searchInput?.value || "").trim().toLowerCase();
@@ -403,7 +535,10 @@
       const term = termFilter?.value || "all";
 
       const filtered = allPdfExams.filter((ex) => {
-        const matchKw = !kw || ex.title.toLowerCase().includes(kw);
+        const matchKw =
+          !kw ||
+          (ex.title || "").toLowerCase().includes(kw) ||
+          (ex.school || "").toLowerCase().includes(kw);
         const matchGrade = grade === "all" || String(ex.grade || "").includes(grade);
         const matchTerm = term === "all" || String(ex.term || "") === term;
         return matchKw && matchGrade && matchTerm;
@@ -426,8 +561,8 @@
           return `
             <div class="list-row">
               <div>
-                <div class="list-row-title">${ex.title}</div>
-                <div class="list-row-meta">Lớp ${ex.grade || "12"} • ${ex.term || "THPT"} • ${ex.questionCount || 50} câu • ${ex.durationMinute || 90} phút</div>
+                <div class="list-row-title">${escapeHtml(ex.title)}</div>
+                <div class="list-row-meta">Lớp ${escapeHtml(ex.grade || "12")} • ${escapeHtml(ex.term || "THPT")} • ${escapeHtml(ex.durationMinute || 90)} phút${ex.school ? " • " + escapeHtml(ex.school) : ""}</div>
               </div>
               <div class="list-row-actions">
                 <span class="badge badge-success">PDF chuẩn</span>
@@ -450,6 +585,7 @@
     gradeFilter?.addEventListener("change", renderExams);
     termFilter?.addEventListener("change", renderExams);
     resetBtn?.addEventListener("click", reset);
+    emptyResetBtn?.addEventListener("click", reset);
 
     renderExams();
   }
@@ -464,13 +600,39 @@
     const retryWrongBtn = document.getElementById("retryWrongBtn");
     const resultBanner = document.getElementById("resultBanner");
     const scoreText = document.getElementById("scoreText");
+    const quizTitleEl = document.getElementById("quizTitle");
+    const quizExamSelect = document.getElementById("quizExamSelect");
+    const quizAnsweredBadge = document.getElementById("quizAnsweredBadge");
+    const quizConfirmMsg = document.getElementById("quizConfirmMessage");
+    const quizConfirmSubmitBtn = document.getElementById("quizConfirmSubmitBtn");
 
+    let allQuestions = [];
+    let allExams = [];
+    let currentExam = null;
+    let isRetryMode = false;
     let questions = [];
     let activeQuestions = [];
     let userAnswers = {};
     let submitted = false;
     let remainingSec = 15 * 60;
     let timerId = null;
+
+    const updateQuizHeader = () => {
+      const count = activeQuestions.length;
+      if (quizTitleEl) {
+        if (isRetryMode) {
+          quizTitleEl.textContent = `Làm lại câu sai (${count} câu)`;
+        } else if (currentExam && currentExam.title) {
+          quizTitleEl.textContent = `${currentExam.title} (${count} câu)`;
+        } else {
+          quizTitleEl.textContent = `Đề luyện nhanh: Đạo hàm & Cực trị (${count} câu)`;
+        }
+      }
+      if (quizAnsweredBadge) {
+        const answered = activeQuestions.filter((q) => Boolean(userAnswers[String(q.id)])).length;
+        quizAnsweredBadge.textContent = `Đã chọn: ${answered} / ${count}`;
+      }
+    };
 
     const startTimer = () => {
       if (timerId) clearInterval(timerId);
@@ -486,30 +648,36 @@
     };
 
     const renderQuestions = () => {
+      updateQuizHeader();
       if (activeQuestions.length === 0) {
         toggleSectionState("quizStates", [container], "empty");
         return;
       }
       toggleSectionState("quizStates", [container], "ready");
 
+      const LETTERS = ["A", "B", "C", "D"];
       container.innerHTML = activeQuestions
         .map((q, idx) => {
-          const chosen = userAnswers[q.id] || "";
-          const isCorrect = submitted && chosen === q.correctAnswer;
-          const isWrong = submitted && chosen !== q.correctAnswer;
+          const qKey = String(q.id);
+          const chosen = userAnswers[qKey] || "";
+          const expected = getQuestionCorrectAnswer(q);
+          const isCorrect = submitted && Boolean(expected) && chosen === expected;
+          const isWrong = submitted && !isCorrect;
           return `
             <article class="card ${isCorrect ? "card--success" : isWrong ? "card--warning" : ""}">
-              <p class="font-semibold mb-3">Câu ${idx + 1}: ${q.content}</p>
+              <p class="font-semibold mb-3">Câu ${idx + 1}: ${escapeHtml(q.content)}</p>
               <div class="form-row-2">
                 ${(q.options || [])
-                  .map((opt) => {
-                    const letter = opt.trim().charAt(0);
+                  .map((opt, optIdx) => {
+                    const optText = String(opt == null ? "" : opt).trim();
+                    const letter = LETTERS[optIdx] || String.fromCharCode(65 + optIdx);
+                    const displayText = /^[A-D]\.\s*/i.test(optText) ? optText : `${letter}. ${optText}`;
                     const checked = chosen === letter ? "checked" : "";
                     const disabled = submitted ? "disabled" : "";
                     return `
-                      <label class="list-row">
-                        <input type="radio" name="q_${q.id}" value="${letter}" ${checked} ${disabled}>
-                        <span>${opt}</span>
+                      <label class="quiz-option-row">
+                        <input type="radio" name="q_${escapeHtml(qKey)}" value="${letter}" ${checked} ${disabled}>
+                        <span>${escapeHtml(displayText)}</span>
                       </label>
                     `;
                   })
@@ -517,7 +685,7 @@
               </div>
               ${
                 submitted && isWrong
-                  ? `<div class="mt-3 text-muted"><strong>Đáp án đúng: ${q.correctAnswer}.</strong> ${q.explanation || ""} <em>(Mẹo: ${q.tip || ""})</em></div>`
+                  ? `<div class="mt-3 text-muted"><strong>Đáp án đúng: ${escapeHtml(expected)}.</strong> ${escapeHtml(q.explanation || "")}${q.tip ? ` <em>(Mẹo: ${escapeHtml(q.tip)})</em>` : ""}</div>`
                   : ""
               }
             </article>
@@ -535,10 +703,17 @@
       let correctCount = 0;
       const wrongList = [];
       const answerDetails = [];
+      const correctByDang = {};
       activeQuestions.forEach((q) => {
-        const selected = userAnswers[q.id] || null;
-        const isCorrect = selected === q.correctAnswer;
-        answerDetails.push({ questionId: q.id, selected, isCorrect });
+        const qKey = String(q.id);
+        const selected = userAnswers[qKey] || null;
+        const expected = getQuestionCorrectAnswer(q);
+        const isCorrect = Boolean(expected) && selected === expected;
+        answerDetails.push({ questionId: q.id, selected: selected || "(Bỏ trống)", correct: expected, isCorrect });
+        if (q.dangBai) {
+          if (!correctByDang[q.dangBai]) correctByDang[q.dangBai] = 0;
+          if (isCorrect) correctByDang[q.dangBai] += 1;
+        }
         if (isCorrect) {
           correctCount += 1;
         } else {
@@ -552,9 +727,14 @@
         try {
           const user = getCurrentUser();
           await api.create("attempts", {
-            studentId: user?.id || 5,
-            examId: 1,
+            studentId: user?.id || "u-01",
+            examId: currentExam ? currentExam.id : "e-01",
+            examTitle: currentExam ? currentExam.title : "Đề luyện nhanh: Đạo hàm & Cực trị",
+            examType: "quiz",
             score,
+            correctCount,
+            totalQuestions: activeQuestions.length,
+            correctByDang,
             answers: answerDetails,
             teacherFeedback: "",
             submittedAt: new Date().toISOString(),
@@ -569,22 +749,81 @@
       }
       if (wrongList.length > 0) {
         retryWrongBtn?.classList.remove("is-hidden");
+      } else {
+        retryWrongBtn?.classList.add("is-hidden");
       }
       renderQuestions();
       showToast(`Đã chấm xong: ${correctCount}/${activeQuestions.length} câu đúng.`, "success");
     };
 
+    const loadSelectedExam = (examObj, fallbackTopicId) => {
+      currentExam = examObj || null;
+      isRetryMode = false;
+      userAnswers = {};
+      submitted = false;
+      if (submitBtn) submitBtn.disabled = false;
+      resultBanner?.classList.add("is-hidden");
+      retryWrongBtn?.classList.add("is-hidden");
+
+      let picked = [];
+      if (currentExam && Array.isArray(currentExam.questionIds) && currentExam.questionIds.length > 0) {
+        picked = currentExam.questionIds
+          .map((qid) => allQuestions.find((q) => String(q.id) === String(qid)))
+          .filter(Boolean);
+      }
+      if (picked.length === 0 && currentExam && currentExam.topicId) {
+        picked = allQuestions.filter((q) => String(q.topicId) === String(currentExam.topicId)).slice(0, 8);
+      }
+      if (picked.length === 0 && fallbackTopicId) {
+        picked = allQuestions.filter((q) => String(q.topicId) === String(fallbackTopicId)).slice(0, 8);
+      }
+      if (picked.length === 0) {
+        picked = (allQuestions.length ? allQuestions : FALLBACK_QUESTIONS).slice(0, 5);
+      }
+
+      questions = picked;
+      activeQuestions = [...questions];
+      remainingSec = Math.max(5, Number(currentExam?.durationMinute || Math.ceil(activeQuestions.length * 3))) * 60;
+      if (timerBadge) timerBadge.textContent = formatTimer(remainingSec);
+      renderQuestions();
+      startTimer();
+    };
+
     container.addEventListener("change", (e) => {
       const input = e.target.closest('input[type="radio"]');
       if (!input || submitted) return;
-      const qId = Number(input.name.replace("q_", ""));
-      userAnswers[qId] = input.value;
+      const qKey = String(input.name).replace(/^q_/, "");
+      userAnswers[qKey] = input.value;
+      updateQuizHeader();
     });
 
-    submitBtn?.addEventListener("click", gradeQuiz);
+    submitBtn?.addEventListener("click", () => {
+      if (submitted) return;
+      const answeredCount = activeQuestions.filter((q) => Boolean(userAnswers[String(q.id)])).length;
+      const unanswered = activeQuestions.length - answeredCount;
+      if (unanswered > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("quizConfirmModal")) {
+        if (quizConfirmMsg) {
+          quizConfirmMsg.textContent = `Bạn mới chọn ${answeredCount}/${activeQuestions.length} câu (còn ${unanswered} câu bỏ trống). Bạn có chắc chắn muốn nộp bài ngay không?`;
+        }
+        window.MathVizUI.openModal("quizConfirmModal");
+        return;
+      }
+      gradeQuiz();
+    });
+
+    quizConfirmSubmitBtn?.addEventListener("click", () => {
+      if (window.MathVizUI && typeof window.MathVizUI.closeModal === "function") {
+        window.MathVizUI.closeModal("quizConfirmModal");
+      }
+      gradeQuiz();
+    });
+
     retryWrongBtn?.addEventListener("click", () => {
-      const wrongList = activeQuestions.filter((q) => userAnswers[q.id] !== q.correctAnswer);
+      const wrongList = activeQuestions.filter(
+        (q) => userAnswers[String(q.id)] !== getQuestionCorrectAnswer(q)
+      );
       if (wrongList.length === 0) return;
+      isRetryMode = true;
       activeQuestions = wrongList;
       userAnswers = {};
       submitted = false;
@@ -597,25 +836,58 @@
       renderQuestions();
     });
 
+    quizExamSelect?.addEventListener("change", () => {
+      const chosen = allExams.find((ex) => String(ex.id) === String(quizExamSelect.value)) || null;
+      loadSelectedExam(chosen, null);
+    });
+
     toggleSectionState("quizStates", [container], "loading");
     try {
       const api = getApi();
       const params = new URLSearchParams(window.location.search);
-      const topicId = params.get("topicId");
-      const loaded = api
-        ? await api.getAll("questions", topicId ? { topicId } : {})
-        : FALLBACK_QUESTIONS;
-      questions = (Array.isArray(loaded) && loaded.length ? loaded : FALLBACK_QUESTIONS).slice(0, 5);
-      activeQuestions = [...questions];
-      renderQuestions();
-      startTimer();
+      const urlExamId = params.get("examId");
+      const urlTopicId = params.get("topicId");
+      if (api) {
+        const [loadedQs, loadedExams] = await Promise.all([
+          api.getAll("questions"),
+          api.getAll("exams"),
+        ]);
+        allQuestions = Array.isArray(loadedQs) ? loadedQs.filter((q) => q.status !== "archived") : [];
+        allExams = Array.isArray(loadedExams) ? loadedExams.filter((e) => e.status === "published") : [];
+      }
+      if (allQuestions.length === 0) allQuestions = FALLBACK_QUESTIONS;
+
+      if (quizExamSelect) {
+        if (allExams.length > 0) {
+          quizExamSelect.innerHTML = allExams
+            .map((ex) => `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.title)}</option>`)
+            .join("");
+        } else {
+          quizExamSelect.innerHTML = `<option value="default">Đề luyện nhanh: Đạo hàm &amp; Cực trị</option>`;
+        }
+      }
+
+      let initialExam = null;
+      if (urlExamId) {
+        initialExam = allExams.find((ex) => String(ex.id) === String(urlExamId)) || null;
+      }
+      if (!initialExam && urlTopicId) {
+        initialExam = allExams.find((ex) => String(ex.topicId) === String(urlTopicId)) || null;
+      }
+      if (!initialExam && allExams.length > 0 && !urlTopicId) {
+        initialExam = allExams[0];
+      }
+      if (quizExamSelect && initialExam) {
+        quizExamSelect.value = initialExam.id;
+      }
+      loadSelectedExam(initialExam, urlTopicId);
     } catch {
       toggleSectionState("quizStates", [container], "error");
     }
   }
 
   /* ==================== 5. mock-exam.html ==================== */
-  function initMockExamPage() {
+  async function initMockExamPage() {
     const omrGrid = document.getElementById("omrGrid");
     if (!omrGrid) return;
 
@@ -629,6 +901,7 @@
     const pdfExamSelect = document.getElementById("pdfExamSelect");
     const jumpSolutionBtn = document.getElementById("jumpSolutionBtn");
     const mockPdfFrame = document.getElementById("mockPdfFrame");
+    const mockPdfFallback = document.getElementById("mockPdfFallback");
     const mockPdfNotice = document.getElementById("mockPdfNotice");
     const pdfAnswerSheet = document.getElementById("pdfAnswerSheet");
     const submitPdfExamBtn = document.getElementById("submitPdfExamBtn");
@@ -641,18 +914,182 @@
     const resultBox = document.getElementById("examResult");
     const scoreTitle = document.getElementById("examScoreTitle");
     const scoreMeta = document.getElementById("examScoreMeta");
+    const mockPageTitle = document.getElementById("mockPageTitle");
+    const mockPageSubtitle = document.getElementById("mockPageSubtitle");
+    const mockConfirmTitle = document.getElementById("mockConfirmTitle");
+    const mockConfirmMessage = document.getElementById("mockConfirmMessage");
+    const mockConfirmSubmitBtn = document.getElementById("mockConfirmSubmitBtn");
 
-    const pdfExams = buildSamplePdfExams();
+    let pendingConfirmMode = null;
+    let pdfResultState = null;
+    let mcqResultState = null;
+
+    const api = getApi();
+    let pdfExams = buildSamplePdfExams();
+    let mcqBank = [];
+
+    if (api) {
+      try {
+        const [dbPdfs, dbQs] = await Promise.all([
+          api.getAll("pdfExams"),
+          api.getAll("questions"),
+        ]);
+        if (Array.isArray(dbPdfs) && dbPdfs.length > 0) pdfExams = dbPdfs;
+        if (Array.isArray(dbQs) && dbQs.length > 0) mcqBank = dbQs;
+      } catch {}
+    }
+    if (mcqBank.length === 0) mcqBank = FALLBACK_QUESTIONS;
+
+    const total = 50;
+    const examQuestions = Array.from({ length: total }, (_, idx) => {
+      const base = mcqBank[idx % mcqBank.length];
+      return {
+        num: idx + 1,
+        id: base.id || `q-${idx + 1}`,
+        content: base.content,
+        options: Array.isArray(base.options) && base.options.length === 4 ? base.options : ["0", "1", "2", "3"],
+        correctAnswer: getQuestionCorrectAnswer(base) || "A",
+        dangBai: base.dangBai || "tong_hop",
+      };
+    });
+
+    let activeMode = "pdf";
     let currentPdfExam = pdfExams[0];
+    let currentPdfAvailable = false;
+    let pdfSubmitted = false;
+
+    const countPdfAnswered = () => {
+      if (!pdfAnswerSheet) return 0;
+      let count = 0;
+      for (let i = 1; i <= 12; i++) {
+        if (pdfAnswerSheet.querySelector(`input[name="pdf_tn_${i}"]:checked`)) count += 1;
+      }
+      for (let i = 1; i <= 4; i++) {
+        const hasAnySub = ["a", "b", "c", "d"].some((sub) =>
+          pdfAnswerSheet.querySelector(`input[name="pdf_ds_${i}_${sub}"]:checked`)
+        );
+        if (hasAnySub) count += 1;
+      }
+      for (let i = 1; i <= 6; i++) {
+        const inp = pdfAnswerSheet.querySelector(`input[name="pdf_tln_${i}"]`);
+        if (inp && inp.value.trim() !== "") count += 1;
+      }
+      return count;
+    };
+
+    const syncSubmitBtnDisabled = () => {
+      if (submitBtn) {
+        submitBtn.disabled = activeMode === "pdf" ? pdfSubmitted : submitted;
+      }
+    };
+
+    const renderResultBox = () => {
+      const state = activeMode === "pdf" ? pdfResultState : mcqResultState;
+      if (!resultBox) return;
+      if (!state) {
+        resultBox.classList.add("is-hidden");
+        return;
+      }
+      resultBox.classList.remove("is-hidden");
+      if (scoreTitle) scoreTitle.textContent = state.title;
+      if (scoreMeta) scoreMeta.textContent = state.meta;
+    };
+
+    const resetPdfSheet = () => {
+      pdfSubmitted = false;
+      pdfResultState = null;
+      if (submitPdfExamBtn) {
+        submitPdfExamBtn.disabled = false;
+        submitPdfExamBtn.textContent = "Nộp bài PDF & Chấm điểm";
+      }
+      if (pdfAnswerSheet) {
+        pdfAnswerSheet.querySelectorAll("input").forEach((inp) => {
+          inp.disabled = false;
+          if (inp.type === "radio") inp.checked = false;
+          else inp.value = "";
+        });
+      }
+      renderResultBox();
+      updateAnsweredCount();
+      syncSubmitBtnDisabled();
+    };
+
+    const updateAnsweredCount = () => {
+      if (!answeredEl) return;
+      if (activeMode === "pdf") {
+        answeredEl.textContent = `Đã trả lời: ${countPdfAnswered()} / 22`;
+      } else {
+        const count = answers.filter(Boolean).length;
+        answeredEl.textContent = `Đã tô: ${count} / ${total}`;
+      }
+    };
+
+    const updateMockPdfViewer = async () => {
+      if (!currentPdfExam) return;
+      const pdfUrl = currentPdfExam.pdfPath || currentPdfExam.pdfUrl || "";
+      currentPdfAvailable = pdfUrl ? await checkPdfAvailable(pdfUrl) : false;
+
+      if (currentPdfAvailable && mockPdfFrame) {
+        const isDrive = isDrivePreviewUrl(pdfUrl);
+        mockPdfFrame.src = isDrive ? pdfUrl : encodeURI(pdfUrl);
+        mockPdfFrame.classList.remove("is-hidden");
+        mockPdfFallback?.classList.add("is-hidden");
+        if (mockPdfNotice) {
+          const viewHref = currentPdfExam.pdfViewUrl || (isDrive ? toDriveViewUrl(pdfUrl) : encodeURI(pdfUrl));
+          mockPdfNotice.innerHTML =
+            `Đang xem đề: <strong>${escapeHtml(currentPdfExam.title)}</strong> ` +
+            `<a href="${escapeHtml(viewHref)}" target="_blank" rel="noopener" class="text-primary">Mở toàn màn hình trên Drive ↗</a>`;
+        }
+      } else {
+        if (mockPdfFrame) {
+          mockPdfFrame.src = "about:blank";
+          mockPdfFrame.classList.add("is-hidden");
+        }
+        if (mockPdfFallback) {
+          mockPdfFallback.classList.remove("is-hidden");
+          mockPdfFallback.innerHTML = `
+            <span class="badge badge-primary">Đề minh họa chuẩn Bộ GD&amp;ĐT (Lớp ${escapeHtml(currentPdfExam.grade || 12)} • ${escapeHtml(currentPdfExam.term || "THPT")})</span>
+            <h3 class="card-title m-0">${escapeHtml(currentPdfExam.title)}</h3>
+            <p class="text-muted m-0">
+              ${currentPdfExam.school ? `Nguồn: <strong>${escapeHtml(currentPdfExam.school)}</strong> • ` : ""}
+              Thời gian: <strong>${escapeHtml(currentPdfExam.durationMinute || 90)} phút</strong> •
+              Cấu trúc 3 phần: <strong>12 Trắc nghiệm</strong> + <strong>4 Đúng/Sai</strong> + <strong>6 Trả lời ngắn</strong>.
+            </p>
+            <p class="text-muted m-0">
+              <em>Tệp PDF gốc chưa được đính kèm trong bản demo trực tuyến (nhằm giữ kho mã nguồn nhẹ). Bạn có thể điền phiếu trả lời 3 phần bên cạnh để gửi Giáo viên chấm, hoặc chuyển sang tab <strong>"Đề trắc nghiệm 50 câu"</strong> để làm trực tuyến chấm điểm tức thì.</em>
+            </p>
+          `;
+        }
+        if (mockPdfNotice) {
+          mockPdfNotice.textContent = `Đang chọn: ${currentPdfExam.title}`;
+        }
+      }
+    };
 
     const switchMode = (mode) => {
+      activeMode = mode;
       const isPdf = mode === "pdf";
       pdfPanel?.classList.toggle("is-hidden", !isPdf);
       mcqPanel?.classList.toggle("is-hidden", isPdf);
       modePdfBtn?.classList.toggle("btn-primary", isPdf);
-      modePdfBtn?.classList.toggle("btn-secondary", !isPdf);
+      modePdfBtn?.classList.toggle("btn-outline", !isPdf);
+      modePdfBtn?.classList.remove("btn-secondary");
       modeMcqBtn?.classList.toggle("btn-primary", !isPdf);
-      modeMcqBtn?.classList.toggle("btn-secondary", isPdf);
+      modeMcqBtn?.classList.toggle("btn-outline", isPdf);
+      modeMcqBtn?.classList.remove("btn-secondary");
+      if (mockPageTitle) {
+        mockPageTitle.textContent = isPdf
+          ? "Kho 60 đề thi thử PDF chuẩn Bộ GD&ĐT"
+          : "Phòng thi thử THPT Quốc gia — 50 câu / 90 phút";
+      }
+      if (mockPageSubtitle) {
+        mockPageSubtitle.textContent = isPdf
+          ? "Xem đề PDF trực tuyến và điền phiếu trả lời 3 phần (12 TN + 4 Đ/S + 6 TLN). Hệ thống sẽ cảnh báo nếu còn câu bỏ trống."
+          : "Tô đáp án trên phiếu OMR tương ứng. Hệ thống sẽ cảnh báo nếu còn câu bỏ trống.";
+      }
+      renderResultBox();
+      updateAnsweredCount();
+      syncSubmitBtnDisabled();
     };
 
     modePdfBtn?.addEventListener("click", () => switchMode("pdf"));
@@ -662,51 +1099,64 @@
       const g = pdfGradeFilter?.value || "all";
       const t = pdfTermFilter?.value || "all";
       const filtered = pdfExams.filter(
-        (ex) => (g === "all" || ex.grade === g) && (t === "all" || ex.term === t)
+        (ex) => (g === "all" || String(ex.grade) === String(g)) && (t === "all" || ex.term === t)
       );
       if (pdfExamSelect) {
         pdfExamSelect.innerHTML = filtered
-          .map((ex) => `<option value="${ex.id}">${ex.title}</option>`)
+          .map((ex) => `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.title)}</option>`)
           .join("");
-        currentPdfExam = filtered[0] || pdfExams[0];
+        const urlPdfId = new URLSearchParams(window.location.search).get("pdfExamId");
+        const fromUrl = urlPdfId ? filtered.find((ex) => String(ex.id) === String(urlPdfId)) : null;
+        currentPdfExam = fromUrl || filtered[0] || pdfExams[0];
         if (currentPdfExam) pdfExamSelect.value = currentPdfExam.id;
       }
-      if (mockPdfNotice && currentPdfExam) {
-        mockPdfNotice.textContent = `Đang chọn: ${currentPdfExam.title}`;
-      }
+      updateMockPdfViewer();
+      resetPdfSheet();
     };
 
     pdfGradeFilter?.addEventListener("change", renderPdfSelect);
     pdfTermFilter?.addEventListener("change", renderPdfSelect);
     pdfExamSelect?.addEventListener("change", () => {
-      currentPdfExam = pdfExams.find((ex) => ex.id === pdfExamSelect.value) || pdfExams[0];
-      if (mockPdfNotice && currentPdfExam) {
-        mockPdfNotice.textContent = `Đang chọn: ${currentPdfExam.title}`;
-      }
+      currentPdfExam = pdfExams.find((ex) => String(ex.id) === String(pdfExamSelect.value)) || pdfExams[0];
+      updateMockPdfViewer();
+      resetPdfSheet();
     });
 
     jumpSolutionBtn?.addEventListener("click", () => {
       const solPage = currentPdfExam?.solutionPage || 5;
-      if (mockPdfFrame && mockPdfFrame.src) {
+      const pdfUrl = currentPdfExam?.pdfPath || currentPdfExam?.pdfUrl || "";
+      if (currentPdfAvailable && isDrivePreviewUrl(pdfUrl)) {
+        showToast(`Lời giải chi tiết nằm từ trang ${solPage} trong khung PDF Google Drive ở trên (cuộn xuống trang ${solPage}).`, "info");
+      } else if (currentPdfAvailable && mockPdfFrame && mockPdfFrame.src && mockPdfFrame.src !== "about:blank") {
         mockPdfFrame.src = `${mockPdfFrame.src.split("#")[0]}#page=${solPage}`;
+        showToast(`Đã chuyển tới trang lời giải (#page=${solPage}).`, "info");
+      } else {
+        showToast(`Lời giải chi tiết nằm ở trang ${solPage} của tệp PDF gốc.`, "info");
       }
-      showToast(`Đã chuyển tới trang lời giải (#page=${solPage}).`, "info");
     });
 
     if (pdfAnswerSheet) {
       const tnHtml = Array.from({ length: 12 }, (_, i) => `
         <div class="list-row">
           <strong>TN ${i + 1}</strong>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             ${["A", "B", "C", "D"].map((o) => `<label class="check-label"><input type="radio" name="pdf_tn_${i + 1}" value="${o}"> ${o}</label>`).join("")}
           </div>
         </div>
       `).join("");
       const dsHtml = Array.from({ length: 4 }, (_, i) => `
-        <div class="list-row">
-          <strong>Đ/S ${i + 1}</strong>
-          <div class="flex gap-2">
-            ${["Đ", "S"].map((o) => `<label class="check-label"><input type="radio" name="pdf_ds_${i + 1}" value="${o}"> ${o}</label>`).join("")}
+        <div class="list-row list-row--stack">
+          <strong>Câu Đ/S ${i + 1}</strong>
+          <div class="form-row-2 w-full">
+            ${["a", "b", "c", "d"]
+              .map(
+                (sub) => `
+              <div class="flex items-center gap-2">
+                <span class="font-semibold">${sub})</span>
+                ${["Đ", "S"].map((o) => `<label class="check-label"><input type="radio" name="pdf_ds_${i + 1}_${sub}" value="${o}"> ${o}</label>`).join("")}
+              </div>`
+              )
+              .join("")}
           </div>
         </div>
       `).join("");
@@ -718,59 +1168,180 @@
       `).join("");
       pdfAnswerSheet.innerHTML = `
         <div><strong>Phần I: 12 câu Trắc nghiệm</strong>${tnHtml}</div>
-        <div><strong>Phần II: 4 câu Đúng / Sai</strong>${dsHtml}</div>
+        <div><strong>Phần II: 4 câu Đúng / Sai (mỗi câu 4 ý a, b, c, d)</strong>${dsHtml}</div>
         <div><strong>Phần III: 6 câu Trả lời ngắn</strong>${tlnHtml}</div>
       `;
+      pdfAnswerSheet.addEventListener("change", updateAnsweredCount);
+      pdfAnswerSheet.addEventListener("input", updateAnsweredCount);
     }
 
-    submitPdfExamBtn?.addEventListener("click", async () => {
-      const api = getApi();
+    const normalizeShortAns = (v) =>
+      String(v == null ? "" : v)
+        .trim()
+        .replace(/,/g, ".")
+        .replace(/\s+/g, "")
+        .toLowerCase();
+
+    const submitPdfExam = async (force = false) => {
+      if (pdfSubmitted) return;
+      const answeredPdf = countPdfAnswered();
+      const missingPdf = 22 - answeredPdf;
+      if (!force && missingPdf > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("mockConfirmModal")) {
+        pendingConfirmMode = "pdf";
+        if (mockConfirmTitle) mockConfirmTitle.textContent = "Xác nhận nộp phiếu trả lời PDF";
+        if (mockConfirmMessage) {
+          mockConfirmMessage.textContent = `Bạn mới điền ${answeredPdf}/22 mục (còn ${missingPdf} mục bỏ trống). Bạn có chắc chắn muốn nộp bài PDF ngay bây giờ không?`;
+        }
+        window.MathVizUI.openModal("mockConfirmModal");
+        return;
+      }
+
       const user = getCurrentUser();
-      const score = currentPdfExam?.answerKey ? 8.5 : 0;
+      const key = currentPdfExam?.answerKey || {};
+      const p1Key = Array.isArray(key.part1) ? key.part1 : [];
+      const p2Key = Array.isArray(key.part2) ? key.part2 : [];
+      const p3Key = Array.isArray(key.part3) ? key.part3 : [];
+      const hasAutoKey = p1Key.length > 0 || p2Key.length > 0 || p3Key.length > 0;
+
+      let earned = 0;
+      let maxPoints = 0;
+      const answerDetails = [];
+
+      for (let i = 0; i < 12; i++) {
+        const sel = pdfAnswerSheet?.querySelector(`input[name="pdf_tn_${i + 1}"]:checked`)?.value || "";
+        const expected = p1Key[i] ? String(p1Key[i]).trim().toUpperCase() : "";
+        if (expected) {
+          maxPoints += 0.25;
+          const ok = sel === expected;
+          if (ok) earned += 0.25;
+          answerDetails.push({
+            part: "I",
+            label: `Phần I — TN ${i + 1}`,
+            selected: sel || "(Bỏ trống)",
+            correct: expected,
+            isCorrect: ok,
+          });
+        }
+      }
+
+      const dsScale = [0, 0.1, 0.25, 0.5, 1.0];
+      const subs = ["a", "b", "c", "d"];
+      for (let i = 0; i < 4; i++) {
+        const expArr = Array.isArray(p2Key[i]) ? p2Key[i] : [];
+        const selArr = subs.map(
+          (sub) => pdfAnswerSheet?.querySelector(`input[name="pdf_ds_${i + 1}_${sub}"]:checked`)?.value || "-"
+        );
+        if (expArr.length === 4) {
+          maxPoints += 1.0;
+          let rightSubs = 0;
+          for (let j = 0; j < 4; j++) {
+            if (selArr[j] === String(expArr[j]).trim().toUpperCase()) rightSubs += 1;
+          }
+          earned += dsScale[rightSubs] || 0;
+          answerDetails.push({
+            part: "II",
+            label: `Phần II — Đ/S ${i + 1}`,
+            selected: selArr.join(""),
+            correct: expArr.join(""),
+            isCorrect: rightSubs === 4,
+          });
+        }
+      }
+
+      for (let i = 0; i < 6; i++) {
+        const inp = pdfAnswerSheet?.querySelector(`input[name="pdf_tln_${i + 1}"]`);
+        const rawSel = inp ? inp.value.trim() : "";
+        const expected = p3Key[i] != null && String(p3Key[i]).trim() !== "" ? String(p3Key[i]).trim() : "";
+        if (expected) {
+          maxPoints += 0.5;
+          const ok = rawSel !== "" && normalizeShortAns(rawSel) === normalizeShortAns(expected);
+          if (ok) earned += 0.5;
+          answerDetails.push({
+            part: "III",
+            label: `Phần III — TLN ${i + 1}`,
+            selected: rawSel || "(Bỏ trống)",
+            correct: expected,
+            isCorrect: ok,
+          });
+        }
+      }
+
+      const score = hasAutoKey && maxPoints > 0 ? Math.round((earned / maxPoints) * 100) / 10 : 0;
+      const attemptStatus = hasAutoKey ? "graded" : "pending_review";
+
+      pdfSubmitted = true;
+      if (submitPdfExamBtn) {
+        submitPdfExamBtn.disabled = true;
+        submitPdfExamBtn.textContent = "Đã nộp bài PDF";
+      }
+      if (pdfAnswerSheet) {
+        pdfAnswerSheet.querySelectorAll("input").forEach((inp) => {
+          inp.disabled = true;
+        });
+      }
+      syncSubmitBtnDisabled();
+
       if (api) {
         try {
           await api.create("attempts", {
-            studentId: user?.id || 5,
-            examId: currentPdfExam?.id || "pdf-1",
+            studentId: user?.id || "u-01",
+            examId: currentPdfExam?.id || "pdf-10-gk1-01",
+            examTitle: currentPdfExam?.title || "Đề PDF chuẩn Bộ GD&ĐT",
+            examType: "pdf_exam",
             score,
+            autoScore: score,
+            answeredCount: answeredPdf,
+            totalQuestions: 22,
+            answers: answerDetails,
             teacherFeedback: "",
             submittedAt: new Date().toISOString(),
-            status: currentPdfExam?.answerKey ? "graded" : "pending_review",
+            status: attemptStatus,
           });
         } catch {}
       }
-      resultBox?.classList.remove("is-hidden");
-      if (scoreTitle) scoreTitle.textContent = currentPdfExam?.answerKey ? `Điểm tự động: ${score.toFixed(1)} / 10.0` : "Đã nộp bài PDF — Chờ Giáo viên chấm";
-      if (scoreMeta) scoreMeta.textContent = `Đề: ${currentPdfExam?.title || ""}`;
-      showToast("Đã nộp phiếu trả lời đề PDF!", "success");
-    });
+      pdfResultState = {
+        title: hasAutoKey
+          ? `Điểm tự động: ${score.toFixed(1)} / 10.0`
+          : "Đã nộp bài PDF — Chờ Giáo viên chấm",
+        meta: hasAutoKey
+          ? `Đề: ${currentPdfExam?.title || ""} • Đã điền: ${answeredPdf}/22 mục • Chấm tự động ${answerDetails.length} mục có đáp án`
+          : `Đề: ${currentPdfExam?.title || ""} • Đã điền: ${answeredPdf}/22 mục • Chưa có đáp án tự động (đã gửi Giáo viên chấm)`,
+      };
+      renderResultBox();
+      showToast(
+        hasAutoKey ? `Đã nộp và chấm tự động: ${score.toFixed(1)}/10` : "Đã nộp phiếu trả lời — chờ Giáo viên chấm!",
+        "success"
+      );
+    };
 
-    const total = 50;
+    submitPdfExamBtn?.addEventListener("click", () => submitPdfExam(false));
+
     const perPage = 10;
     let currentPage = 1;
     const answers = new Array(total).fill(null);
-    const keyPattern = ["C", "A", "A", "B", "D"];
     let remainingSec = 90 * 60;
     let submitted = false;
 
-    const updateAnsweredCount = () => {
-      const count = answers.filter(Boolean).length;
-      if (answeredEl) answeredEl.textContent = `Đã tô: ${count} / ${total}`;
-    };
-
     const renderMcqPage = () => {
       if (!mcqQuestionsList || !mcqPagination) return;
+      const LETTERS = ["A", "B", "C", "D"];
       const start = (currentPage - 1) * perPage;
       const end = Math.min(total, start + perPage);
       mcqQuestionsList.innerHTML = Array.from({ length: end - start }, (_, idx) => {
         const qIdx = start + idx;
-        const qNum = qIdx + 1;
+        const q = examQuestions[qIdx];
+        const qNum = q.num;
         return `
           <div id="mcq_q_${qNum}" class="list-row list-row--stack">
-            <strong>Câu ${qNum}:</strong> Chọn đáp án đúng cho câu hỏi số ${qNum} (Mã đề 101).
-            <div class="flex gap-3 mt-2">
-              ${["A", "B", "C", "D"]
-                .map((opt) => `<label class="check-label"><input type="radio" name="mcq_q_${qNum}" value="${opt}" ${answers[qIdx] === opt ? "checked" : ""}> ${opt}</label>`)
+            <div><strong>Câu ${qNum}:</strong> ${escapeHtml(q.content)}</div>
+            <div class="form-row-2 mt-2 w-full">
+              ${q.options
+                .map((opt, optIdx) => {
+                  const letter = LETTERS[optIdx] || "A";
+                  const optStr = String(opt == null ? "" : opt).trim();
+                  const display = /^[A-D]\.\s*/i.test(optStr) ? optStr : `${letter}. ${optStr}`;
+                  return `<label class="quiz-option-row"><input type="radio" name="mcq_q_${qNum}" value="${letter}" ${answers[qIdx] === letter ? "checked" : ""} ${submitted ? "disabled" : ""}><span>${escapeHtml(display)}</span></label>`;
+                })
                 .join("")}
             </div>
           </div>
@@ -849,49 +1420,94 @@
     async function submitExam(force = false) {
       if (submitted) return;
       const answeredCount = answers.filter(Boolean).length;
-      if (!force && answeredCount < total) {
-        showToast(`Bạn còn ${total - answeredCount} câu chưa tô. Bấm nộp lần nữa để xác nhận.`, "warning");
-        if (!submitBtn.dataset.warned) {
-          submitBtn.dataset.warned = "1";
-          return;
+      const missingCount = total - answeredCount;
+      if (!force && missingCount > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("mockConfirmModal")) {
+        pendingConfirmMode = "mcq";
+        if (mockConfirmTitle) mockConfirmTitle.textContent = "Cảnh báo còn câu bỏ trống";
+        if (mockConfirmMessage) {
+          mockConfirmMessage.textContent = `Bạn mới tô ${answeredCount}/${total} câu (còn ${missingCount} câu bỏ trống). Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không?`;
         }
+        window.MathVizUI.openModal("mockConfirmModal");
+        return;
       }
 
       submitted = true;
       clearInterval(timerId);
+      omrGrid.querySelectorAll('input[type="radio"]').forEach((inp) => {
+        inp.disabled = true;
+      });
+      syncSubmitBtnDisabled();
 
       let correct = 0;
+      const correctByDang = {};
+      const answerDetails = [];
       for (let i = 0; i < total; i++) {
-        if (answers[i] === keyPattern[i % keyPattern.length]) {
+        const q = examQuestions[i];
+        const ok = answers[i] === q.correctAnswer;
+        answerDetails.push({
+          questionId: q.id,
+          label: `Câu ${q.num}`,
+          selected: answers[i] || "(Bỏ trống)",
+          correct: q.correctAnswer,
+          isCorrect: ok,
+        });
+        if (ok) {
           correct += 1;
+          correctByDang[q.dangBai] = (correctByDang[q.dangBai] || 0) + 1;
         }
       }
 
       const score = Math.round(((correct / total) * 10) * 10) / 10;
-      resultBox?.classList.remove("is-hidden");
-      if (scoreTitle) scoreTitle.textContent = `Điểm quy đổi THPT: ${score.toFixed(1)} / 10.0`;
-      if (scoreMeta) scoreMeta.textContent = `Số câu đúng: ${correct}/${total} • Đã tô: ${answeredCount}/${total}`;
+      mcqResultState = {
+        title: `Điểm quy đổi THPT: ${score.toFixed(1)} / 10.0`,
+        meta: `Đề thi thử THPT Quốc gia (50 câu) • Số câu đúng: ${correct}/${total} • Đã tô: ${answeredCount}/${total}`,
+      };
+      renderResultBox();
 
-      const api = getApi();
       if (api) {
         try {
           const user = getCurrentUser();
           await api.create("attempts", {
-            studentId: user?.id || 5,
-            examId: 2,
+            studentId: user?.id || "u-01",
+            examId: "mock-50",
+            examTitle: "Đề thi thử THPT Quốc gia (50 câu)",
+            examType: "mock_mcq",
             score,
-            correctByDang: { tim_cuc_tri: correct },
-            answers: [],
+            autoScore: score,
+            correctCount: correct,
+            totalQuestions: total,
+            correctByDang,
+            answers: answerDetails,
             teacherFeedback: "",
             submittedAt: new Date().toISOString(),
             status: "graded",
           });
         } catch {}
       }
+      renderMcqPage();
       showToast(`Đã nộp bài! Điểm của bạn: ${score.toFixed(1)}/10`, "success");
     }
 
-    submitBtn?.addEventListener("click", () => submitExam(false));
+    mockConfirmSubmitBtn?.addEventListener("click", () => {
+      if (window.MathVizUI && typeof window.MathVizUI.closeModal === "function") {
+        window.MathVizUI.closeModal("mockConfirmModal");
+      }
+      const modeToSubmit = pendingConfirmMode;
+      pendingConfirmMode = null;
+      if (modeToSubmit === "pdf") {
+        submitPdfExam(true);
+      } else if (modeToSubmit === "mcq") {
+        submitExam(true);
+      }
+    });
+
+    submitBtn?.addEventListener("click", () => {
+      if (activeMode === "pdf") {
+        submitPdfExam(false);
+      } else {
+        submitExam(false);
+      }
+    });
     renderPdfSelect();
     renderMcqPage();
     switchMode("pdf");
@@ -903,35 +1519,168 @@
     if (!states) return;
 
     const kpiValues = document.querySelectorAll(".kpi-card .kpi-value");
+    const chartEl = document.getElementById("progressChart") || document.querySelector(".progress-chart");
+    const breakdownEl = document.getElementById("topicBreakdownList");
     const historyList = document.getElementById("attemptHistoryList");
     const api = getApi();
     if (!api) return;
 
+    const DANG_LABELS = {
+      tim_cuc_tri: "Cực trị & Khảo sát hàm số",
+      tiem_can: "Đường tiệm cận",
+      don_dieu: "Tính đơn điệu hàm số",
+      min_max: "GTLN / GTNN",
+      tich_phan: "Nguyên hàm & Tích phân",
+      hinh_3d: "Hình học không gian 3D & Oxyz",
+      mu_logarit: "Mũ & Logarit",
+      luong_giac: "Lượng giác",
+      xac_suat: "Xác suất & Thống kê",
+      thong_ke: "Thống kê mô tả",
+      day_so: "Dãy số & Cấp số",
+      gioi_han: "Giới hạn & Liên tục",
+      dao_ham: "Đạo hàm",
+      tong_hop: "Tổng hợp THPT",
+    };
+
     try {
-      const [attempts, lessons] = await Promise.all([
+      const [allAttempts, lessons, exams, topics, pdfExams] = await Promise.all([
         api.getAll("attempts"),
         api.getAll("lessons"),
+        api.getAll("exams"),
+        api.getAll("topics"),
+        api.getAll("pdfExams"),
       ]);
-      if (Array.isArray(attempts) && attempts.length > 0 && kpiValues.length >= 2) {
-        const avg = attempts.reduce((sum, a) => sum + (Number(a.score) || 0), 0) / attempts.length;
-        kpiValues[0].textContent = avg.toFixed(1);
-      }
+      const user = getCurrentUser();
+      const attempts = Array.isArray(allAttempts)
+        ? (user && user.role === "student"
+            ? allAttempts.filter((a) => String(a.studentId) === String(user.id))
+            : allAttempts)
+        : [];
+      const graded = attempts.filter(
+        (a) => a.status === "graded" && a.score !== null && a.score !== undefined && !Number.isNaN(Number(a.score))
+      );
+
+      const avg = graded.length
+        ? graded.reduce((sum, a) => sum + (Number(a.score) || 0), 0) / graded.length
+        : 0;
+      const accuracyPct = Math.round(Math.max(0, Math.min(100, avg * 10)));
+
+      if (kpiValues.length >= 1) kpiValues[0].textContent = graded.length ? avg.toFixed(1) : "0.0";
       if (Array.isArray(lessons) && kpiValues.length >= 2) {
-        const doneCount = lessons.filter((l) => l.completed).length;
-        kpiValues[1].textContent = `${doneCount} / ${lessons.length}`;
+        const userDoneIds = getCompletedLessonIds(user?.id);
+        const publishedLessons = lessons.filter((l) => l.status === "published" && !l.isDeleted);
+        const doneCount = publishedLessons.filter((l) => userDoneIds.includes(String(l.id))).length;
+        kpiValues[1].textContent = `${doneCount} / ${publishedLessons.length || lessons.length}`;
       }
+      if (kpiValues.length >= 3) {
+        kpiValues[2].textContent = `${accuracyPct}%`;
+      }
+
+      // Dynamic 5-attempt bar chart (đồng bộ với tập graded dùng tính điểm TB)
+      if (chartEl) {
+        const chartSource = graded.length > 0 ? graded : attempts;
+        const recent5 = chartSource.slice(0, 5).reverse();
+        if (recent5.length === 0) {
+          chartEl.innerHTML = `<p class="text-muted m-0">Chưa có dữ liệu điểm để vẽ biểu đồ.</p>`;
+        } else {
+          chartEl.innerHTML = recent5
+            .map((a, idx) => {
+              const sc = Math.max(0, Math.min(10, Number(a.score) || 0));
+              const hPx = Math.max(14, Math.round((sc / 10) * 140));
+              const barClass = sc >= 8 ? "progress-bar--success" : sc >= 6.5 ? "progress-bar--primary" : sc >= 5 ? "progress-bar--secondary" : "progress-bar--warning";
+              return `
+                <div class="progress-chart-item">
+                  <div class="progress-bar progress-bar-dynamic ${barClass}" style="height:${hPx}px" title="${sc.toFixed(1)}/10"></div>
+                  <small class="text-muted">Lần ${idx + 1} (${sc.toFixed(1)})</small>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // Dynamic topic/dạng bài breakdown from attempts
+      const dangStats = {};
+      attempts.forEach((a) => {
+        const scorePct = Math.round(Math.max(0, Math.min(100, (Number(a.score) || 0) * 10)));
+        if (a.correctByDang && typeof a.correctByDang === "object" && Object.keys(a.correctByDang).length > 0) {
+          Object.keys(a.correctByDang).forEach((k) => {
+            if (!dangStats[k]) dangStats[k] = { sumPct: 0, count: 0 };
+            dangStats[k].sumPct += scorePct;
+            dangStats[k].count += 1;
+          });
+        } else {
+          const ex = (exams || []).find((e) => String(e.id) === String(a.examId));
+          const topic = ex && ex.topicId ? (topics || []).find((t) => String(t.id) === String(ex.topicId)) : null;
+          const key = topic
+            ? topic.title
+            : a.examId === "mock-50"
+              ? "tong_hop"
+              : a.examType === "pdf_exam"
+                ? "Đề PDF chuẩn Bộ GD&ĐT"
+                : "tong_hop";
+          if (!dangStats[key]) dangStats[key] = { sumPct: 0, count: 0 };
+          dangStats[key].sumPct += scorePct;
+          dangStats[key].count += 1;
+        }
+      });
+
+      const breakdownRows = Object.entries(dangStats)
+        .map(([k, v]) => ({
+          key: k,
+          label: DANG_LABELS[k] || k,
+          pct: Math.round(v.sumPct / Math.max(1, v.count)),
+        }))
+        .sort((a, b) => b.pct - a.pct);
+
+      if (kpiValues.length >= 4) {
+        const weakest = breakdownRows.length ? breakdownRows[breakdownRows.length - 1] : null;
+        kpiValues[3].textContent = weakest ? weakest.label : "Chưa có dữ liệu";
+      }
+
+      if (breakdownEl) {
+        if (breakdownRows.length === 0) {
+          breakdownEl.innerHTML = `<div class="list-row"><span class="text-muted">Làm đề luyện để hệ thống phân tích tỷ lệ đúng theo chuyên đề.</span></div>`;
+        } else {
+          breakdownEl.innerHTML = breakdownRows
+            .slice(0, 6)
+            .map((row) => {
+              const badgeCls = row.pct >= 80 ? "badge-success" : row.pct >= 60 ? "badge-primary" : "badge-warning";
+              return `
+                <div class="list-row">
+                  <div class="list-row-title">${escapeHtml(row.label)}</div>
+                  <div class="list-row-actions">
+                    <span class="badge ${badgeCls}">${row.pct}%</span>
+                    ${row.pct < 70 ? '<a href="lesson-view.html" class="btn btn-secondary btn-sm">Ôn ngay</a>' : ""}
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
       if (historyList && Array.isArray(attempts)) {
-        historyList.innerHTML = attempts
-          .map((a) => `
-            <article class="list-row">
-              <div>
-                <div class="list-row-title">Lần làm bài #${a.id} — Điểm: ${Number(a.score || 0).toFixed(1)}/10</div>
-                <div class="list-row-meta">Nhận xét của Giáo viên: <strong>${a.teacherFeedback || a.feedback || "Chưa có nhận xét"}</strong></div>
-              </div>
-              <span class="badge ${a.status === "graded" ? "badge-success" : "badge-warning"}">${a.status === "graded" ? "Đã chấm" : "Chờ chấm"}</span>
-            </article>
-          `)
-          .join("");
+        if (attempts.length === 0) {
+          historyList.innerHTML = `<div class="list-row"><span class="text-muted">Bạn chưa có lượt làm bài nào. Hãy bắt đầu với "Làm đề luyện" hoặc "Thi thử".</span></div>`;
+        } else {
+          historyList.innerHTML = attempts
+            .map((a) => {
+              const ex = (exams || []).find((e) => String(e.id) === String(a.examId));
+              const pdf = (pdfExams || []).find((p) => String(p.id) === String(a.examId));
+              const exLabel = a.examTitle || (a.examId === "mock-50" ? "Đề thi thử THPT Quốc gia (50 câu)" : (ex?.title || pdf?.title || ""));
+              return `
+                <article class="list-row">
+                  <div>
+                    <div class="list-row-title">Lần làm bài #${escapeHtml(a.id)}${exLabel ? ` — ${escapeHtml(exLabel)}` : ""} — Điểm: ${Number(a.score || 0).toFixed(1)}/10</div>
+                    <div class="list-row-meta">Nhận xét của Giáo viên: <strong>${escapeHtml(a.teacherFeedback || a.feedback || "Chưa có nhận xét")}</strong></div>
+                  </div>
+                  <span class="badge ${a.status === "graded" ? "badge-success" : "badge-warning"}">${a.status === "graded" ? "Đã chấm" : "Chờ chấm"}</span>
+                </article>
+              `;
+            })
+            .join("");
+        }
       }
     } catch {}
   }
@@ -945,12 +1694,25 @@
     const topicSelect = document.getElementById("formulaTopic");
     const onlyPinnedCheck = document.getElementById("onlyPinnedCheck");
     const pinnedCountEl = document.getElementById("pinnedCount");
+    const emptyResetBtn = document.getElementById("formulaEmptyResetBtn");
 
     let formulas = [];
-    let pinnedIds = readStorageArray(PINNED_FORMULAS_KEY);
+    let pinnedIds = readStorageArray(PINNED_FORMULAS_KEY).map(String).filter((x) => x && x !== "NaN" && x !== "null");
 
     const updatePinnedCount = () => {
       if (pinnedCountEl) pinnedCountEl.textContent = `Đã ghim: ${pinnedIds.length}`;
+    };
+
+    const populateTopicOptions = () => {
+      if (!topicSelect) return;
+      const groups = Array.from(
+        new Set(formulas.map((f) => String(f.group || f.topic || "").trim()).filter(Boolean))
+      );
+      if (groups.length > 0) {
+        topicSelect.innerHTML =
+          `<option value="all">Tất cả chuyên đề (${groups.length} nhóm)</option>` +
+          groups.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      }
     };
 
     const renderFormulas = () => {
@@ -959,14 +1721,15 @@
       const onlyPinned = Boolean(onlyPinnedCheck?.checked);
 
       const filtered = formulas.filter((f) => {
+        const fid = String(f.id);
         const matchKw =
           !kw ||
-          f.title.toLowerCase().includes(kw) ||
+          (f.title || "").toLowerCase().includes(kw) ||
           (f.expression || "").toLowerCase().includes(kw) ||
           (f.note || "").toLowerCase().includes(kw);
-        const topicLabel = f.topic || "";
-        const matchTopic = topic === "all" || topicLabel.includes(topic);
-        const matchPinned = !onlyPinned || pinnedIds.includes(Number(f.id));
+        const topicLabel = String(f.group || f.topic || "");
+        const matchTopic = topic === "all" || topicLabel === topic || topicLabel.includes(topic);
+        const matchPinned = !onlyPinned || pinnedIds.includes(fid);
         return matchKw && matchTopic && matchPinned;
       });
 
@@ -979,15 +1742,17 @@
       toggleSectionState("formulaStates", [listEl], "ready");
       listEl.innerHTML = filtered
         .map((f) => {
-          const isPinned = pinnedIds.includes(Number(f.id));
+          const fid = String(f.id);
+          const isPinned = pinnedIds.includes(fid);
+          const grp = f.group || f.topic || "";
           return `
             <article class="list-row">
               <div>
-                <div class="list-row-title">${f.title}</div>
-                <div class="list-row-meta"><strong>${f.expression}</strong> — ${f.note || ""}</div>
+                <div class="list-row-title">${escapeHtml(f.title)}${grp ? ` <span class="badge badge-neutral">${escapeHtml(grp)}</span>` : ""}</div>
+                <div class="list-row-meta"><strong>${escapeHtml(f.expression)}</strong> — ${escapeHtml(f.note || "")}</div>
               </div>
               <div class="list-row-actions">
-                <button type="button" class="btn btn-sm ${isPinned ? "btn-warning" : "btn-outline"}" data-pin-formula="${f.id}">
+                <button type="button" class="btn btn-sm ${isPinned ? "btn-warning" : "btn-outline"}" data-pin-formula="${escapeHtml(fid)}">
                   ${isPinned ? "★ Đã ghim" : "☆ Ghim"}
                 </button>
               </div>
@@ -1000,7 +1765,7 @@
     listEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-pin-formula]");
       if (!btn) return;
-      const id = Number(btn.getAttribute("data-pin-formula"));
+      const id = String(btn.getAttribute("data-pin-formula"));
       if (pinnedIds.includes(id)) {
         pinnedIds = pinnedIds.filter((x) => x !== id);
         showToast("Đã bỏ ghim công thức.", "info");
@@ -1016,12 +1781,19 @@
     searchInput?.addEventListener("input", renderFormulas);
     topicSelect?.addEventListener("change", renderFormulas);
     onlyPinnedCheck?.addEventListener("change", renderFormulas);
+    emptyResetBtn?.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      if (topicSelect) topicSelect.value = "all";
+      if (onlyPinnedCheck) onlyPinnedCheck.checked = false;
+      renderFormulas();
+    });
 
     toggleSectionState("formulaStates", [listEl], "loading");
     try {
       const api = getApi();
       const loaded = api ? await api.getAll("formulas") : FALLBACK_FORMULAS;
       formulas = Array.isArray(loaded) && loaded.length ? loaded : FALLBACK_FORMULAS;
+      populateTopicOptions();
       updatePinnedCount();
       renderFormulas();
     } catch {
@@ -1065,19 +1837,43 @@
     const lessonGrid = document.querySelector(".lesson-grid");
 
     const allTools = window.MathVizLab.listAll();
-    let currentToolId = allTools[0]?.id || "l-61";
+    let currentToolId = allTools[0]?.id || "cubic_extrema";
     let labState = window.MathVizLab.createDefaultState(currentToolId);
-    let dragging = false;
-    let lastX = 0;
+    let controlRefs = {};
+    let drag3D = null;
 
     const api = getApi();
     let dbLessons = [];
+    let dbTextbooks = [];
     if (api) {
       try {
-        const res = await api.getAll("lessons", { status: "published" });
-        if (Array.isArray(res)) dbLessons = res;
+        const [resLessons, resTextbooks] = await Promise.all([
+          api.getAll("lessons", { includeDeleted: true }),
+          api.getAll("textbooks"),
+        ]);
+        if (Array.isArray(resLessons)) dbLessons = resLessons;
+        if (Array.isArray(resTextbooks)) dbTextbooks = resTextbooks;
       } catch {}
     }
+
+    const escLab = (v) =>
+      String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const findMatchedLesson = (tool) => {
+      if (!tool) return null;
+      const exactViz = dbLessons.find(
+        (l) => l.vizType === tool.id || l.vizId === tool.id
+      );
+      if (exactViz) return exactViz;
+      const byTopic = dbLessons.filter((l) => tool.topicId && String(l.topicId) === String(tool.topicId));
+      const byIdInTopic = byTopic.find((l) => tool.lessonId && String(l.id) === String(tool.lessonId));
+      if (byIdInTopic) return byIdInTopic;
+      return byTopic[0] || null;
+    };
 
     const getFilteredTools = () => {
       const g = gradeFilter?.value || "all";
@@ -1086,8 +1882,25 @@
 
     const populateExplorer = () => {
       if (!explorerSelect) return;
-      explorerSelect.innerHTML = allTools
-        .map((t) => `<option value="${t.id}">[${t.grade}] ${t.id.toUpperCase()} — ${t.title}</option>`)
+      const byGrade = { G10: [], G11: [], G12: [] };
+      allTools.forEach((t) => {
+        const g = byGrade[t.grade] ? t.grade : "G12";
+        byGrade[g].push(t);
+      });
+      explorerSelect.innerHTML = ["G10", "G11", "G12"]
+        .map((g) => {
+          const items = byGrade[g];
+          if (!items.length) return "";
+          const label = `Toán Lớp ${g.replace("G", "")} (${items.length} công cụ)`;
+          const opts = items
+            .map((t) => {
+              const code = (t.lessonId || t.id).toUpperCase();
+              const icon = t.icon ? `${t.icon} ` : "";
+              return `<option value="${escLab(t.id)}">${icon}[${code}] ${escLab(t.chapter || "")} — ${escLab(t.title)}</option>`;
+            })
+            .join("");
+          return `<optgroup label="${label}">${opts}</optgroup>`;
+        })
         .join("");
       explorerSelect.value = currentToolId;
     };
@@ -1096,7 +1909,7 @@
       const tools = getFilteredTools();
       const chapters = Array.from(new Set(tools.map((t) => t.chapter)));
       if (chapterSelect) {
-        chapterSelect.innerHTML = chapters.map((c) => `<option value="${c}">${c}</option>`).join("");
+        chapterSelect.innerHTML = chapters.map((c) => `<option value="${escLab(c)}">${escLab(c)}</option>`).join("");
         const currentTool = window.MathVizLab.getById(currentToolId);
         if (currentTool && chapters.includes(currentTool.chapter)) {
           chapterSelect.value = currentTool.chapter;
@@ -1105,7 +1918,9 @@
       const ch = chapterSelect?.value || chapters[0];
       const inChapter = tools.filter((t) => t.chapter === ch);
       if (lessonSelect) {
-        lessonSelect.innerHTML = inChapter.map((t) => `<option value="${t.id}">${t.title}</option>`).join("");
+        lessonSelect.innerHTML = inChapter
+          .map((t) => `<option value="${escLab(t.id)}">${escLab(t.title)}</option>`)
+          .join("");
         if (inChapter.some((t) => t.id === currentToolId)) {
           lessonSelect.value = currentToolId;
         } else if (inChapter[0]) {
@@ -1115,133 +1930,208 @@
       }
     };
 
-    const updateAnalysisBox = (tool) => {
+    const updateAnalysisBox = (tool, renderOut) => {
       if (!variationTitle || !variationTable) return;
-      if (tool.id === "l-61" || tool.id === "l-62" || tool.id === "l-64") {
-        const a = Number(labState.a ?? 1);
-        const b = Number(labState.b ?? 0);
-        const c = Number(labState.c ?? -3);
-        const d = Number(labState.d ?? 2);
-        if (window.MathVizG12 && window.MathViz) {
-          variationTitle.textContent = `Bảng biến thiên tự động (${window.MathVizG12.formatFormula(a, b, c, d)})`;
-          const extrema = window.MathVizG12.getExtrema(a, b, c, d);
-          if (extrema.length === 2) {
-            const [e1, e2] = extrema;
-            variationTable.textContent =
-              `x  | -∞      ${window.MathViz.formatNum(e1.x)}      ${window.MathViz.formatNum(e2.x)}      +∞\n` +
-              `y' |    ${a > 0 ? "+" : "-"}   0   ${a > 0 ? "-" : "+"}   0   ${a > 0 ? "+" : "-"}\n` +
-              `y  |        ${window.MathViz.formatNum(e1.y)}        ${window.MathViz.formatNum(e2.y)}`;
-          } else {
-            variationTable.textContent = `Δ' ≤ 0: Hàm số đơn điệu trên ℝ`;
-          }
-        }
-      } else if (tool.mode === "3d") {
-        variationTitle.textContent = "Phân tích mô phỏng 3D";
-        variationTable.textContent = `Công cụ: ${tool.title}\nGóc xoay hiện tại: ${labState.angle ?? 35}° (kéo chuột trên Canvas để xoay)`;
+      if (renderOut && (renderOut.title || renderOut.table != null)) {
+        if (renderOut.title) variationTitle.textContent = renderOut.title;
+        if (renderOut.table != null) variationTable.textContent = renderOut.table;
+        return;
+      }
+      if (tool.is3D || tool.mode === "3d") {
+        variationTitle.textContent = `Phân tích mô phỏng 3D — ${tool.title}`;
+        variationTable.textContent = `Góc xoay: yaw=${labState.yaw ?? labState.angle ?? 35}° (kéo chuột trực tiếp trên Canvas để xoay 3D)`;
       } else {
-        variationTitle.textContent = "Phân tích trực quan 2D";
-        variationTable.textContent = `Công cụ: ${tool.title}\nTham số: a=${labState.a ?? 1}, b=${labState.b ?? 0}, c=${labState.c ?? -2}, d=${labState.d ?? 0}`;
+        variationTitle.textContent = `Phân tích trực quan 2D — ${tool.title}`;
+        variationTable.textContent = tool.hint || "Kéo các thanh trượt để quan sát sự thay đổi của đồ thị.";
       }
     };
 
     const renderControls = (tool) => {
       if (!controlsContainer) return;
-      if (tool.mode === "3d") {
-        controlsContainer.innerHTML = `
-          <label class="form-group">
-            <span class="form-label">Góc xoay 3D: <strong id="labAngleVal">${labState.angle ?? 35}</strong>°</span>
-            <input type="range" id="labAngleSlider" min="0" max="360" value="${labState.angle ?? 35}">
-          </label>
-          <label class="form-group">
-            <span class="form-label">Khối 3D</span>
-            <select id="labShapeSelect" class="form-select">
-              <option value="pyramid" ${labState.shape === "cube" ? "" : "selected"}>Hình chóp S.ABCD</option>
-              <option value="cube" ${labState.shape === "cube" ? "selected" : ""}>Hình lập phương</option>
-            </select>
-          </label>
-        `;
-        const angleSlider = document.getElementById("labAngleSlider");
-        const angleVal = document.getElementById("labAngleVal");
-        const shapeSelect = document.getElementById("labShapeSelect");
-        angleSlider?.addEventListener("input", () => {
-          labState.angle = Number(angleSlider.value);
-          if (angleVal) angleVal.textContent = labState.angle;
-          renderCurrentTool();
-        });
-        shapeSelect?.addEventListener("change", () => {
-          labState.shape = shapeSelect.value;
-          renderCurrentTool();
-        });
-      } else {
-        const specs = [
-          ["a", -3, 3, 0.5],
-          ["b", -4, 4, 0.5],
-          ["c", -5, 5, 0.5],
-          ["d", -4, 4, 0.5],
-        ];
-        controlsContainer.innerHTML = specs
-          .map(([k, min, max, step]) => `
-            <label class="form-group">
-              <span class="form-label">${k} = <strong id="labVal_${k}">${labState[k] ?? 0}</strong></span>
-              <input type="range" data-lab-param="${k}" min="${min}" max="${max}" step="${step}" value="${labState[k] ?? 0}">
-            </label>
-          `)
-          .join("");
-        controlsContainer.querySelectorAll("[data-lab-param]").forEach((sl) => {
-          sl.addEventListener("input", () => {
-            const key = sl.getAttribute("data-lab-param");
-            labState[key] = parseFloat(sl.value);
-            const valEl = document.getElementById(`labVal_${key}`);
-            if (valEl) valEl.textContent = sl.value;
-            renderCurrentTool();
-          });
-        });
+      controlRefs = {};
+      controlsContainer.innerHTML = "";
+
+      if (tool.hint) {
+        const hintEl = document.createElement("p");
+        hintEl.className = "lab-hint-bar lab-control-item--wide";
+        hintEl.textContent = `${tool.icon || "🧪"} ${tool.hint}`;
+        controlsContainer.appendChild(hintEl);
       }
+
+      if (Array.isArray(tool.controls) && tool.controls.length > 0) {
+        tool.controls.forEach((ctrl) => {
+          const wrap = document.createElement("div");
+          wrap.className = "form-group lab-control-item";
+          if (ctrl.type === "select" || ctrl.type === "toggle") {
+            wrap.classList.add("lab-control-item--wide");
+          }
+
+          if (ctrl.type === "range") {
+            const valId = `labVal_${ctrl.key}`;
+            const unit = ctrl.unit || "";
+            wrap.innerHTML =
+              `<label class="form-label" for="labCtrl_${escLab(ctrl.key)}">${escLab(ctrl.label)}: <strong id="${escLab(valId)}">${escLab(labState[ctrl.key])}${escLab(unit)}</strong></label>` +
+              `<input type="range" id="labCtrl_${escLab(ctrl.key)}" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step}" value="${labState[ctrl.key]}">`;
+            const input = wrap.querySelector("input");
+            const valSpan = wrap.querySelector(`#${valId}`);
+            controlRefs[ctrl.key] = { input, valSpan, unit };
+            input?.addEventListener("input", () => {
+              const num = parseFloat(input.value);
+              labState[ctrl.key] = num;
+              if (valSpan) valSpan.textContent = `${num}${unit}`;
+              renderCurrentTool();
+            });
+          } else if (ctrl.type === "select") {
+            const optsHtml = (ctrl.options || [])
+              .map(
+                (o) =>
+                  `<option value="${escLab(o.value)}"${String(o.value) === String(labState[ctrl.key]) ? " selected" : ""}>${escLab(o.label)}</option>`
+              )
+              .join("");
+            wrap.innerHTML =
+              `<label class="form-label" for="labCtrl_${escLab(ctrl.key)}">${escLab(ctrl.label)}</label>` +
+              `<select id="labCtrl_${escLab(ctrl.key)}" class="form-select">${optsHtml}</select>`;
+            const sel = wrap.querySelector("select");
+            controlRefs[ctrl.key] = { input: sel };
+            sel?.addEventListener("change", () => {
+              const raw = sel.value;
+              const num = Number(raw);
+              labState[ctrl.key] = raw !== "" && !Number.isNaN(num) && typeof ctrl.default === "number" ? num : raw;
+              renderCurrentTool();
+            });
+          } else if (ctrl.type === "toggle") {
+            wrap.innerHTML =
+              `<label class="lab-toggle-row"><input type="checkbox" id="labCtrl_${escLab(ctrl.key)}"${labState[ctrl.key] ? " checked" : ""}><span>${escLab(ctrl.label)}</span></label>`;
+            const cb = wrap.querySelector("input");
+            controlRefs[ctrl.key] = { input: cb };
+            cb?.addEventListener("change", () => {
+              labState[ctrl.key] = cb.checked;
+              renderCurrentTool();
+            });
+          } else if (ctrl.type === "button") {
+            wrap.innerHTML = `<button type="button" class="btn btn-secondary btn-sm lab-action-btn">${escLab(ctrl.label)}</button>`;
+            const btn = wrap.querySelector("button");
+            btn?.addEventListener("click", () => {
+              labState[ctrl.key] = (Number(labState[ctrl.key]) || 0) + 1;
+              renderCurrentTool();
+            });
+          }
+
+          controlsContainer.appendChild(wrap);
+        });
+        return;
+      }
+
+      // Fallback controls if a custom tool has no controls[]
+      const specs = [
+        ["a", -3, 3, 0.5],
+        ["b", -4, 4, 0.5],
+        ["c", -5, 5, 0.5],
+        ["d", -4, 4, 0.5],
+      ];
+      specs.forEach(([k, min, max, step]) => {
+        const wrap = document.createElement("label");
+        wrap.className = "form-group lab-control-item";
+        wrap.innerHTML =
+          `<span class="form-label">${k} = <strong id="labVal_${k}">${labState[k] ?? 0}</strong></span>` +
+          `<input type="range" data-lab-param="${k}" min="${min}" max="${max}" step="${step}" value="${labState[k] ?? 0}">`;
+        const sl = wrap.querySelector("input");
+        const valEl = wrap.querySelector(`#labVal_${k}`);
+        sl?.addEventListener("input", () => {
+          labState[k] = parseFloat(sl.value);
+          if (valEl) valEl.textContent = sl.value;
+          renderCurrentTool();
+        });
+        controlsContainer.appendChild(wrap);
+      });
     };
 
-    const updatePdfPanel = (matchedLesson, tool) => {
+    const updatePdfPanel = async (matchedLesson, tool) => {
       if (!sgkPdfFrame || !sgkPdfNotice) return;
-      const baseUrl = matchedLesson?.pdfUrl || "";
+      const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
+      const fallbackTb = dbTextbooks.find((tb) => Number(tb.grade) === gradeNum) || dbTextbooks[0] || null;
+      const baseUrl = matchedLesson?.pdfUrl || matchedLesson?.sgkPdfPath || fallbackTb?.pdfPath || "";
       const page = matchedLesson?.sgkPage || 1;
       if (sgkPageInput) sgkPageInput.value = page;
-      if (baseUrl) {
-        const full = `${baseUrl}#page=${page}`;
-        sgkPdfFrame.src = full;
+      const available = baseUrl ? await checkPdfAvailable(baseUrl) : false;
+      if (available) {
+        const isDrive = isDrivePreviewUrl(baseUrl);
+        const iframeUrl = isDrive ? baseUrl : `${encodeURI(baseUrl)}#page=${page}`;
+        const openUrl = isDrive ? (matchedLesson?.pdfViewUrl || fallbackTb?.pdfViewUrl || toDriveViewUrl(baseUrl)) : iframeUrl;
+        sgkPdfFrame.src = iframeUrl;
         sgkPdfFrame.classList.remove("is-hidden");
-        if (sgkNewTabLink) sgkNewTabLink.href = full;
-        sgkPdfNotice.textContent = `Đang mở SGK (${tool.grade}) trang ${page}.`;
+        if (sgkNewTabLink) {
+          sgkNewTabLink.href = openUrl;
+          sgkNewTabLink.classList.remove("is-hidden");
+        }
+        sgkPdfNotice.textContent = isDrive
+          ? `Đang mở SGK (${tool.grade}) trực tiếp từ Google Drive — nội dung bài ở khoảng trang ${page}.`
+          : `Đang mở SGK (${tool.grade}) trang ${page}.`;
       } else {
-        sgkPdfFrame.src = "";
+        sgkPdfFrame.src = "about:blank";
         sgkPdfFrame.classList.add("is-hidden");
-        if (sgkNewTabLink) sgkNewTabLink.href = "#";
-        sgkPdfNotice.textContent = `Bài "${tool.title}" chưa gắn tệp PDF SGK trong db.json.`;
+        if (sgkNewTabLink) {
+          sgkNewTabLink.href = "#";
+          sgkNewTabLink.classList.add("is-hidden");
+        }
+        sgkPdfNotice.textContent = `Tệp SGK gốc (${tool.grade}, trang ${page}) chưa có trong thư mục cục bộ "Học liệu/" của bản demo nhẹ. Bạn vẫn có thể xem đầy đủ Tóm tắt lý thuyết và tương tác trực tiếp với công cụ 2D/3D bên cạnh.`;
       }
     };
 
     const renderCurrentTool = () => {
       const tool = window.MathVizLab.getById(currentToolId);
       if (!tool) return;
-      window.MathVizLab.render(canvas, currentToolId, labState);
-      updateAnalysisBox(tool);
+      const out = window.MathVizLab.render(canvas, tool, labState);
+      updateAnalysisBox(tool, out);
     };
 
     const selectTool = (toolId) => {
       const tool = window.MathVizLab.getById(toolId);
       if (!tool) return;
       currentToolId = tool.id;
-      labState = window.MathVizLab.createDefaultState(currentToolId);
+      labState = window.MathVizLab.createDefaultState(tool);
+      canvas.classList.toggle("viz-canvas--3d", Boolean(tool.is3D || tool.mode === "3d"));
 
-      const matched = dbLessons.find((l) => l.vizId === currentToolId || `l-${String(l.id).padStart(2, "0")}` === currentToolId);
-      if (topicBadge) topicBadge.textContent = `${tool.grade} • ${tool.chapter}`;
-      if (lessonTitle) lessonTitle.textContent = matched?.title || tool.title;
-      if (lessonBody) {
-        lessonBody.innerHTML = `<p class="m-0">${matched?.content || `Trực quan hóa tương tác cho bài: <strong>${tool.title}</strong>.`}</p>`;
+      // Đồng bộ bộ lọc khối lớp & chương trước khi cập nhật dropdown để không ghi đè currentToolId
+      if (gradeFilter && gradeFilter.value !== "all" && gradeFilter.value !== tool.grade) {
+        gradeFilter.value = tool.grade;
       }
-      if (tipTexts.length > 0 && matched?.tip) {
-        tipTexts[0].textContent = matched.tip;
+
+      const matched = findMatchedLesson(tool);
+      const exactTitleMatch = matched && (matched.vizType === tool.id || matched.vizId === tool.id);
+      if (topicBadge) topicBadge.textContent = `${tool.grade} • ${tool.chapter}`;
+      if (lessonTitle) lessonTitle.textContent = exactTitleMatch && matched.title ? matched.title : tool.title;
+      if (lessonBody) {
+        if (exactTitleMatch && (matched.summary || matched.content)) {
+          const summaryHtml = matched.summary
+            ? `<p class="m-0"><strong>Trọng tâm:</strong> ${escLab(matched.summary)}</p>`
+            : "";
+          lessonBody.innerHTML = summaryHtml + `<p class="m-0">${escLab(matched.content || "")}</p>`;
+        } else {
+          lessonBody.innerHTML =
+            `<p class="m-0"><strong>Trọng tâm (${escLab(tool.grade)} • ${escLab(tool.chapter)}):</strong> ${escLab(tool.title)}.</p>` +
+            `<p class="m-0">${escLab(tool.hint || "Kéo các thanh trượt ở khung trực quan hóa để quan sát sự biến thiên và kết quả phân tích tự động.")}</p>`;
+        }
+      }
+      if (tipTexts.length > 0) {
+        if (exactTitleMatch && (matched.traps || matched.tip)) {
+          tipTexts[0].textContent = matched.traps ? `Bẫy hay gặp: ${matched.traps}` : matched.tip;
+        } else {
+          tipTexts[0].textContent = `Lưu ý (${tool.chapter}): Kiểm tra kỹ điều kiện xác định, đơn vị đo và miền giá trị của tham số trước khi kết luận.`;
+        }
+      }
+      if (tipTexts.length > 1) {
+        if (exactTitleMatch && matched.tips) {
+          tipTexts[1].textContent = `Mẹo: ${matched.tips}`;
+        } else {
+          tipTexts[1].textContent = `Mẹo thực hành: Thử thay đổi từng tham số một trong khung bên cạnh và đối chiếu ngay với bảng phân tích bên dưới.`;
+        }
       }
       if (markDoneBtn) {
-        const done = Boolean(matched?.completed);
+        const user = getCurrentUser();
+        const doneIds = getCompletedLessonIds(user?.id);
+        const targetLid = matched ? String(matched.id) : String(tool.lessonId || tool.id);
+        const done = doneIds.includes(targetLid);
         markDoneBtn.textContent = done ? "✓ Đã hoàn thành bài học" : "✓ Đánh dấu đã hoàn thành";
         markDoneBtn.disabled = done;
       }
@@ -1269,11 +2159,14 @@
     sgkGoPageBtn?.addEventListener("click", () => {
       const p = Math.max(1, parseInt(sgkPageInput?.value || "1", 10));
       const base = (sgkPdfFrame?.src || "").split("#")[0];
-      if (base) {
-        const full = `${base}#page=${p}`;
-        sgkPdfFrame.src = full;
-        if (sgkNewTabLink) sgkNewTabLink.href = full;
+      if (!base) return;
+      if (isDrivePreviewUrl(base)) {
+        showToast(`Trình xem Google Drive không hỗ trợ nhảy trang tự động — hãy cuộn tới trang ${p} trong khung PDF hoặc bấm "Mở tab mới ↗".`, "info");
+        return;
       }
+      const full = `${base}#page=${p}`;
+      sgkPdfFrame.src = full;
+      if (sgkNewTabLink) sgkNewTabLink.href = full;
     });
 
     gradeFilter?.addEventListener("change", () => {
@@ -1283,7 +2176,9 @@
     chapterSelect?.addEventListener("change", () => {
       const tools = getFilteredTools().filter((t) => t.chapter === chapterSelect.value);
       if (lessonSelect) {
-        lessonSelect.innerHTML = tools.map((t) => `<option value="${t.id}">${t.title}</option>`).join("");
+        lessonSelect.innerHTML = tools
+          .map((t) => `<option value="${escLab(t.id)}">${escLab(t.title)}</option>`)
+          .join("");
       }
       if (tools[0]) selectTool(tools[0].id);
     });
@@ -1300,40 +2195,70 @@
     });
 
     resetBtn?.addEventListener("click", () => {
-      labState = window.MathVizLab.createDefaultState(currentToolId);
       const tool = window.MathVizLab.getById(currentToolId);
-      if (tool) renderControls(tool);
+      if (!tool) return;
+      labState = window.MathVizLab.createDefaultState(tool);
+      renderControls(tool);
       renderCurrentTool();
     });
 
-    canvas.addEventListener("mousedown", (e) => {
+    canvas.addEventListener("pointerdown", (e) => {
       const tool = window.MathVizLab.getById(currentToolId);
-      if (tool?.mode !== "3d") return;
-      dragging = true;
-      lastX = e.clientX;
+      if (!tool || (!tool.is3D && tool.mode !== "3d")) return;
+      drag3D = {
+        x: e.clientX,
+        y: e.clientY,
+        yaw: Number(labState.yaw != null ? labState.yaw : (labState.angle ?? 35)),
+        pitch: Number(labState.pitch != null ? labState.pitch : 24),
+      };
+      canvas.classList.add("is-dragging");
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
     });
-    window.addEventListener("mousemove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      labState.angle = ((Number(labState.angle ?? 35) + dx) % 360 + 360) % 360;
-      const angleSlider = document.getElementById("labAngleSlider");
-      const angleVal = document.getElementById("labAngleVal");
-      if (angleSlider) angleSlider.value = Math.round(labState.angle);
-      if (angleVal) angleVal.textContent = Math.round(labState.angle);
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag3D) return;
+      const tool = window.MathVizLab.getById(currentToolId);
+      if (!tool || (!tool.is3D && tool.mode !== "3d")) return;
+      const dx = e.clientX - drag3D.x;
+      const dy = e.clientY - drag3D.y;
+      const nextYaw = ((Math.round(drag3D.yaw + dx * 0.65) % 360) + 360) % 360;
+      if ("yaw" in labState || !("angle" in labState)) {
+        labState.yaw = nextYaw;
+        if (controlRefs.yaw?.input) {
+          controlRefs.yaw.input.value = String(nextYaw);
+          if (controlRefs.yaw.valSpan) controlRefs.yaw.valSpan.textContent = `${nextYaw}${controlRefs.yaw.unit || ""}`;
+        }
+      }
+      if ("angle" in labState) {
+        labState.angle = nextYaw;
+        if (controlRefs.angle?.input) {
+          controlRefs.angle.input.value = String(nextYaw);
+          if (controlRefs.angle.valSpan) controlRefs.angle.valSpan.textContent = `${nextYaw}${controlRefs.angle.unit || ""}`;
+        }
+      }
+      if ("pitch" in labState) {
+        const nextPitch = Math.max(10, Math.min(65, Math.round(drag3D.pitch + dy * 0.4)));
+        labState.pitch = nextPitch;
+        if (controlRefs.pitch?.input) {
+          controlRefs.pitch.input.value = String(nextPitch);
+          if (controlRefs.pitch.valSpan) controlRefs.pitch.valSpan.textContent = `${nextPitch}${controlRefs.pitch.unit || ""}`;
+        }
+      }
       renderCurrentTool();
     });
-    window.addEventListener("mouseup", () => {
-      dragging = false;
-    });
+    const endDrag3D = () => {
+      drag3D = null;
+      canvas.classList.remove("is-dragging");
+    };
+    canvas.addEventListener("pointerup", endDrag3D);
+    canvas.addEventListener("pointercancel", endDrag3D);
 
     markDoneBtn?.addEventListener("click", async () => {
-      const matched = dbLessons.find((l) => l.vizId === currentToolId || `l-${String(l.id).padStart(2, "0")}` === currentToolId);
-      if (api && matched) {
-        try {
-          await api.update("lessons", matched.id, { completed: true });
-          matched.completed = true;
-        } catch {}
+      const tool = window.MathVizLab.getById(currentToolId);
+      const matched = findMatchedLesson(tool);
+      const user = getCurrentUser();
+      const targetLid = matched ? String(matched.id) : String(tool?.lessonId || tool?.id || "");
+      if (targetLid) {
+        addCompletedLessonId(user?.id, targetLid);
       }
       markDoneBtn.textContent = "✓ Đã hoàn thành bài học";
       markDoneBtn.disabled = true;
@@ -1344,11 +2269,14 @@
 
     const params = new URLSearchParams(window.location.search);
     const paramId = params.get("id") || params.get("vizId");
+    const paramTopicId = params.get("topicId");
     if (paramId && window.MathVizLab.getById(paramId)) {
-      currentToolId = paramId;
-    } else if (paramId) {
-      const padded = `l-${String(paramId).padStart(2, "0")}`;
-      if (window.MathVizLab.getById(padded)) currentToolId = padded;
+      currentToolId = window.MathVizLab.getById(paramId).id;
+    } else if (paramTopicId) {
+      const byTopic = allTools.find((t) => String(t.topicId) === String(paramTopicId));
+      if (byTopic) currentToolId = byTopic.id;
+    } else if (window.MathVizLab.getById("l-61")) {
+      currentToolId = window.MathVizLab.getById("l-61").id;
     }
 
     toggleSectionState("lessonStates", [lessonGrid], "ready");
