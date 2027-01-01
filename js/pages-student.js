@@ -1050,6 +1050,10 @@
     const pdfTermFilter = document.getElementById("pdfExamTermFilter");
     const pdfExamSelect = document.getElementById("pdfExamSelect");
     const jumpSolutionBtn = document.getElementById("jumpSolutionBtn");
+    const pdfExamMetaBar = document.getElementById("pdfExamMetaBar");
+    const pdfExamNote = document.getElementById("pdfExamNote");
+    const pdfSheetHeading = document.getElementById("pdfSheetHeading");
+    const resetPdfExamBtn = document.getElementById("resetPdfExamBtn");
     const mockPdfFrame = document.getElementById("mockPdfFrame");
     const mockPdfFallback = document.getElementById("mockPdfFallback");
     const mockPdfNotice = document.getElementById("mockPdfNotice");
@@ -1064,6 +1068,7 @@
     const resultBox = document.getElementById("examResult");
     const scoreTitle = document.getElementById("examScoreTitle");
     const scoreMeta = document.getElementById("examScoreMeta");
+    const scoreBreakdown = document.getElementById("examScoreBreakdown");
     const mockPageTitle = document.getElementById("mockPageTitle");
     const mockPageSubtitle = document.getElementById("mockPageSubtitle");
     const mockConfirmTitle = document.getElementById("mockConfirmTitle");
@@ -1108,19 +1113,67 @@
     let currentPdfAvailable = false;
     let pdfSubmitted = false;
 
+    const normDsVal = (v) => {
+      const s = String(v == null ? "" : v).trim().toUpperCase();
+      if (s === "Đ" || s === "D" || s === "ĐÚNG") return "Đ";
+      if (s === "S" || s === "SAI") return "S";
+      return "";
+    };
+
+    const extractDsRow = (item) => {
+      const subs = ["a", "b", "c", "d"];
+      if (Array.isArray(item) && item.length === 4) {
+        return item.map(normDsVal);
+      }
+      if (item && typeof item === "object") {
+        const arr = subs.map((s) => normDsVal(item[s]));
+        if (arr.every(Boolean)) return arr;
+      }
+      return [];
+    };
+
+    const getPdfExamMeta = (exam) => {
+      const key = exam?.answerKey || {};
+      const p1Key = Array.isArray(key.part1) ? key.part1.map((x) => String(x || "").trim().toUpperCase()).filter(Boolean) : [];
+      const p2Key = Array.isArray(key.part2) ? key.part2.map(extractDsRow).filter((r) => r.length === 4) : [];
+      const p3Key = Array.isArray(key.part3) ? key.part3.map((x) => String(x == null ? "" : x).trim()).filter(Boolean) : [];
+      const hasAutoKey = p1Key.length > 0 || p2Key.length > 0 || p3Key.length > 0;
+      const st = exam?.structure || {};
+      const p1Count = hasAutoKey ? p1Key.length : Number(st.part1) || 12;
+      const p2Count = hasAutoKey ? p2Key.length : Number(st.part2) || 2;
+      const p3Count = hasAutoKey ? p3Key.length : Number(st.part3) || 4;
+      const totalItems = p1Count + p2Count + p3Count;
+      const maxAutoScore = hasAutoKey
+        ? Math.round((p1Key.length * 0.25 + p2Key.length * 1.0 + p3Key.length * 0.5) * 100) / 100
+        : 0;
+      return {
+        p1Key,
+        p2Key,
+        p3Key,
+        p1Count,
+        p2Count,
+        p3Count,
+        totalItems,
+        hasAutoKey,
+        maxAutoScore,
+        hasEssay: Boolean(st.hasEssay) || (hasAutoKey && maxAutoScore < 9.99),
+      };
+    };
+
     const countPdfAnswered = () => {
       if (!pdfAnswerSheet) return 0;
+      const meta = getPdfExamMeta(currentPdfExam);
       let count = 0;
-      for (let i = 1; i <= 12; i++) {
+      for (let i = 1; i <= meta.p1Count; i++) {
         if (pdfAnswerSheet.querySelector(`input[name="pdf_tn_${i}"]:checked`)) count += 1;
       }
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= meta.p2Count; i++) {
         const hasAnySub = ["a", "b", "c", "d"].some((sub) =>
           pdfAnswerSheet.querySelector(`input[name="pdf_ds_${i}_${sub}"]:checked`)
         );
         if (hasAnySub) count += 1;
       }
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i <= meta.p3Count; i++) {
         const inp = pdfAnswerSheet.querySelector(`input[name="pdf_tln_${i}"]`);
         if (inp && inp.value.trim() !== "") count += 1;
       }
@@ -1138,11 +1191,117 @@
       if (!resultBox) return;
       if (!state) {
         resultBox.classList.add("is-hidden");
+        if (scoreBreakdown) scoreBreakdown.classList.add("is-hidden");
         return;
       }
       resultBox.classList.remove("is-hidden");
       if (scoreTitle) scoreTitle.textContent = state.title;
       if (scoreMeta) scoreMeta.textContent = state.meta;
+      if (scoreBreakdown) {
+        if (state.breakdownHtml) {
+          scoreBreakdown.innerHTML = state.breakdownHtml;
+          scoreBreakdown.classList.remove("is-hidden");
+        } else {
+          scoreBreakdown.innerHTML = "";
+          scoreBreakdown.classList.add("is-hidden");
+        }
+      }
+    };
+
+    const renderPdfAnswerSheet = () => {
+      const meta = getPdfExamMeta(currentPdfExam);
+      const ex = currentPdfExam || {};
+
+      if (pdfExamMetaBar) {
+        const badges = [];
+        if (ex.examCode) badges.push(`<span class="badge badge-primary">Mã đề ${escapeHtml(ex.examCode)}</span>`);
+        if (meta.p1Count > 0) badges.push(`<span class="badge badge-neutral">${meta.p1Count} TN</span>`);
+        if (meta.p2Count > 0) badges.push(`<span class="badge badge-neutral">${meta.p2Count} Đúng/Sai</span>`);
+        if (meta.p3Count > 0) badges.push(`<span class="badge badge-neutral">${meta.p3Count} Trả lời ngắn</span>`);
+        if (meta.hasAutoKey) {
+          badges.push(`<span class="badge badge-success">Chấm tự động tối đa ${meta.maxAutoScore.toFixed(1)}đ</span>`);
+        } else {
+          badges.push(`<span class="badge badge-warning">Chưa có đáp án tự động (GV chấm)</span>`);
+        }
+        pdfExamMetaBar.innerHTML = badges.join("");
+      }
+
+      if (pdfExamNote) {
+        if (ex.note) {
+          pdfExamNote.textContent = ex.note;
+          pdfExamNote.classList.remove("is-hidden");
+        } else {
+          pdfExamNote.classList.add("is-hidden");
+        }
+      }
+
+      if (pdfSheetHeading) {
+        pdfSheetHeading.textContent = `Phiếu trả lời (${meta.totalItems} câu theo cấu trúc đề)`;
+      }
+
+      if (!pdfAnswerSheet) return;
+      let html = "";
+
+      if (meta.p1Count > 0) {
+        const tnHtml = Array.from({ length: meta.p1Count }, (_, i) => `
+          <div class="list-row pdf-ans-row" id="pdf-p1-row-${i}">
+            <strong>Câu ${i + 1}</strong>
+            <div class="flex flex-wrap gap-2 items-center">
+              ${["A", "B", "C", "D"]
+                .map(
+                  (o) =>
+                    `<label class="check-label" id="pdf-p1-lbl-${i}-${o}"><input type="radio" name="pdf_tn_${i + 1}" value="${o}"> ${o}</label>`
+                )
+                .join("")}
+              <span class="pdf-ans-key-tag is-hidden" id="pdf-p1-key-${i}"></span>
+            </div>
+          </div>
+        `).join("");
+        html += `<div class="pdf-sheet-section"><div class="pdf-sheet-part-title">Phần I — Trắc nghiệm nhiều lựa chọn (${meta.p1Count} câu × 0,25đ)</div>${tnHtml}</div>`;
+      }
+
+      if (meta.p2Count > 0) {
+        const dsHtml = Array.from({ length: meta.p2Count }, (_, i) => `
+          <div class="list-row list-row--stack pdf-ans-row" id="pdf-p2-card-${i}">
+            <div class="flex items-center justify-between w-full gap-2">
+              <strong>Câu Đ/S ${i + 1}</strong>
+              <span class="badge badge-neutral is-hidden" id="pdf-p2-score-${i}"></span>
+            </div>
+            <div class="form-row-2 w-full">
+              ${["a", "b", "c", "d"]
+                .map(
+                  (sub) => `
+                <div class="pdf-sub-item" id="pdf-p2-sub-${i}-${sub}">
+                  <span class="font-semibold">${sub})</span>
+                  <div class="flex items-center gap-2">
+                    ${["Đ", "S"]
+                      .map((o) => `<label class="check-label"><input type="radio" name="pdf_ds_${i + 1}_${sub}" value="${o}"> ${o}</label>`)
+                      .join("")}
+                  </div>
+                  <span class="pdf-ans-key-tag is-hidden" id="pdf-p2-key-${i}-${sub}"></span>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `).join("");
+        html += `<div class="pdf-sheet-section"><div class="pdf-sheet-part-title">Phần II — Trắc nghiệm Đúng / Sai (${meta.p2Count} câu × tối đa 1,0đ)</div>${dsHtml}</div>`;
+      }
+
+      if (meta.p3Count > 0) {
+        const tlnHtml = Array.from({ length: meta.p3Count }, (_, i) => `
+          <div class="list-row list-row--stack pdf-ans-row" id="pdf-p3-row-${i}">
+            <div class="flex items-center justify-between w-full gap-2">
+              <label class="font-semibold" for="pdf-p3-inp-${i}">Câu ${i + 1}</label>
+              <span class="pdf-ans-key-tag is-hidden" id="pdf-p3-key-${i}"></span>
+            </div>
+            <input id="pdf-p3-inp-${i}" type="text" class="form-control" name="pdf_tln_${i + 1}" placeholder="Nhập đáp số (vd: 23,2 hoặc -15)...">
+          </div>
+        `).join("");
+        html += `<div class="pdf-sheet-section"><div class="pdf-sheet-part-title">Phần III — Trả lời ngắn (${meta.p3Count} câu × 0,5đ)</div>${tlnHtml}</div>`;
+      }
+
+      pdfAnswerSheet.innerHTML = html;
     };
 
     const resetPdfSheet = () => {
@@ -1152,13 +1311,7 @@
         submitPdfExamBtn.disabled = false;
         submitPdfExamBtn.textContent = "Nộp bài PDF & Chấm điểm";
       }
-      if (pdfAnswerSheet) {
-        pdfAnswerSheet.querySelectorAll("input").forEach((inp) => {
-          inp.disabled = false;
-          if (inp.type === "radio") inp.checked = false;
-          else inp.value = "";
-        });
-      }
+      renderPdfAnswerSheet();
       renderResultBox();
       updateAnsweredCount();
       syncSubmitBtnDisabled();
@@ -1167,7 +1320,8 @@
     const updateAnsweredCount = () => {
       if (!answeredEl) return;
       if (activeMode === "pdf") {
-        answeredEl.textContent = `Đã trả lời: ${countPdfAnswered()} / 22`;
+        const meta = getPdfExamMeta(currentPdfExam);
+        answeredEl.textContent = `Đã trả lời: ${countPdfAnswered()} / ${meta.totalItems}`;
       } else {
         const count = answers.filter(Boolean).length;
         answeredEl.textContent = `Đã tô: ${count} / ${total}`;
@@ -1176,6 +1330,7 @@
 
     const updateMockPdfViewer = async () => {
       if (!currentPdfExam) return;
+      const meta = getPdfExamMeta(currentPdfExam);
       const pdfUrl = currentPdfExam.pdfPath || currentPdfExam.pdfUrl || "";
       currentPdfAvailable = pdfUrl ? await checkPdfAvailable(pdfUrl) : false;
 
@@ -1186,8 +1341,9 @@
         mockPdfFallback?.classList.add("is-hidden");
         if (mockPdfNotice) {
           const viewHref = currentPdfExam.pdfViewUrl || (isDrive ? toDriveViewUrl(pdfUrl) : encodeURI(pdfUrl));
+          const codeHint = currentPdfExam.examCode ? ` (Mã đề ${escapeHtml(currentPdfExam.examCode)})` : "";
           mockPdfNotice.innerHTML =
-            `Đang xem đề: <strong>${escapeHtml(currentPdfExam.title)}</strong> ` +
+            `Đang xem đề: <strong>${escapeHtml(currentPdfExam.title)}</strong>${codeHint} • ` +
             `<a href="${escapeHtml(viewHref)}" target="_blank" rel="noopener" class="text-primary">Mở toàn màn hình trên Drive ↗</a>`;
         }
       } else {
@@ -1203,10 +1359,10 @@
             <p class="text-muted m-0">
               ${currentPdfExam.school ? `Nguồn: <strong>${escapeHtml(currentPdfExam.school)}</strong> • ` : ""}
               Thời gian: <strong>${escapeHtml(currentPdfExam.durationMinute || 90)} phút</strong> •
-              Cấu trúc 3 phần: <strong>12 Trắc nghiệm</strong> + <strong>4 Đúng/Sai</strong> + <strong>6 Trả lời ngắn</strong>.
+              Cấu trúc: <strong>${meta.p1Count} TN</strong> + <strong>${meta.p2Count} Đúng/Sai</strong> + <strong>${meta.p3Count} Trả lời ngắn</strong>.
             </p>
             <p class="text-muted m-0">
-              <em>Tệp PDF gốc chưa được đính kèm trong bản demo trực tuyến (nhằm giữ kho mã nguồn nhẹ). Bạn có thể điền phiếu trả lời 3 phần bên cạnh để gửi Giáo viên chấm, hoặc chuyển sang tab <strong>"Đề trắc nghiệm 50 câu"</strong> để làm trực tuyến chấm điểm tức thì.</em>
+              <em>Tệp PDF gốc chưa khả dụng ngoại tuyến. Bạn vẫn có thể điền phiếu trả lời bên cạnh để chấm điểm tự động, hoặc chuyển sang tab <strong>"Đề trắc nghiệm 50 câu"</strong>.</em>
             </p>
           `;
         }
@@ -1234,7 +1390,7 @@
       }
       if (mockPageSubtitle) {
         mockPageSubtitle.textContent = isPdf
-          ? "Xem đề PDF trực tuyến và điền phiếu trả lời 3 phần (12 TN + 4 Đ/S + 6 TLN). Hệ thống sẽ cảnh báo nếu còn câu bỏ trống."
+          ? "Xem đề PDF trực tuyến và điền phiếu trả lời tự động sinh đúng theo cấu trúc từng đề (TN / Đúng-Sai / Trả lời ngắn). Chấm điểm tự động chuẩn Bộ GD&ĐT 2025."
           : "Tô đáp án trên phiếu OMR tương ứng. Hệ thống sẽ cảnh báo nếu còn câu bỏ trống.";
       }
       renderResultBox();
@@ -1253,7 +1409,11 @@
       );
       if (pdfExamSelect) {
         pdfExamSelect.innerHTML = filtered
-          .map((ex) => `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.title)}</option>`)
+          .map((ex) => {
+            const codeTag = ex.examCode ? ` [Mã ${ex.examCode}]` : "";
+            const keyTag = ex.hasAnswerKey ? "" : " (GV chấm)";
+            return `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.title)}${escapeHtml(codeTag)}${escapeHtml(keyTag)}</option>`;
+          })
           .join("");
         const urlPdfId = new URLSearchParams(window.location.search).get("pdfExamId");
         const fromUrl = urlPdfId ? filtered.find((ex) => String(ex.id) === String(urlPdfId)) : null;
@@ -1271,6 +1431,10 @@
       updateMockPdfViewer();
       resetPdfSheet();
     });
+    resetPdfExamBtn?.addEventListener("click", () => {
+      resetPdfSheet();
+      showToast("Đã làm mới phiếu trả lời.", "info");
+    });
 
     jumpSolutionBtn?.addEventListener("click", () => {
       const solPage = currentPdfExam?.solutionPage || 5;
@@ -1286,41 +1450,6 @@
     });
 
     if (pdfAnswerSheet) {
-      const tnHtml = Array.from({ length: 12 }, (_, i) => `
-        <div class="list-row">
-          <strong>TN ${i + 1}</strong>
-          <div class="flex flex-wrap gap-2">
-            ${["A", "B", "C", "D"].map((o) => `<label class="check-label"><input type="radio" name="pdf_tn_${i + 1}" value="${o}"> ${o}</label>`).join("")}
-          </div>
-        </div>
-      `).join("");
-      const dsHtml = Array.from({ length: 4 }, (_, i) => `
-        <div class="list-row list-row--stack">
-          <strong>Câu Đ/S ${i + 1}</strong>
-          <div class="form-row-2 w-full">
-            ${["a", "b", "c", "d"]
-              .map(
-                (sub) => `
-              <div class="flex items-center gap-2">
-                <span class="font-semibold">${sub})</span>
-                ${["Đ", "S"].map((o) => `<label class="check-label"><input type="radio" name="pdf_ds_${i + 1}_${sub}" value="${o}"> ${o}</label>`).join("")}
-              </div>`
-              )
-              .join("")}
-          </div>
-        </div>
-      `).join("");
-      const tlnHtml = Array.from({ length: 6 }, (_, i) => `
-        <div class="list-row">
-          <strong>TLN ${i + 1}</strong>
-          <input type="text" class="form-control" name="pdf_tln_${i + 1}" placeholder="Nhập đáp số...">
-        </div>
-      `).join("");
-      pdfAnswerSheet.innerHTML = `
-        <div><strong>Phần I: 12 câu Trắc nghiệm</strong>${tnHtml}</div>
-        <div><strong>Phần II: 4 câu Đúng / Sai (mỗi câu 4 ý a, b, c, d)</strong>${dsHtml}</div>
-        <div><strong>Phần III: 6 câu Trả lời ngắn</strong>${tlnHtml}</div>
-      `;
       pdfAnswerSheet.addEventListener("change", updateAnsweredCount);
       pdfAnswerSheet.addEventListener("input", updateAnsweredCount);
     }
@@ -1328,45 +1457,62 @@
     const normalizeShortAns = (v) =>
       String(v == null ? "" : v)
         .trim()
+        .replace(/[–−]/g, "-")
         .replace(/,/g, ".")
         .replace(/\s+/g, "")
         .toLowerCase();
 
     const submitPdfExam = async (force = false) => {
       if (pdfSubmitted) return;
+      const meta = getPdfExamMeta(currentPdfExam);
       const answeredPdf = countPdfAnswered();
-      const missingPdf = 22 - answeredPdf;
+      const missingPdf = meta.totalItems - answeredPdf;
       if (!force && missingPdf > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("mockConfirmModal")) {
         pendingConfirmMode = "pdf";
         if (mockConfirmTitle) mockConfirmTitle.textContent = "Xác nhận nộp phiếu trả lời PDF";
         if (mockConfirmMessage) {
-          mockConfirmMessage.textContent = `Bạn mới điền ${answeredPdf}/22 mục (còn ${missingPdf} mục bỏ trống). Bạn có chắc chắn muốn nộp bài PDF ngay bây giờ không?`;
+          mockConfirmMessage.textContent = `Bạn mới điền ${answeredPdf}/${meta.totalItems} mục (còn ${missingPdf} mục bỏ trống). Bạn có chắc chắn muốn nộp bài PDF ngay bây giờ không?`;
         }
         window.MathVizUI.openModal("mockConfirmModal");
         return;
       }
 
       const user = getCurrentUser();
-      const key = currentPdfExam?.answerKey || {};
-      const p1Key = Array.isArray(key.part1) ? key.part1 : [];
-      const p2Key = Array.isArray(key.part2) ? key.part2 : [];
-      const p3Key = Array.isArray(key.part3) ? key.part3 : [];
-      const hasAutoKey = p1Key.length > 0 || p2Key.length > 0 || p3Key.length > 0;
+      const { p1Key, p2Key, p3Key, p1Count, p2Count, p3Count, totalItems, hasAutoKey } = meta;
 
-      let earned = 0;
+      let p1Correct = 0;
+      let p1Score = 0;
+      let p2SubCorrect = 0;
+      let p2Score = 0;
+      let p3Correct = 0;
+      let p3Score = 0;
       let maxPoints = 0;
       const answerDetails = [];
 
-      for (let i = 0; i < 12; i++) {
+      // Phần I: 0.25đ / câu
+      for (let i = 0; i < p1Count; i++) {
         const sel = pdfAnswerSheet?.querySelector(`input[name="pdf_tn_${i + 1}"]:checked`)?.value || "";
-        const expected = p1Key[i] ? String(p1Key[i]).trim().toUpperCase() : "";
+        const expected = p1Key[i] || "";
+        const row = document.getElementById(`pdf-p1-row-${i}`);
+        const keyTag = document.getElementById(`pdf-p1-key-${i}`);
         if (expected) {
           maxPoints += 0.25;
           const ok = sel === expected;
-          if (ok) earned += 0.25;
+          if (ok) {
+            p1Correct += 1;
+            p1Score += 0.25;
+          }
+          const keyLbl = document.getElementById(`pdf-p1-lbl-${i}-${expected}`);
+          if (keyLbl) keyLbl.classList.add("pdf-ans-key-opt");
+          if (row) row.classList.add(ok ? "pdf-ans-correct" : "pdf-ans-wrong");
+          if (keyTag) {
+            keyTag.classList.remove("is-hidden");
+            keyTag.className = `pdf-ans-key-tag ${ok ? "pdf-ans-key-tag--ok" : "pdf-ans-key-tag--err"}`;
+            keyTag.textContent = ok ? "✓ +0,25đ" : `ĐA: ${expected}`;
+          }
           answerDetails.push({
             part: "I",
-            label: `Phần I — TN ${i + 1}`,
+            label: `Phần I — Câu ${i + 1}`,
             selected: sel || "(Bỏ trống)",
             correct: expected,
             isCorrect: ok,
@@ -1374,10 +1520,11 @@
         }
       }
 
+      // Phần II: 1 ý = 0.1, 2 ý = 0.25, 3 ý = 0.5, 4 ý = 1.0
       const dsScale = [0, 0.1, 0.25, 0.5, 1.0];
       const subs = ["a", "b", "c", "d"];
-      for (let i = 0; i < 4; i++) {
-        const expArr = Array.isArray(p2Key[i]) ? p2Key[i] : [];
+      for (let i = 0; i < p2Count; i++) {
+        const expArr = p2Key[i] || [];
         const selArr = subs.map(
           (sub) => pdfAnswerSheet?.querySelector(`input[name="pdf_ds_${i + 1}_${sub}"]:checked`)?.value || "-"
         );
@@ -1385,9 +1532,29 @@
           maxPoints += 1.0;
           let rightSubs = 0;
           for (let j = 0; j < 4; j++) {
-            if (selArr[j] === String(expArr[j]).trim().toUpperCase()) rightSubs += 1;
+            const sub = subs[j];
+            const subBox = document.getElementById(`pdf-p2-sub-${i}-${sub}`);
+            const subKey = document.getElementById(`pdf-p2-key-${i}-${sub}`);
+            const okSub = selArr[j] === expArr[j];
+            if (okSub) {
+              rightSubs += 1;
+              p2SubCorrect += 1;
+            }
+            if (subBox) subBox.classList.add(okSub ? "pdf-ans-correct" : "pdf-ans-wrong");
+            if (subKey) {
+              subKey.classList.remove("is-hidden");
+              subKey.className = `pdf-ans-key-tag ${okSub ? "pdf-ans-key-tag--ok" : "pdf-ans-key-tag--err"}`;
+              subKey.textContent = `(${expArr[j]})`;
+            }
           }
-          earned += dsScale[rightSubs] || 0;
+          const qScore = dsScale[rightSubs] || 0;
+          p2Score += qScore;
+          const badge = document.getElementById(`pdf-p2-score-${i}`);
+          if (badge) {
+            badge.classList.remove("is-hidden");
+            badge.className = `badge ${rightSubs === 4 ? "badge-success" : rightSubs >= 2 ? "badge-warning" : "badge-danger"}`;
+            badge.textContent = `+${qScore.toFixed(2).replace(/\.?0+$/, "")}đ (${rightSubs}/4 ý)`;
+          }
           answerDetails.push({
             part: "II",
             label: `Phần II — Đ/S ${i + 1}`,
@@ -1398,14 +1565,26 @@
         }
       }
 
-      for (let i = 0; i < 6; i++) {
+      // Phần III: 0.5đ / câu
+      for (let i = 0; i < p3Count; i++) {
         const inp = pdfAnswerSheet?.querySelector(`input[name="pdf_tln_${i + 1}"]`);
         const rawSel = inp ? inp.value.trim() : "";
-        const expected = p3Key[i] != null && String(p3Key[i]).trim() !== "" ? String(p3Key[i]).trim() : "";
+        const expected = p3Key[i] || "";
+        const row = document.getElementById(`pdf-p3-row-${i}`);
+        const keyEl = document.getElementById(`pdf-p3-key-${i}`);
         if (expected) {
           maxPoints += 0.5;
           const ok = rawSel !== "" && normalizeShortAns(rawSel) === normalizeShortAns(expected);
-          if (ok) earned += 0.5;
+          if (ok) {
+            p3Correct += 1;
+            p3Score += 0.5;
+          }
+          if (row) row.classList.add(ok ? "pdf-ans-correct" : "pdf-ans-wrong");
+          if (keyEl) {
+            keyEl.classList.remove("is-hidden");
+            keyEl.className = `pdf-ans-key-tag ${ok ? "pdf-ans-key-tag--ok" : "pdf-ans-key-tag--err"}`;
+            keyEl.textContent = ok ? `✓ Đúng (+0,5đ) • ĐA: ${expected}` : `Đáp án đúng: ${expected}`;
+          }
           answerDetails.push({
             part: "III",
             label: `Phần III — TLN ${i + 1}`,
@@ -1416,7 +1595,8 @@
         }
       }
 
-      const score = hasAutoKey && maxPoints > 0 ? Math.round((earned / maxPoints) * 100) / 10 : 0;
+      const rawEarned = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+      const scaledScore = hasAutoKey && maxPoints > 0 ? Math.round((rawEarned / maxPoints) * 100) / 10 : 0;
       const attemptStatus = hasAutoKey ? "graded" : "pending_review";
 
       pdfSubmitted = true;
@@ -1438,10 +1618,11 @@
             examId: currentPdfExam?.id || "pdf-10-gk1-01",
             examTitle: currentPdfExam?.title || "Đề PDF chuẩn Bộ GD&ĐT",
             examType: "pdf_exam",
-            score,
-            autoScore: score,
+            score: scaledScore,
+            autoScore: rawEarned,
+            maxAutoScore: maxPoints,
             answeredCount: answeredPdf,
-            totalQuestions: 22,
+            totalQuestions: totalItems,
             answers: answerDetails,
             teacherFeedback: "",
             submittedAt: new Date().toISOString(),
@@ -1449,17 +1630,36 @@
           });
         } catch {}
       }
+
+      const breakdownParts = [];
+      if (hasAutoKey && p1Key.length > 0) {
+        breakdownParts.push(`<span class="badge badge-primary">Phần I: ${p1Correct}/${p1Key.length} (${p1Score.toFixed(2)}đ)</span>`);
+      }
+      if (hasAutoKey && p2Key.length > 0) {
+        breakdownParts.push(`<span class="badge badge-primary">Phần II: ${p2SubCorrect}/${p2Key.length * 4} ý (${p2Score.toFixed(2)}đ)</span>`);
+      }
+      if (hasAutoKey && p3Key.length > 0) {
+        breakdownParts.push(`<span class="badge badge-primary">Phần III: ${p3Correct}/${p3Key.length} (${p3Score.toFixed(2)}đ)</span>`);
+      }
+      if (hasAutoKey && maxPoints > 0 && maxPoints < 9.99) {
+        breakdownParts.push(`<span class="badge badge-success">Quy đổi thang 10: ${scaledScore.toFixed(1)}/10</span>`);
+      }
+
       pdfResultState = {
         title: hasAutoKey
-          ? `Điểm tự động: ${score.toFixed(1)} / 10.0`
+          ? `Điểm tự động: ${rawEarned.toFixed(2).replace(/\.?0+$/, "")} / ${maxPoints.toFixed(1)} điểm`
           : "Đã nộp bài PDF — Chờ Giáo viên chấm",
         meta: hasAutoKey
-          ? `Đề: ${currentPdfExam?.title || ""} • Đã điền: ${answeredPdf}/22 mục • Chấm tự động ${answerDetails.length} mục có đáp án`
-          : `Đề: ${currentPdfExam?.title || ""} • Đã điền: ${answeredPdf}/22 mục • Chưa có đáp án tự động (đã gửi Giáo viên chấm)`,
+          ? `Đề: ${currentPdfExam?.title || ""}${currentPdfExam?.examCode ? ` (Mã ${currentPdfExam.examCode})` : ""} • Đã điền: ${answeredPdf}/${totalItems} mục • Đã tô xanh/đỏ và hiển thị đáp án đúng bên dưới.`
+          : `Đề: ${currentPdfExam?.title || ""} • Đã điền: ${answeredPdf}/${totalItems} mục • PDF gốc chưa kèm bảng đáp án (đã gửi Giáo viên chấm).`,
+        breakdownHtml: breakdownParts.join(""),
       };
       renderResultBox();
+      resultBox?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       showToast(
-        hasAutoKey ? `Đã nộp và chấm tự động: ${score.toFixed(1)}/10` : "Đã nộp phiếu trả lời — chờ Giáo viên chấm!",
+        hasAutoKey
+          ? `Đã chấm tự động: ${rawEarned.toFixed(2).replace(/\.?0+$/, "")}/${maxPoints.toFixed(1)} điểm!`
+          : "Đã nộp phiếu trả lời — chờ Giáo viên chấm!",
         "success"
       );
     };

@@ -35680,15 +35680,22 @@
       "pdfPath": "https://drive.google.com/file/d/1evRcEsQ632agb4_KBbUYSGvK36NY92Dm/preview",
       "solutionPage": 5,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "C",
+          "A",
+          "C",
+          "B",
+          "C",
+          "C",
+          "A",
+          "C",
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
         "part2": [
           [
-            "Đ",
-            "Đ",
-            "S",
-            "S"
-          ],
-          [
             "S",
             "Đ",
             "S",
@@ -35699,15 +35706,14 @@
             "Đ",
             "S",
             "Đ"
-          ],
-          [
-            "Đ",
-            "Đ",
-            "S",
-            "S"
           ]
         ],
-        "part3": []
+        "part3": [
+          "8",
+          "177",
+          "4,6",
+          "8"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -35717,7 +35723,20 @@
       "driveFileId": "1evRcEsQ632agb4_KBbUYSGvK36NY92Dm",
       "pdfViewUrl": "https://drive.google.com/file/d/1evRcEsQ632agb4_KBbUYSGvK36NY92Dm/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-10-nam-2026-2027-truong-thpt-hoang-dieu-dong-nai.pdf",
-      "numPages": 8
+      "numPages": 8,
+      "examCode": "2601",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk1-01.pdf",
+      "origSizeKB": 542,
+      "cleanSizeKB": 255,
+      "cleanPages": 4
     },
     {
       "id": "pdf-10-gk1-02",
@@ -35730,9 +35749,40 @@
       "pdfPath": "https://drive.google.com/file/d/1STrCmAbwpErXfefe5HrDptiffSbm9xeT/preview",
       "solutionPage": 7,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "D",
+          "A",
+          "D",
+          "A",
+          "D",
+          "B",
+          "C",
+          "C",
+          "C",
+          "A",
+          "A"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "-3",
+          "16",
+          "22,8",
+          "40"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -35742,7 +35792,20 @@
       "driveFileId": "1STrCmAbwpErXfefe5HrDptiffSbm9xeT",
       "pdfViewUrl": "https://drive.google.com/file/d/1STrCmAbwpErXfefe5HrDptiffSbm9xeT/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-10-nam-2026-2027-truong-thpt-khuong-dinh-ha-noi.pdf",
-      "numPages": 8
+      "numPages": 8,
+      "examCode": "3101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk1-02.pdf",
+      "origSizeKB": 1157,
+      "cleanSizeKB": 423,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-gk1-03",
@@ -35781,21 +35844,14 @@
             "S",
             "Đ",
             "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "Đ",
-            "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "S",
-            "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "-1",
+          "44,2",
+          "2",
+          "41"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -35805,7 +35861,20 @@
       "driveFileId": "1XR25qT-ayh5wM5KWfaFqGTEz0CiMITsE",
       "pdfViewUrl": "https://drive.google.com/file/d/1XR25qT-ayh5wM5KWfaFqGTEz0CiMITsE/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-10-nam-2026-2027-truong-thpt-ngo-quyen-tp-hcm.pdf",
-      "numPages": 19
+      "numPages": 19,
+      "examCode": "2001",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk1-03.pdf",
+      "origSizeKB": 495,
+      "cleanSizeKB": 360,
+      "cleanPages": 4
     },
     {
       "id": "pdf-10-gk1-04",
@@ -35818,9 +35887,40 @@
       "pdfPath": "https://drive.google.com/file/d/1HeNwWpzsXhJsTgQByqnDr9mCxnNJQB5F/preview",
       "solutionPage": 4,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "A",
+          "C",
+          "B",
+          "B",
+          "B",
+          "C",
+          "D",
+          "A",
+          "C",
+          "D",
+          "B",
+          "B"
+        ],
+        "part2": [
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "10",
+          "7",
+          "4200",
+          "1"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -35830,7 +35930,20 @@
       "driveFileId": "1HeNwWpzsXhJsTgQByqnDr9mCxnNJQB5F",
       "pdfViewUrl": "https://drive.google.com/file/d/1HeNwWpzsXhJsTgQByqnDr9mCxnNJQB5F/view",
       "filename": "GK1_de-giua-ky-1-toan-10-nam-2026-2027-truong-thpt-hung-vuong-dong-nai.pdf",
-      "numPages": 5
+      "numPages": 5,
+      "examCode": "1003",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk1-04.pdf",
+      "origSizeKB": 179,
+      "cleanSizeKB": 130,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-gk1-05",
@@ -35841,11 +35954,46 @@
       "durationMinute": 60,
       "school": "Trường THPT Ngo Gia Tu Dak Lak",
       "pdfPath": "https://drive.google.com/file/d/1GCHEhqCtkmZ72nakQun6BguB9Z3rXX9f/preview",
-      "solutionPage": 6,
+      "solutionPage": 13,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "B",
+          "D",
+          "D",
+          "C",
+          "B",
+          "D",
+          "A",
+          "B",
+          "A",
+          "C",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "-2",
+          "-105"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -35855,7 +36003,20 @@
       "driveFileId": "1GCHEhqCtkmZ72nakQun6BguB9Z3rXX9f",
       "pdfViewUrl": "https://drive.google.com/file/d/1GCHEhqCtkmZ72nakQun6BguB9Z3rXX9f/view",
       "filename": "GK1_de-giua-ky-1-toan-10-nam-2026-2027-truong-thpt-ngo-gia-tu-dak-lak.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "0101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 3,
+        "part3": 2,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 3 Đ/S + 2 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk1-05.pdf",
+      "origSizeKB": 1055,
+      "cleanSizeKB": 567,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-ck1-01",
@@ -35868,34 +36029,40 @@
       "pdfPath": "https://drive.google.com/file/d/132_vTwmFtKTOKPAZNA_hZRbOUuYA6qvk/preview",
       "solutionPage": 7,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "C",
+          "B",
+          "C",
+          "A",
+          "D",
+          "C",
+          "B",
+          "A",
+          "D",
+          "C",
+          "C",
+          "D"
+        ],
         "part2": [
           [
             "Đ",
-            "S",
+            "Đ",
             "S",
             "Đ"
           ],
           [
+            "Đ",
             "S",
-            "S",
-            "S",
-            "S"
-          ],
-          [
-            "S",
-            "S",
-            "S",
-            "S"
-          ],
-          [
-            "S",
-            "S",
-            "S",
-            "S"
+            "Đ",
+            "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "51",
+          "23,2",
+          "7",
+          "-33"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -35905,7 +36072,20 @@
       "driveFileId": "132_vTwmFtKTOKPAZNA_hZRbOUuYA6qvk",
       "pdfViewUrl": "https://drive.google.com/file/d/132_vTwmFtKTOKPAZNA_hZRbOUuYA6qvk/view",
       "filename": "CK1_de-cuoi-hoc-ki-1-toan-10-nam-2026-2027-truong-thpt-hoang-dieu-dong-nai.pdf",
-      "numPages": 11
+      "numPages": 11,
+      "examCode": "4321",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck1-01.pdf",
+      "origSizeKB": 875,
+      "cleanSizeKB": 253,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-ck1-02",
@@ -35968,7 +36148,20 @@
       "driveFileId": "1dTN_SCIvBfgMcpZoms9T43KAeBorvdCx",
       "pdfViewUrl": "https://drive.google.com/file/d/1dTN_SCIvBfgMcpZoms9T43KAeBorvdCx/view",
       "filename": "CK1_de-cuoi-hoc-ky-1-toan-10-nam-2026-2027-truong-thpt-tran-phu-tp-hcm.pdf",
-      "numPages": 13
+      "numPages": 13,
+      "examCode": "1002",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 0,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 4 Đ/S) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck1-02.pdf",
+      "origSizeKB": 564,
+      "cleanSizeKB": 359,
+      "cleanPages": 4
     },
     {
       "id": "pdf-10-ck1-03",
@@ -36007,21 +36200,14 @@
             "S",
             "Đ",
             "Đ"
-          ],
-          [
-            "Đ",
-            "S",
-            "Đ",
-            "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "Đ",
-            "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "25",
+          "-15",
+          "5",
+          "17"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36031,7 +36217,20 @@
       "driveFileId": "1P9ibxlZXVk14q9RYp8ZtVIJ-u21cHMC1",
       "pdfViewUrl": "https://drive.google.com/file/d/1P9ibxlZXVk14q9RYp8ZtVIJ-u21cHMC1/view",
       "filename": "CK1_de-cuoi-ky-1-toan-10-nam-2026-2027-truong-chuyen-le-quy-don-khanh-hoa.pdf",
-      "numPages": 9
+      "numPages": 9,
+      "examCode": "1001",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck1-03.pdf",
+      "origSizeKB": 456,
+      "cleanSizeKB": 310,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-ck1-04",
@@ -36087,7 +36286,20 @@
       "driveFileId": "1gaV-_J4W557c0KtZAi3DbJ1kcJqUdt3F",
       "pdfViewUrl": "https://drive.google.com/file/d/1gaV-_J4W557c0KtZAi3DbJ1kcJqUdt3F/view",
       "filename": "CK1_de-cuoi-ky-1-toan-10-nam-2026-2027-truong-thcs-thpt-duc-tri-tp-hcm.pdf",
-      "numPages": 9
+      "numPages": 9,
+      "examCode": "",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck1-04.pdf",
+      "origSizeKB": 1493,
+      "cleanSizeKB": 1243,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-ck1-05",
@@ -36129,8 +36341,8 @@
           ]
         ],
         "part3": [
-          "177",
-          "1",
+          "-177",
+          "1,56",
           "26",
           "17"
         ]
@@ -36143,7 +36355,20 @@
       "driveFileId": "1IpUA2_Xm-BMdiKUNMQswywchnOW-5Feo",
       "pdfViewUrl": "https://drive.google.com/file/d/1IpUA2_Xm-BMdiKUNMQswywchnOW-5Feo/view",
       "filename": "CK1_de-hoc-ky-1-toan-10-nam-2026-2027-truong-thpt-linh-trung-tp-hcm.pdf",
-      "numPages": 10
+      "numPages": 10,
+      "examCode": "",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck1-05.pdf",
+      "origSizeKB": 1593,
+      "cleanSizeKB": 1375,
+      "cleanPages": 4
     },
     {
       "id": "pdf-10-gk2-01",
@@ -36154,11 +36379,42 @@
       "durationMinute": 60,
       "school": "Trường THPT Kien An Hai Phong",
       "pdfPath": "https://drive.google.com/file/d/1-6CBmIGgRLg9JfACahdw_aGuCLVjVpZA/preview",
-      "solutionPage": 8,
+      "solutionPage": 7,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "C",
+          "D",
+          "D",
+          "B",
+          "B",
+          "B",
+          "C",
+          "C",
+          "C",
+          "D",
+          "A"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "S",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "S"
+          ]
+        ],
+        "part3": [
+          "8",
+          "12",
+          "8",
+          "4"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36168,7 +36424,20 @@
       "driveFileId": "1-6CBmIGgRLg9JfACahdw_aGuCLVjVpZA",
       "pdfViewUrl": "https://drive.google.com/file/d/1-6CBmIGgRLg9JfACahdw_aGuCLVjVpZA/view",
       "filename": "GK2_de-giua-hoc-ki-2-toan-10-nam-2025-2026-truong-thpt-kien-an-hai-phong.pdf",
-      "numPages": 9
+      "numPages": 9,
+      "examCode": "101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk2-01.pdf",
+      "origSizeKB": 1017,
+      "cleanSizeKB": 337,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-gk2-02",
@@ -36179,11 +36448,42 @@
       "durationMinute": 60,
       "school": "Trường Chuyen Nguyen Tat Thanh Quang Ngai",
       "pdfPath": "https://drive.google.com/file/d/1p1g3SGim71EZbIDiYohbou2fQxQxUo75/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "B",
+          "A",
+          "D",
+          "C",
+          "A",
+          "D",
+          "D",
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "1",
+          "-3",
+          "7",
+          "12"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36193,7 +36493,20 @@
       "driveFileId": "1p1g3SGim71EZbIDiYohbou2fQxQxUo75",
       "pdfViewUrl": "https://drive.google.com/file/d/1p1g3SGim71EZbIDiYohbou2fQxQxUo75/view",
       "filename": "GK2_de-giua-ki-2-toan-10-nam-2025-2026-truong-chuyen-nguyen-tat-thanh-quang-ngai.pdf",
-      "numPages": 15
+      "numPages": 15,
+      "examCode": "1001",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk2-02.pdf",
+      "origSizeKB": 1027,
+      "cleanSizeKB": 782,
+      "cleanPages": 4
     },
     {
       "id": "pdf-10-gk2-03",
@@ -36204,11 +36517,42 @@
       "durationMinute": 60,
       "school": "Trường THPT Phan Chau Trinh Da Nang",
       "pdfPath": "https://drive.google.com/file/d/1vf-yGOLbsStRF7jtC4jmiMRzFCSffgzf/preview",
-      "solutionPage": 6,
+      "solutionPage": 7,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "D",
+          "D",
+          "B",
+          "A",
+          "A",
+          "B",
+          "C"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "458",
+          "1,79"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36218,7 +36562,20 @@
       "driveFileId": "1vf-yGOLbsStRF7jtC4jmiMRzFCSffgzf",
       "pdfViewUrl": "https://drive.google.com/file/d/1vf-yGOLbsStRF7jtC4jmiMRzFCSffgzf/view",
       "filename": "GK2_de-giua-ki-2-toan-10-nam-2025-2026-truong-thpt-phan-chau-trinh-da-nang.pdf",
-      "numPages": 10
+      "numPages": 10,
+      "examCode": "101",
+      "maxAutoScore": 6.0,
+      "structure": {
+        "part1": 8,
+        "part2": 3,
+        "part3": 2,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 6.0 điểm trắc nghiệm (8 TN + 3 Đ/S + 2 TLN) và phần tự luận (~4.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk2-03.pdf",
+      "origSizeKB": 592,
+      "cleanSizeKB": 414,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-gk2-04",
@@ -36245,8 +36602,26 @@
           "A",
           "D"
         ],
-        "part2": [],
-        "part3": []
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "209",
+          "357",
+          "485",
+          "1"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36256,7 +36631,20 @@
       "driveFileId": "1XrNiZ1zakYNfpdwGdfrKZzBosnUKEwmX",
       "pdfViewUrl": "https://drive.google.com/file/d/1XrNiZ1zakYNfpdwGdfrKZzBosnUKEwmX/view",
       "filename": "GK2_de-giua-ki-2-toan-10-nam-2025-2026-truong-thpt-tinh-gia-2-thanh-hoa.pdf",
-      "numPages": 12
+      "numPages": 12,
+      "examCode": "132",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-gk2-04.pdf",
+      "origSizeKB": 607,
+      "cleanSizeKB": 381,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-gk2-05",
@@ -36267,11 +36655,56 @@
       "durationMinute": 60,
       "school": "Trường THPT Viet Nam Ba Lan Ha Noi",
       "pdfPath": "https://drive.google.com/file/d/1DuKoUZz5V0cUwJW9sFkMIgGtp1UG1J8K/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "A",
+          "A",
+          "D",
+          "B",
+          "B",
+          "B",
+          "D",
+          "B",
+          "C",
+          "D",
+          "C",
+          "A"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "1",
+          "0",
+          "180",
+          "2",
+          "4",
+          "35"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36281,7 +36714,20 @@
       "driveFileId": "1DuKoUZz5V0cUwJW9sFkMIgGtp1UG1J8K",
       "pdfViewUrl": "https://drive.google.com/file/d/1DuKoUZz5V0cUwJW9sFkMIgGtp1UG1J8K/view",
       "filename": "GK2_de-giua-ki-2-toan-10-nam-2025-2026-truong-thpt-viet-nam-ba-lan-ha-noi.pdf",
-      "numPages": 18
+      "numPages": 18,
+      "examCode": "1354",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-10-gk2-05.pdf",
+      "origSizeKB": 667,
+      "cleanSizeKB": 453,
+      "cleanPages": 4
     },
     {
       "id": "pdf-10-ck2-01",
@@ -36292,11 +36738,48 @@
       "durationMinute": 90,
       "school": "Trường THPT Ngo Gia Tu 1 Dak Lak",
       "pdfPath": "https://drive.google.com/file/d/1W8pkocaNjL1E9lIDCu6BAVyxJz_gQhQf/preview",
-      "solutionPage": 5,
+      "solutionPage": 7,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "C",
+          "D",
+          "B",
+          "A",
+          "A",
+          "C",
+          "D",
+          "A",
+          "C",
+          "A",
+          "C"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "328",
+          "6,4",
+          "0,47",
+          "14"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36306,7 +36789,20 @@
       "driveFileId": "1W8pkocaNjL1E9lIDCu6BAVyxJz_gQhQf",
       "pdfViewUrl": "https://drive.google.com/file/d/1W8pkocaNjL1E9lIDCu6BAVyxJz_gQhQf/view",
       "filename": "CK2_de-cuoi-hoc-ky-2-toan-10-nam-2025-2026-truong-thpt-ngo-gia-tu-1-dak-lak.pdf",
-      "numPages": 8
+      "numPages": 8,
+      "examCode": "101",
+      "maxAutoScore": 8.0,
+      "structure": {
+        "part1": 12,
+        "part2": 3,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 8.0 điểm trắc nghiệm (12 TN + 3 Đ/S + 4 TLN) và phần tự luận (~2.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck2-01.pdf",
+      "origSizeKB": 470,
+      "cleanSizeKB": 214,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-ck2-02",
@@ -36317,11 +36813,42 @@
       "durationMinute": 90,
       "school": "Trường THPT Do Dang Tuyen Da Nang",
       "pdfPath": "https://drive.google.com/file/d/15a-hTRTVxXdfIF0ne0LKBiMNqVDz8OFK/preview",
-      "solutionPage": 6,
+      "solutionPage": 3,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "D",
+          "B",
+          "A",
+          "D",
+          "D",
+          "D",
+          "B",
+          "D",
+          "C",
+          "A",
+          "A"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "10",
+          "900",
+          "1332",
+          "4"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36331,7 +36858,20 @@
       "driveFileId": "15a-hTRTVxXdfIF0ne0LKBiMNqVDz8OFK",
       "pdfViewUrl": "https://drive.google.com/file/d/15a-hTRTVxXdfIF0ne0LKBiMNqVDz8OFK/view",
       "filename": "CK2_de-cuoi-ki-2-toan-10-nam-2025-2026-truong-thpt-do-dang-tuyen-da-nang.pdf",
-      "numPages": 8
+      "numPages": 8,
+      "examCode": "5101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck2-02.pdf",
+      "origSizeKB": 681,
+      "cleanSizeKB": 290,
+      "cleanPages": 2
     },
     {
       "id": "pdf-10-ck2-03",
@@ -36342,11 +36882,42 @@
       "durationMinute": 90,
       "school": "Trường THPT Le Quy Don Quang Tri",
       "pdfPath": "https://drive.google.com/file/d/1pmX79ndbactqHCUUrgyhlUxUFQBX7ZgE/preview",
-      "solutionPage": null,
+      "solutionPage": 4,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "D",
+          "C",
+          "A",
+          "D",
+          "B",
+          "C",
+          "B",
+          "D",
+          "B",
+          "D",
+          "A",
+          "C"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "S",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "24",
+          "44",
+          "24",
+          "90"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36356,7 +36927,20 @@
       "driveFileId": "1pmX79ndbactqHCUUrgyhlUxUFQBX7ZgE",
       "pdfViewUrl": "https://drive.google.com/file/d/1pmX79ndbactqHCUUrgyhlUxUFQBX7ZgE/view",
       "filename": "CK2_de-cuoi-ki-2-toan-10-nam-2025-2026-truong-thpt-le-quy-don-quang-tri.pdf",
-      "numPages": 6
+      "numPages": 6,
+      "examCode": "001",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck2-03.pdf",
+      "origSizeKB": 396,
+      "cleanSizeKB": 314,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-ck2-04",
@@ -36373,7 +36957,7 @@
         "part2": [],
         "part3": []
       },
-      "hasAnswerKey": true,
+      "hasAnswerKey": false,
       "status": "published",
       "isDeleted": false,
       "createdAt": "2026-09-01T08:00:00.000Z",
@@ -36381,7 +36965,20 @@
       "driveFileId": "11DxBvzi1nkD68vMGDezO67Xj4iYYs0lU",
       "pdfViewUrl": "https://drive.google.com/file/d/11DxBvzi1nkD68vMGDezO67Xj4iYYs0lU/view",
       "filename": "CK2_de-hoc-ky-2-toan-10-nam-2025-2026-truong-thpt-duong-xa-ha-noi.pdf",
-      "numPages": 3
+      "numPages": 3,
+      "examCode": "1001",
+      "maxAutoScore": 0.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 2,
+        "hasEssay": true
+      },
+      "note": "Cấu trúc 12 TN + 2 Đ/S + 2 TLN + Tự luận (PDF gốc chưa kèm bảng đáp án — nộp bài để Giáo viên chấm).",
+      "cleanPdfFile": "pdf-10-ck2-04.pdf",
+      "origSizeKB": 415,
+      "cleanSizeKB": 394,
+      "cleanPages": 3
     },
     {
       "id": "pdf-10-ck2-05",
@@ -36392,11 +36989,42 @@
       "durationMinute": 90,
       "school": "Trường THPT Le Trong Tan TP. HCM",
       "pdfPath": "https://drive.google.com/file/d/15qDizeZGRr_ty6s29JFAS5qR2Mz6RRL-/preview",
-      "solutionPage": 5,
+      "solutionPage": 7,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "A",
+          "C",
+          "A",
+          "B",
+          "D",
+          "A",
+          "A",
+          "D",
+          "B",
+          "A",
+          "D",
+          "B"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "80",
+          "24",
+          "16",
+          "1260"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36406,7 +37034,20 @@
       "driveFileId": "15qDizeZGRr_ty6s29JFAS5qR2Mz6RRL-",
       "pdfViewUrl": "https://drive.google.com/file/d/15qDizeZGRr_ty6s29JFAS5qR2Mz6RRL-/view",
       "filename": "CK2_de-hoc-ky-2-toan-10-nam-2025-2026-truong-thpt-le-trong-tan-tp-hcm.pdf",
-      "numPages": 9
+      "numPages": 9,
+      "examCode": "1001",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-10-ck2-05.pdf",
+      "origSizeKB": 496,
+      "cleanSizeKB": 315,
+      "cleanPages": 3
     },
     {
       "id": "pdf-11-gk1-01",
@@ -36419,15 +37060,22 @@
       "pdfPath": "https://drive.google.com/file/d/1yXKRAagnXsGwxrudHqNpP245J9aLGiyu/preview",
       "solutionPage": 4,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "D",
+          "A",
+          "D",
+          "A",
+          "A",
+          "A",
+          "A",
+          "D",
+          "D",
+          "A",
+          "B",
+          "A"
+        ],
         "part2": [
           [
-            "Đ",
-            "Đ",
-            "S",
-            "S"
-          ],
-          [
             "S",
             "S",
             "Đ",
@@ -36438,15 +37086,14 @@
             "Đ",
             "Đ",
             "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "S",
-            "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "0,5",
+          "281",
+          "2190",
+          "3"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36456,7 +37103,20 @@
       "driveFileId": "1yXKRAagnXsGwxrudHqNpP245J9aLGiyu",
       "pdfViewUrl": "https://drive.google.com/file/d/1yXKRAagnXsGwxrudHqNpP245J9aLGiyu/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-11-nam-2026-2027-truong-thpt-hoang-dieu-dong-nai.pdf",
-      "numPages": 7
+      "numPages": 7,
+      "examCode": "2701",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk1-01.pdf",
+      "origSizeKB": 433,
+      "cleanSizeKB": 236,
+      "cleanPages": 3
     },
     {
       "id": "pdf-11-gk1-02",
@@ -36467,11 +37127,42 @@
       "durationMinute": 60,
       "school": "Trường THPT Khuong Dinh Ha Noi",
       "pdfPath": "https://drive.google.com/file/d/1z_opAA_Jg7M0tWddk50h-ZMcYPrnASfp/preview",
-      "solutionPage": 11,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "D",
+          "D",
+          "A",
+          "D",
+          "C",
+          "D",
+          "A",
+          "A",
+          "D",
+          "D",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "20",
+          "101",
+          "640",
+          "270"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36481,7 +37172,20 @@
       "driveFileId": "1z_opAA_Jg7M0tWddk50h-ZMcYPrnASfp",
       "pdfViewUrl": "https://drive.google.com/file/d/1z_opAA_Jg7M0tWddk50h-ZMcYPrnASfp/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-11-nam-2026-2027-truong-thpt-khuong-dinh-ha-noi.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "3102",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk1-02.pdf",
+      "origSizeKB": 2118,
+      "cleanSizeKB": 796,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-gk1-03",
@@ -36513,28 +37217,21 @@
             "Đ",
             "Đ",
             "S",
-            "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "Đ",
-            "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "Đ",
-            "S"
+            "Đ"
           ],
           [
             "S",
-            "Đ",
             "S",
+            "Đ",
             "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "20",
+          "151",
+          "22",
+          "0,5"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36544,7 +37241,20 @@
       "driveFileId": "19vT5p8t2Qe3_O0-VL8aVpyubTSrSzHNB",
       "pdfViewUrl": "https://drive.google.com/file/d/19vT5p8t2Qe3_O0-VL8aVpyubTSrSzHNB/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-11-nam-2026-2027-truong-thpt-ngo-quyen-tp-hcm.pdf",
-      "numPages": 19
+      "numPages": 19,
+      "examCode": "1101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk1-03.pdf",
+      "origSizeKB": 704,
+      "cleanSizeKB": 369,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-gk1-04",
@@ -36555,11 +37265,42 @@
       "durationMinute": 60,
       "school": "Trường THPT Vinh Linh Quang Tri",
       "pdfPath": "https://drive.google.com/file/d/1cRFCeoJMF7QSAh7VBYaQf7VkvYE6bwIj/preview",
-      "solutionPage": 8,
+      "solutionPage": 7,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "A",
+          "D",
+          "C",
+          "A",
+          "B",
+          "B",
+          "D",
+          "D",
+          "D",
+          "D",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "S",
+            "S",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "2,8",
+          "2",
+          "46,8",
+          "5,75"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36569,7 +37310,20 @@
       "driveFileId": "1cRFCeoJMF7QSAh7VBYaQf7VkvYE6bwIj",
       "pdfViewUrl": "https://drive.google.com/file/d/1cRFCeoJMF7QSAh7VBYaQf7VkvYE6bwIj/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-11-nam-2026-2027-truong-thpt-vinh-linh-quang-tri.pdf",
-      "numPages": 10
+      "numPages": 10,
+      "examCode": "001",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk1-04.pdf",
+      "origSizeKB": 462,
+      "cleanSizeKB": 301,
+      "cleanPages": 3
     },
     {
       "id": "pdf-11-gk1-05",
@@ -36582,9 +37336,44 @@
       "pdfPath": "https://drive.google.com/file/d/1G678xryjaGACeqS1gke8REh9oVapb9NM/preview",
       "solutionPage": 13,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "A",
+          "B",
+          "B",
+          "C",
+          "A",
+          "C",
+          "C",
+          "A",
+          "C",
+          "D",
+          "D",
+          "A"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "4",
+          "24,6"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36594,7 +37383,20 @@
       "driveFileId": "1G678xryjaGACeqS1gke8REh9oVapb9NM",
       "pdfViewUrl": "https://drive.google.com/file/d/1G678xryjaGACeqS1gke8REh9oVapb9NM/view",
       "filename": "GK1_de-giua-ky-1-toan-11-nam-2026-2027-truong-thpt-ngo-gia-tu-dak-lak.pdf",
-      "numPages": 19
+      "numPages": 19,
+      "examCode": "1005",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 3,
+        "part3": 2,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 3 Đ/S + 2 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk1-05.pdf",
+      "origSizeKB": 1163,
+      "cleanSizeKB": 230,
+      "cleanPages": 3
     },
     {
       "id": "pdf-11-ck1-01",
@@ -36607,11 +37409,24 @@
       "pdfPath": "https://drive.google.com/file/d/1HPS0P9X0AspytTd-X6hRnaHlZMFIpZc-/preview",
       "solutionPage": 9,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "C",
+          "C",
+          "D",
+          "A",
+          "D",
+          "B",
+          "A",
+          "B",
+          "A",
+          "A",
+          "D",
+          "A"
+        ],
         "part2": [
           [
-            "Đ",
             "S",
+            "Đ",
             "S",
             "Đ"
           ],
@@ -36619,22 +37434,15 @@
             "S",
             "S",
             "S",
-            "S"
-          ],
-          [
-            "S",
-            "S",
-            "S",
-            "S"
-          ],
-          [
-            "S",
-            "S",
-            "S",
-            "S"
+            "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "405",
+          "4",
+          "2",
+          "90"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36644,7 +37452,20 @@
       "driveFileId": "1HPS0P9X0AspytTd-X6hRnaHlZMFIpZc-",
       "pdfViewUrl": "https://drive.google.com/file/d/1HPS0P9X0AspytTd-X6hRnaHlZMFIpZc-/view",
       "filename": "CK1_de-cuoi-hoc-ki-1-toan-11-nam-2026-2027-truong-thpt-hoang-dieu-dong-nai.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "7891",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck1-01.pdf",
+      "origSizeKB": 774,
+      "cleanSizeKB": 235,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-ck1-02",
@@ -36655,11 +37476,42 @@
       "durationMinute": 90,
       "school": "Trường THPT Tran Van Quan TP. HCM",
       "pdfPath": "https://drive.google.com/file/d/1PsM2dgT1VWk5GL3_ti7QpgShpQTHDXQT/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "B",
+          "D",
+          "A",
+          "B",
+          "A",
+          "B",
+          "B",
+          "A",
+          "D",
+          "A",
+          "D"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "6",
+          "63",
+          "1111",
+          "5408"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36669,7 +37521,20 @@
       "driveFileId": "1PsM2dgT1VWk5GL3_ti7QpgShpQTHDXQT",
       "pdfViewUrl": "https://drive.google.com/file/d/1PsM2dgT1VWk5GL3_ti7QpgShpQTHDXQT/view",
       "filename": "CK1_de-cuoi-hoc-ki-1-toan-11-nam-2026-2027-truong-thpt-tran-van-quan-tp-hcm.pdf",
-      "numPages": 11
+      "numPages": 11,
+      "examCode": "1111",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck1-02.pdf",
+      "origSizeKB": 698,
+      "cleanSizeKB": 438,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-ck1-03",
@@ -36682,9 +37547,40 @@
       "pdfPath": "https://drive.google.com/file/d/1hUASFEz8kujbOfNA3YCuwkd8eZ0NTROG/preview",
       "solutionPage": 5,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "D",
+          "B",
+          "B",
+          "C",
+          "A",
+          "D",
+          "D",
+          "B",
+          "D",
+          "D",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "6071",
+          "110",
+          "64",
+          "971"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36694,7 +37590,20 @@
       "driveFileId": "1hUASFEz8kujbOfNA3YCuwkd8eZ0NTROG",
       "pdfViewUrl": "https://drive.google.com/file/d/1hUASFEz8kujbOfNA3YCuwkd8eZ0NTROG/view",
       "filename": "CK1_de-cuoi-hoc-ki-1-toan-11-nam-2026-2027-truong-thpt-xuan-hoa-phu-tho.pdf",
-      "numPages": 8
+      "numPages": 8,
+      "examCode": "0101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck1-03.pdf",
+      "origSizeKB": 930,
+      "cleanSizeKB": 882,
+      "cleanPages": 5
     },
     {
       "id": "pdf-11-ck1-04",
@@ -36757,7 +37666,20 @@
       "driveFileId": "1j2SGC5BvkQJqF6TOmoLGIiXX18MAuj6q",
       "pdfViewUrl": "https://drive.google.com/file/d/1j2SGC5BvkQJqF6TOmoLGIiXX18MAuj6q/view",
       "filename": "CK1_de-cuoi-ki-1-toan-11-nam-2026-2027-truong-thpt-viet-nam-ba-lan-ha-noi.pdf",
-      "numPages": 18
+      "numPages": 18,
+      "examCode": "0103",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 0,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 4 Đ/S) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck1-04.pdf",
+      "origSizeKB": 791,
+      "cleanSizeKB": 488,
+      "cleanPages": 6
     },
     {
       "id": "pdf-11-ck1-05",
@@ -36799,10 +37721,10 @@
           ]
         ],
         "part3": [
-          "0,5",
-          "52,1",
-          "109",
-          "7,06"
+          "0,4",
+          "2,83",
+          "10,9",
+          "54"
         ]
       },
       "hasAnswerKey": true,
@@ -36813,7 +37735,20 @@
       "driveFileId": "1vjCERbijL530k26meyIEEya65o_UgFVB",
       "pdfViewUrl": "https://drive.google.com/file/d/1vjCERbijL530k26meyIEEya65o_UgFVB/view",
       "filename": "CK1_de-cuoi-ky-1-toan-11-nam-2026-2027-truong-thpt-tran-nhan-tong-ha-noi.pdf",
-      "numPages": 10
+      "numPages": 10,
+      "examCode": "201",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck1-05.pdf",
+      "origSizeKB": 317,
+      "cleanSizeKB": 192,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-gk2-01",
@@ -36855,10 +37790,10 @@
           ]
         ],
         "part3": [
-          "1",
-          "1",
-          "3",
-          "0"
+          "1000",
+          "16",
+          "30,4",
+          "0,68"
         ]
       },
       "hasAnswerKey": true,
@@ -36869,7 +37804,20 @@
       "driveFileId": "1EV70k0zeTKof-DPk4Gv9VVxn_yjd-dXr",
       "pdfViewUrl": "https://drive.google.com/file/d/1EV70k0zeTKof-DPk4Gv9VVxn_yjd-dXr/view",
       "filename": "GK2_bo-de-on-tap-giua-ki-2-toan-11-nam-2026-2027-theo-cau-truc-cong-van-7991.pdf",
-      "numPages": 121
+      "numPages": 121,
+      "examCode": "Đề 1",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk2-01.pdf",
+      "origSizeKB": 2457,
+      "cleanSizeKB": 275,
+      "cleanPages": 3
     },
     {
       "id": "pdf-11-gk2-02",
@@ -36880,11 +37828,42 @@
       "durationMinute": 60,
       "school": "Trường THPT Kien An Hai Phong",
       "pdfPath": "https://drive.google.com/file/d/1bQKTsff6AME1tuUp9xR5c25PehRqa8hK/preview",
-      "solutionPage": 11,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "C",
+          "B",
+          "C",
+          "A",
+          "A",
+          "A",
+          "B",
+          "A",
+          "A",
+          "D",
+          "D"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "S"
+          ]
+        ],
+        "part3": [
+          "3,15",
+          "1,41",
+          "43",
+          "1,6"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36894,7 +37873,20 @@
       "driveFileId": "1bQKTsff6AME1tuUp9xR5c25PehRqa8hK",
       "pdfViewUrl": "https://drive.google.com/file/d/1bQKTsff6AME1tuUp9xR5c25PehRqa8hK/view",
       "filename": "GK2_de-giua-hoc-ki-2-toan-11-nam-2025-2026-truong-thpt-kien-an-hai-phong.pdf",
-      "numPages": 13
+      "numPages": 13,
+      "examCode": "111",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk2-02.pdf",
+      "origSizeKB": 515,
+      "cleanSizeKB": 358,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-gk2-03",
@@ -36905,11 +37897,42 @@
       "durationMinute": 60,
       "school": "Trường Chuyen Nguyen Tat Thanh Quang Ngai",
       "pdfPath": "https://drive.google.com/file/d/1eKFmi0ReduHDZ1n9NSI6E8IFjhrsN1_m/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "B",
+          "A",
+          "A",
+          "D",
+          "B",
+          "A",
+          "A",
+          "C",
+          "B",
+          "B",
+          "C"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "30",
+          "6,9",
+          "0,5",
+          "1"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36919,7 +37942,20 @@
       "driveFileId": "1eKFmi0ReduHDZ1n9NSI6E8IFjhrsN1_m",
       "pdfViewUrl": "https://drive.google.com/file/d/1eKFmi0ReduHDZ1n9NSI6E8IFjhrsN1_m/view",
       "filename": "GK2_de-giua-ki-2-toan-11-nam-2025-2026-truong-chuyen-nguyen-tat-thanh-quang-ngai.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "1101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk2-03.pdf",
+      "origSizeKB": 474,
+      "cleanSizeKB": 316,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-gk2-04",
@@ -36946,8 +37982,26 @@
           "D",
           "A"
         ],
-        "part2": [],
-        "part3": []
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ]
+        ],
+        "part3": [
+          "246",
+          "357",
+          "468",
+          "1"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36957,7 +38011,20 @@
       "driveFileId": "12RfRynvfxbCRI6LUSRDgLfELfvwP0lPc",
       "pdfViewUrl": "https://drive.google.com/file/d/12RfRynvfxbCRI6LUSRDgLfELfvwP0lPc/view",
       "filename": "GK2_de-giua-ki-2-toan-11-nam-2025-2026-truong-thpt-tinh-gia-2-thanh-hoa.pdf",
-      "numPages": 16
+      "numPages": 16,
+      "examCode": "123",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-gk2-04.pdf",
+      "origSizeKB": 567,
+      "cleanSizeKB": 417,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-gk2-05",
@@ -36968,11 +38035,56 @@
       "durationMinute": 60,
       "school": "Trường THPT Viet Nam Ba Lan Ha Noi",
       "pdfPath": "https://drive.google.com/file/d/1q1OSaHLN506S0Voj5Pt2Ez9xULLfsq59/preview",
-      "solutionPage": 8,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "D",
+          "C",
+          "A",
+          "A",
+          "C",
+          "D",
+          "C",
+          "A",
+          "A",
+          "A",
+          "D"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "13",
+          "1000",
+          "114",
+          "0,71",
+          "15",
+          "89"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -36982,7 +38094,20 @@
       "driveFileId": "1q1OSaHLN506S0Voj5Pt2Ez9xULLfsq59",
       "pdfViewUrl": "https://drive.google.com/file/d/1q1OSaHLN506S0Voj5Pt2Ez9xULLfsq59/view",
       "filename": "GK2_de-giua-ki-2-toan-11-nam-2025-2026-truong-thpt-viet-nam-ba-lan-ha-noi.pdf",
-      "numPages": 10
+      "numPages": 10,
+      "examCode": "1354",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-11-gk2-05.pdf",
+      "origSizeKB": 443,
+      "cleanSizeKB": 352,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-ck2-01",
@@ -36995,7 +38120,20 @@
       "pdfPath": "https://drive.google.com/file/d/1IRqw6Zx-ly_3mKLczIguZ8lWqJbOetdV/preview",
       "solutionPage": 5,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "C",
+          "B",
+          "A",
+          "B",
+          "B",
+          "A",
+          "A",
+          "A",
+          "D",
+          "C",
+          "C",
+          "B"
+        ],
         "part2": [
           [
             "Đ",
@@ -37008,21 +38146,14 @@
             "Đ",
             "Đ",
             "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "Đ",
-            "S"
-          ],
-          [
-            "Đ",
-            "S",
-            "Đ",
-            "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "10",
+          "146",
+          "88",
+          "43,2"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37032,7 +38163,20 @@
       "driveFileId": "1IRqw6Zx-ly_3mKLczIguZ8lWqJbOetdV",
       "pdfViewUrl": "https://drive.google.com/file/d/1IRqw6Zx-ly_3mKLczIguZ8lWqJbOetdV/view",
       "filename": "CK2_de-cuoi-ki-2-toan-11-nam-2025-2026-truong-thpt-do-dang-tuyen-da-nang.pdf",
-      "numPages": 9
+      "numPages": 9,
+      "examCode": "101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck2-01.pdf",
+      "origSizeKB": 527,
+      "cleanSizeKB": 416,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-ck2-02",
@@ -37043,24 +38187,42 @@
       "durationMinute": 90,
       "school": "Trường THPT Le Quy Don Quang Tri",
       "pdfPath": "https://drive.google.com/file/d/1x5UF-N2wCJ7mP-vWzA0-4018H_wR2nO0/preview",
-      "solutionPage": 4,
+      "solutionPage": 5,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "A",
+          "D",
+          "C",
+          "C",
+          "D",
+          "C",
+          "B",
+          "A",
+          "B",
+          "C",
+          "C",
+          "D"
+        ],
         "part2": [
           [
             "Đ",
-            "Đ",
             "S",
-            "S"
+            "S",
+            "Đ"
           ],
           [
-            "S",
             "Đ",
+            "S",
             "Đ",
             "S"
           ]
         ],
-        "part3": []
+        "part3": [
+          "4",
+          "0,7",
+          "0,5",
+          "0,2"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37070,7 +38232,20 @@
       "driveFileId": "1x5UF-N2wCJ7mP-vWzA0-4018H_wR2nO0",
       "pdfViewUrl": "https://drive.google.com/file/d/1x5UF-N2wCJ7mP-vWzA0-4018H_wR2nO0/view",
       "filename": "CK2_de-cuoi-ki-2-toan-11-nam-2025-2026-truong-thpt-le-quy-don-quang-tri.pdf",
-      "numPages": 7
+      "numPages": 7,
+      "examCode": "101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck2-02.pdf",
+      "origSizeKB": 422,
+      "cleanSizeKB": 328,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-ck2-03",
@@ -37083,9 +38258,44 @@
       "pdfPath": "https://drive.google.com/file/d/1oEpBU3SerAEZPsYfsCIkioio11JdqhMc/preview",
       "solutionPage": 17,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "B",
+          "D",
+          "B",
+          "D",
+          "C",
+          "A",
+          "D",
+          "A",
+          "D",
+          "C",
+          "B"
+        ],
+        "part2": [
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "11",
+          "30"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37095,7 +38305,20 @@
       "driveFileId": "1oEpBU3SerAEZPsYfsCIkioio11JdqhMc",
       "pdfViewUrl": "https://drive.google.com/file/d/1oEpBU3SerAEZPsYfsCIkioio11JdqhMc/view",
       "filename": "CK2_de-cuoi-ky-2-toan-11-nam-2025-2026-truong-thpt-ngo-gia-tu-dak-lak.pdf",
-      "numPages": 22
+      "numPages": 22,
+      "examCode": "1001",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 3,
+        "part3": 2,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 3 Đ/S + 2 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck2-03.pdf",
+      "origSizeKB": 2319,
+      "cleanSizeKB": 473,
+      "cleanPages": 4
     },
     {
       "id": "pdf-11-ck2-04",
@@ -37112,7 +38335,7 @@
         "part2": [],
         "part3": []
       },
-      "hasAnswerKey": true,
+      "hasAnswerKey": false,
       "status": "published",
       "isDeleted": false,
       "createdAt": "2026-09-01T08:00:00.000Z",
@@ -37120,7 +38343,20 @@
       "driveFileId": "1Nl9vOB7c2Nj_yJONbsTQMWZ0d-RMj95L",
       "pdfViewUrl": "https://drive.google.com/file/d/1Nl9vOB7c2Nj_yJONbsTQMWZ0d-RMj95L/view",
       "filename": "CK2_de-hoc-ky-2-toan-11-nam-2025-2026-truong-thpt-duong-xa-ha-noi.pdf",
-      "numPages": 3
+      "numPages": 3,
+      "examCode": "1112",
+      "maxAutoScore": 0.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 2,
+        "hasEssay": true
+      },
+      "note": "Cấu trúc 12 TN + 2 Đ/S + 2 TLN + Tự luận (PDF gốc chưa kèm bảng đáp án — nộp bài để Giáo viên chấm).",
+      "cleanPdfFile": "pdf-11-ck2-04.pdf",
+      "origSizeKB": 515,
+      "cleanSizeKB": 487,
+      "cleanPages": 3
     },
     {
       "id": "pdf-11-ck2-05",
@@ -37131,11 +38367,42 @@
       "durationMinute": 90,
       "school": "Trường THPT Le Trong Tan TP. HCM",
       "pdfPath": "https://drive.google.com/file/d/1GOkjKApaSXUA-m-lF-qevVlY-qtqNPwk/preview",
-      "solutionPage": 5,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "A",
+          "A",
+          "A",
+          "A",
+          "D",
+          "D",
+          "D",
+          "C",
+          "B",
+          "B",
+          "D"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "24",
+          "2015",
+          "0,64",
+          "16"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37145,7 +38412,20 @@
       "driveFileId": "1GOkjKApaSXUA-m-lF-qevVlY-qtqNPwk",
       "pdfViewUrl": "https://drive.google.com/file/d/1GOkjKApaSXUA-m-lF-qevVlY-qtqNPwk/view",
       "filename": "CK2_de-hoc-ky-2-toan-11-nam-2025-2026-truong-thpt-le-trong-tan-tp-hcm.pdf",
-      "numPages": 12
+      "numPages": 12,
+      "examCode": "1101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-11-ck2-05.pdf",
+      "origSizeKB": 537,
+      "cleanSizeKB": 353,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk1-01",
@@ -37158,16 +38438,23 @@
       "pdfPath": "https://drive.google.com/file/d/1f6IcAiT_-6Bfbr4RaPZBXVaAH6sAgF64/preview",
       "solutionPage": 5,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "C",
+          "C",
+          "C",
+          "D",
+          "D",
+          "D",
+          "C",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
         "part2": [
           [
             "Đ",
-            "Đ",
-            "S",
-            "S"
-          ],
-          [
-            "Đ",
             "S",
             "Đ",
             "S"
@@ -37177,15 +38464,14 @@
             "Đ",
             "S",
             "S"
-          ],
-          [
-            "Đ",
-            "Đ",
-            "S",
-            "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "627",
+          "50",
+          "257",
+          "105"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37195,7 +38481,20 @@
       "driveFileId": "1f6IcAiT_-6Bfbr4RaPZBXVaAH6sAgF64",
       "pdfViewUrl": "https://drive.google.com/file/d/1f6IcAiT_-6Bfbr4RaPZBXVaAH6sAgF64/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-12-nam-2026-2027-truong-thpt-hoang-dieu-dong-nai.pdf",
-      "numPages": 8
+      "numPages": 8,
+      "examCode": "2801",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-12-gk1-01.pdf",
+      "origSizeKB": 543,
+      "cleanSizeKB": 322,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk1-02",
@@ -37208,9 +38507,54 @@
       "pdfPath": "https://drive.google.com/file/d/1rlnzfrGafaFn2SBZHjxpDk8RRLLGEklf/preview",
       "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "A",
+          "B",
+          "B",
+          "D",
+          "D",
+          "C",
+          "D",
+          "D",
+          "A",
+          "D",
+          "A",
+          "A"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "1,8",
+          "-8",
+          "2",
+          "3",
+          "12",
+          "-11"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37220,7 +38564,20 @@
       "driveFileId": "1rlnzfrGafaFn2SBZHjxpDk8RRLLGEklf",
       "pdfViewUrl": "https://drive.google.com/file/d/1rlnzfrGafaFn2SBZHjxpDk8RRLLGEklf/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-12-nam-2026-2027-truong-thpt-khuong-dinh-ha-noi.pdf",
-      "numPages": 9
+      "numPages": 9,
+      "examCode": "3101",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-gk1-02.pdf",
+      "origSizeKB": 1344,
+      "cleanSizeKB": 583,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk1-03",
@@ -37231,11 +38588,56 @@
       "durationMinute": 60,
       "school": "Trường THPT Ngo Quyen TP. HCM",
       "pdfPath": "https://drive.google.com/file/d/1S4s9jEjK946zW4f5l2LZ6qv1qYD4gQ4o/preview",
-      "solutionPage": 8,
+      "solutionPage": 17,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "A",
+          "D",
+          "A",
+          "A",
+          "C",
+          "B",
+          "B",
+          "C",
+          "D",
+          "D",
+          "C"
+        ],
+        "part2": [
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "S",
+            "S",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "18",
+          "36",
+          "164",
+          "21",
+          "1,5",
+          "408"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37245,7 +38647,20 @@
       "driveFileId": "1S4s9jEjK946zW4f5l2LZ6qv1qYD4gQ4o",
       "pdfViewUrl": "https://drive.google.com/file/d/1S4s9jEjK946zW4f5l2LZ6qv1qYD4gQ4o/view",
       "filename": "GK1_de-giua-hoc-ki-1-toan-12-nam-2026-2027-truong-thpt-ngo-quyen-tp-hcm.pdf",
-      "numPages": 17
+      "numPages": 17,
+      "examCode": "1201",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-gk1-03.pdf",
+      "origSizeKB": 503,
+      "cleanSizeKB": 276,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk1-04",
@@ -37258,9 +38673,51 @@
       "pdfPath": "https://drive.google.com/file/d/19XeMIQJfXiy6ppOkMVc4Tr6X9P-HKmLD/preview",
       "solutionPage": 5,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "B",
+          "C",
+          "D",
+          "C",
+          "C",
+          "B",
+          "D",
+          "D",
+          "C",
+          "B",
+          "C"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "S",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "S",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "S"
+          ]
+        ],
+        "part3": [
+          "-2",
+          "184",
+          "1,4"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37270,7 +38727,20 @@
       "driveFileId": "19XeMIQJfXiy6ppOkMVc4Tr6X9P-HKmLD",
       "pdfViewUrl": "https://drive.google.com/file/d/19XeMIQJfXiy6ppOkMVc4Tr6X9P-HKmLD/view",
       "filename": "GK1_de-giua-ky-1-toan-12-nam-2026-2027-truong-bac-binh-lam-dong.pdf",
-      "numPages": 5
+      "numPages": 5,
+      "examCode": "408",
+      "maxAutoScore": 8.5,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 3,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 8.5 điểm trắc nghiệm (12 TN + 4 Đ/S + 3 TLN) và phần tự luận (~1.5 điểm).",
+      "cleanPdfFile": "pdf-12-gk1-04.pdf",
+      "origSizeKB": 650,
+      "cleanSizeKB": 458,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk1-05",
@@ -37281,11 +38751,56 @@
       "durationMinute": 60,
       "school": "Trường THPT Ngo Gia Tu Dak Lak",
       "pdfPath": "https://drive.google.com/file/d/1X8E3nc8F8VCTMrCgyRez69UUIeQjTSq6/preview",
-      "solutionPage": null,
+      "solutionPage": 5,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "B",
+          "C",
+          "A",
+          "B",
+          "D",
+          "C",
+          "D",
+          "A",
+          "B",
+          "C",
+          "A",
+          "C"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "1",
+          "8",
+          "1,5",
+          "-0,5",
+          "1,7",
+          "2760"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37295,7 +38810,20 @@
       "driveFileId": "1X8E3nc8F8VCTMrCgyRez69UUIeQjTSq6",
       "pdfViewUrl": "https://drive.google.com/file/d/1X8E3nc8F8VCTMrCgyRez69UUIeQjTSq6/view",
       "filename": "GK1_de-giua-ky-1-toan-12-nam-2026-2027-truong-thpt-ngo-gia-tu-dak-lak.pdf",
-      "numPages": 21
+      "numPages": 21,
+      "examCode": "1201",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-gk1-05.pdf",
+      "origSizeKB": 361,
+      "cleanSizeKB": 251,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-ck1-01",
@@ -37365,7 +38893,20 @@
       "driveFileId": "1IaAzl_4lBMol1LCY_A3c2A2BOpbv0JUL",
       "pdfViewUrl": "https://drive.google.com/file/d/1IaAzl_4lBMol1LCY_A3c2A2BOpbv0JUL/view",
       "filename": "CK1_de-cuoi-hoc-ky-1-toan-12-nam-2026-2027-so-gddt-can-tho.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "1004",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-ck1-01.pdf",
+      "origSizeKB": 692,
+      "cleanSizeKB": 542,
+      "cleanPages": 6
     },
     {
       "id": "pdf-12-ck1-02",
@@ -37392,8 +38933,32 @@
           "D",
           "D"
         ],
-        "part2": [],
-        "part3": []
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "S"
+          ]
+        ],
+        "part3": [
+          "53,8",
+          "7,03",
+          "39,7",
+          "988"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37403,7 +38968,20 @@
       "driveFileId": "1VHd0c7_JGKeNNjuNWZP_QG9LuxdJvD4t",
       "pdfViewUrl": "https://drive.google.com/file/d/1VHd0c7_JGKeNNjuNWZP_QG9LuxdJvD4t/view",
       "filename": "CK1_de-cuoi-hoc-ky-1-toan-12-nam-2026-2027-so-gddt-lam-dong.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "0132",
+      "maxAutoScore": 8.0,
+      "structure": {
+        "part1": 12,
+        "part2": 3,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 8.0 điểm trắc nghiệm (12 TN + 3 Đ/S + 4 TLN) và phần tự luận (~2.0 điểm).",
+      "cleanPdfFile": "pdf-12-ck1-02.pdf",
+      "origSizeKB": 600,
+      "cleanSizeKB": 447,
+      "cleanPages": 5
     },
     {
       "id": "pdf-12-ck1-03",
@@ -37446,7 +39024,7 @@
         ],
         "part3": [
           "0,5",
-          "4",
+          "4,6",
           "10,8",
           "2"
         ]
@@ -37459,7 +39037,20 @@
       "driveFileId": "1h4gqLBjccNECQaZKsdCHWqBz5XmpMxjX",
       "pdfViewUrl": "https://drive.google.com/file/d/1h4gqLBjccNECQaZKsdCHWqBz5XmpMxjX/view",
       "filename": "CK1_de-cuoi-hoc-ky-1-toan-12-nam-2026-2027-so-gddt-tuyen-quang.pdf",
-      "numPages": 12
+      "numPages": 12,
+      "examCode": "1205",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-12-ck1-03.pdf",
+      "origSizeKB": 561,
+      "cleanSizeKB": 439,
+      "cleanPages": 6
     },
     {
       "id": "pdf-12-ck1-04",
@@ -37529,7 +39120,20 @@
       "driveFileId": "1iJd52mI-0FJk4Lzs1OwBcvrY6FcOlGAk",
       "pdfViewUrl": "https://drive.google.com/file/d/1iJd52mI-0FJk4Lzs1OwBcvrY6FcOlGAk/view",
       "filename": "CK1_de-cuoi-hoc-ky-1-toan-12-nam-2026-2027-so-gddt-vinh-long.pdf",
-      "numPages": 16
+      "numPages": 16,
+      "examCode": "1202",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-ck1-04.pdf",
+      "origSizeKB": 552,
+      "cleanSizeKB": 364,
+      "cleanPages": 6
     },
     {
       "id": "pdf-12-ck1-05",
@@ -37599,7 +39203,20 @@
       "driveFileId": "1ZAJro74uIZ576Le5EoH_MRPNmX51xdqw",
       "pdfViewUrl": "https://drive.google.com/file/d/1ZAJro74uIZ576Le5EoH_MRPNmX51xdqw/view",
       "filename": "CK1_de-hoc-ky-1-toan-12-nam-2026-2027-truong-nguyen-binh-khiem-ha-noi.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-ck1-05.pdf",
+      "origSizeKB": 1129,
+      "cleanSizeKB": 780,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk2-01",
@@ -37610,11 +39227,54 @@
       "durationMinute": 60,
       "school": "Trường Chuyen Nguyen Tat Thanh Quang Ngai",
       "pdfPath": "https://drive.google.com/file/d/19Y7cxRfRt_zhnEki46A2TtaJV_bzbNQY/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "D",
+          "A",
+          "C",
+          "A",
+          "C",
+          "C",
+          "C",
+          "C",
+          "A",
+          "B",
+          "C",
+          "A"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "S"
+          ]
+        ],
+        "part3": [
+          "1036",
+          "15,1",
+          "3",
+          "43"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37624,7 +39284,20 @@
       "driveFileId": "19Y7cxRfRt_zhnEki46A2TtaJV_bzbNQY",
       "pdfViewUrl": "https://drive.google.com/file/d/19Y7cxRfRt_zhnEki46A2TtaJV_bzbNQY/view",
       "filename": "GK2_de-giua-ki-2-toan-12-nam-2025-2026-truong-chuyen-nguyen-tat-thanh-quang-ngai.pdf",
-      "numPages": 12
+      "numPages": 12,
+      "examCode": "1201",
+      "maxAutoScore": 9.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 9.0 điểm trắc nghiệm (12 TN + 4 Đ/S + 4 TLN) và phần tự luận (~1.0 điểm).",
+      "cleanPdfFile": "pdf-12-gk2-01.pdf",
+      "origSizeKB": 639,
+      "cleanSizeKB": 471,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk2-02",
@@ -37635,11 +39308,51 @@
       "durationMinute": 60,
       "school": "Trường THPT Phan Chau Trinh Da Nang",
       "pdfPath": "https://drive.google.com/file/d/1l4iydZ4WG6q7XD1o4FlxTABYQI3w5rMm/preview",
-      "solutionPage": null,
+      "solutionPage": 7,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "D",
+          "A",
+          "C",
+          "D",
+          "A",
+          "C",
+          "D",
+          "B",
+          "C"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "64",
+          "8,5",
+          "1,57"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37649,7 +39362,20 @@
       "driveFileId": "1l4iydZ4WG6q7XD1o4FlxTABYQI3w5rMm",
       "pdfViewUrl": "https://drive.google.com/file/d/1l4iydZ4WG6q7XD1o4FlxTABYQI3w5rMm/view",
       "filename": "GK2_de-giua-ki-2-toan-12-nam-2025-2026-truong-thpt-phan-chau-trinh-da-nang.pdf",
-      "numPages": 11
+      "numPages": 11,
+      "examCode": "121",
+      "maxAutoScore": 8.0,
+      "structure": {
+        "part1": 10,
+        "part2": 4,
+        "part3": 3,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 8.0 điểm trắc nghiệm (10 TN + 4 Đ/S + 3 TLN) và phần tự luận (~2.0 điểm).",
+      "cleanPdfFile": "pdf-12-gk2-02.pdf",
+      "origSizeKB": 728,
+      "cleanSizeKB": 404,
+      "cleanPages": 3
     },
     {
       "id": "pdf-12-gk2-03",
@@ -37660,11 +39386,54 @@
       "durationMinute": 60,
       "school": "Trường THPT Tinh Gia 2 Thanh Hoa",
       "pdfPath": "https://drive.google.com/file/d/1O_24SVAHb3PxKCqZ96E7Wk_-0DnYH6gi/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "D",
+          "D",
+          "D",
+          "C",
+          "A",
+          "C",
+          "D",
+          "C",
+          "D",
+          "A",
+          "B",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ]
+        ],
+        "part3": [
+          "595",
+          "8,94",
+          "-4",
+          "4,8"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37674,7 +39443,20 @@
       "driveFileId": "1O_24SVAHb3PxKCqZ96E7Wk_-0DnYH6gi",
       "pdfViewUrl": "https://drive.google.com/file/d/1O_24SVAHb3PxKCqZ96E7Wk_-0DnYH6gi/view",
       "filename": "GK2_de-giua-ki-2-toan-12-nam-2025-2026-truong-thpt-tinh-gia-2-thanh-hoa.pdf",
-      "numPages": 13
+      "numPages": 13,
+      "examCode": "404",
+      "maxAutoScore": 9.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 9.0 điểm trắc nghiệm (12 TN + 4 Đ/S + 4 TLN) và phần tự luận (~1.0 điểm).",
+      "cleanPdfFile": "pdf-12-gk2-03.pdf",
+      "origSizeKB": 776,
+      "cleanSizeKB": 584,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk2-04",
@@ -37685,11 +39467,56 @@
       "durationMinute": 60,
       "school": "Trường THPT Viet Nam Ba Lan Ha Noi",
       "pdfPath": "https://drive.google.com/file/d/1v7K1qakLi179egjmiRANtx3fDGYk62Bn/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "A",
+          "C",
+          "C",
+          "C",
+          "A",
+          "A",
+          "A",
+          "C",
+          "C",
+          "D",
+          "B",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "Đ"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "S",
+            "Đ",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "2,25",
+          "-512",
+          "20",
+          "80",
+          "425",
+          "18"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37699,7 +39526,20 @@
       "driveFileId": "1v7K1qakLi179egjmiRANtx3fDGYk62Bn",
       "pdfViewUrl": "https://drive.google.com/file/d/1v7K1qakLi179egjmiRANtx3fDGYk62Bn/view",
       "filename": "GK2_de-giua-ki-2-toan-12-nam-2025-2026-truong-thpt-viet-nam-ba-lan-ha-noi.pdf",
-      "numPages": 10
+      "numPages": 10,
+      "examCode": "1354",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-gk2-04.pdf",
+      "origSizeKB": 469,
+      "cleanSizeKB": 369,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-gk2-05",
@@ -37712,7 +39552,20 @@
       "pdfPath": "https://drive.google.com/file/d/1n3uIY_SfWAeOEnFDdOqJL-LFnzxC24FM/preview",
       "solutionPage": 7,
       "answerKey": {
-        "part1": [],
+        "part1": [
+          "B",
+          "C",
+          "A",
+          "A",
+          "C",
+          "B",
+          "A",
+          "A",
+          "A",
+          "C",
+          "D",
+          "B"
+        ],
         "part2": [
           [
             "Đ",
@@ -37727,7 +39580,12 @@
             "Đ"
           ]
         ],
-        "part3": []
+        "part3": [
+          "1720",
+          "12",
+          "7",
+          "15,7"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37737,7 +39595,20 @@
       "driveFileId": "1n3uIY_SfWAeOEnFDdOqJL-LFnzxC24FM",
       "pdfViewUrl": "https://drive.google.com/file/d/1n3uIY_SfWAeOEnFDdOqJL-LFnzxC24FM/view",
       "filename": "GK2_de-giua-ky-2-toan-12-nam-2025-2026-truong-thpt-binh-duong-gia-lai.pdf",
-      "numPages": 14
+      "numPages": 14,
+      "examCode": "101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-12-gk2-05.pdf",
+      "origSizeKB": 542,
+      "cleanSizeKB": 330,
+      "cleanPages": 3
     },
     {
       "id": "pdf-12-ck2-01",
@@ -37748,11 +39619,42 @@
       "durationMinute": 90,
       "school": "Trường THPT Do Dang Tuyen Da Nang",
       "pdfPath": "https://drive.google.com/file/d/1TsZlh-7yKqfom-gvhN_1UA0DtRwfBTTH/preview",
-      "solutionPage": null,
+      "solutionPage": 5,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "D",
+          "C",
+          "D",
+          "C",
+          "B",
+          "C",
+          "A",
+          "D",
+          "C",
+          "D",
+          "C",
+          "D"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "S",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "S",
+            "Đ"
+          ]
+        ],
+        "part3": [
+          "6,8",
+          "-14",
+          "41,5",
+          "294"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37762,7 +39664,20 @@
       "driveFileId": "1TsZlh-7yKqfom-gvhN_1UA0DtRwfBTTH",
       "pdfViewUrl": "https://drive.google.com/file/d/1TsZlh-7yKqfom-gvhN_1UA0DtRwfBTTH/view",
       "filename": "CK2_de-cuoi-ki-2-toan-12-nam-2025-2026-truong-thpt-do-dang-tuyen-da-nang.pdf",
-      "numPages": 8
+      "numPages": 8,
+      "examCode": "101",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-12-ck2-01.pdf",
+      "origSizeKB": 401,
+      "cleanSizeKB": 306,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-ck2-02",
@@ -37773,11 +39688,56 @@
       "durationMinute": 90,
       "school": "Trường THPT Le Quy Don Quang Tri",
       "pdfPath": "https://drive.google.com/file/d/1UAQCOTZ2zXl-Vn2chIlcY4Nmd7uhloBr/preview",
-      "solutionPage": null,
+      "solutionPage": 5,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "C",
+          "C",
+          "C",
+          "B",
+          "D",
+          "A",
+          "D",
+          "A",
+          "A",
+          "D",
+          "B",
+          "D"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "Đ",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "6,9",
+          "433",
+          "4,3",
+          "10,3",
+          "124",
+          "-22"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37787,7 +39747,20 @@
       "driveFileId": "1UAQCOTZ2zXl-Vn2chIlcY4Nmd7uhloBr",
       "pdfViewUrl": "https://drive.google.com/file/d/1UAQCOTZ2zXl-Vn2chIlcY4Nmd7uhloBr/view",
       "filename": "CK2_de-cuoi-ki-2-toan-12-nam-2025-2026-truong-thpt-le-quy-don-quang-tri.pdf",
-      "numPages": 5
+      "numPages": 5,
+      "examCode": "0135",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-ck2-02.pdf",
+      "origSizeKB": 548,
+      "cleanSizeKB": 496,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-ck2-03",
@@ -37804,7 +39777,7 @@
         "part2": [],
         "part3": []
       },
-      "hasAnswerKey": true,
+      "hasAnswerKey": false,
       "status": "published",
       "isDeleted": false,
       "createdAt": "2026-09-01T08:00:00.000Z",
@@ -37812,7 +39785,20 @@
       "driveFileId": "16kNPkfjs30ODzaMuxIQfj0UPPlmVhnU4",
       "pdfViewUrl": "https://drive.google.com/file/d/16kNPkfjs30ODzaMuxIQfj0UPPlmVhnU4/view",
       "filename": "CK2_de-hoc-ky-2-toan-12-nam-2025-2026-truong-thpt-duong-xa-ha-noi.pdf",
-      "numPages": 5
+      "numPages": 5,
+      "examCode": "1201",
+      "maxAutoScore": 0.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Cấu trúc 12 TN + 4 Đ/S + 6 TLN (PDF gốc chưa kèm bảng đáp án — nộp bài để Giáo viên chấm).",
+      "cleanPdfFile": "pdf-12-ck2-03.pdf",
+      "origSizeKB": 589,
+      "cleanSizeKB": 564,
+      "cleanPages": 5
     },
     {
       "id": "pdf-12-ck2-04",
@@ -37823,11 +39809,56 @@
       "durationMinute": 90,
       "school": "Trường THPT Le Trong Tan TP. HCM",
       "pdfPath": "https://drive.google.com/file/d/1vYV0e6COYc_YLXmpOTvZmZ81ld0gdO7V/preview",
-      "solutionPage": null,
+      "solutionPage": 9,
       "answerKey": {
-        "part1": [],
-        "part2": [],
-        "part3": []
+        "part1": [
+          "D",
+          "B",
+          "D",
+          "C",
+          "B",
+          "B",
+          "A",
+          "A",
+          "C",
+          "A",
+          "B",
+          "B"
+        ],
+        "part2": [
+          [
+            "Đ",
+            "Đ",
+            "Đ",
+            "S"
+          ],
+          [
+            "S",
+            "Đ",
+            "Đ",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "S",
+            "Đ"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ]
+        ],
+        "part3": [
+          "-12",
+          "5",
+          "2",
+          "48",
+          "-4",
+          "23"
+        ]
       },
       "hasAnswerKey": true,
       "status": "published",
@@ -37837,7 +39868,20 @@
       "driveFileId": "1vYV0e6COYc_YLXmpOTvZmZ81ld0gdO7V",
       "pdfViewUrl": "https://drive.google.com/file/d/1vYV0e6COYc_YLXmpOTvZmZ81ld0gdO7V/view",
       "filename": "CK2_de-hoc-ky-2-toan-12-nam-2025-2026-truong-thpt-le-trong-tan-tp-hcm.pdf",
-      "numPages": 10
+      "numPages": 10,
+      "examCode": "1201",
+      "maxAutoScore": 10.0,
+      "structure": {
+        "part1": 12,
+        "part2": 4,
+        "part3": 6,
+        "hasEssay": false
+      },
+      "note": "Đề chuẩn cấu trúc THPT 2025: 100% trắc nghiệm (12 TN + 4 Đ/S + 6 TLN = 10.0 điểm tự động).",
+      "cleanPdfFile": "pdf-12-ck2-04.pdf",
+      "origSizeKB": 507,
+      "cleanSizeKB": 354,
+      "cleanPages": 4
     },
     {
       "id": "pdf-12-ck2-05",
@@ -37864,12 +39908,25 @@
           "B",
           "D"
         ],
-        "part2": [],
+        "part2": [
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ],
+          [
+            "Đ",
+            "S",
+            "Đ",
+            "S"
+          ]
+        ],
         "part3": [
           "24",
-          "10",
+          "10,7",
           "22",
-          "51"
+          "51,7"
         ]
       },
       "hasAnswerKey": true,
@@ -37880,7 +39937,20 @@
       "driveFileId": "1WPRfFTXBmvSDpDA3AXsPIkVDvpMPUar5",
       "pdfViewUrl": "https://drive.google.com/file/d/1WPRfFTXBmvSDpDA3AXsPIkVDvpMPUar5/view",
       "filename": "CK2_de-tham-khao-cuoi-hoc-ky-2-toan-12-nam-2026-2027-so-gddt-ha-tinh.pdf",
-      "numPages": 9
+      "numPages": 9,
+      "examCode": "1244",
+      "maxAutoScore": 7.0,
+      "structure": {
+        "part1": 12,
+        "part2": 2,
+        "part3": 4,
+        "hasEssay": true
+      },
+      "note": "Đề gồm 7.0 điểm trắc nghiệm (12 TN + 2 Đ/S + 4 TLN) và phần tự luận (~3.0 điểm).",
+      "cleanPdfFile": "pdf-12-ck2-05.pdf",
+      "origSizeKB": 821,
+      "cleanSizeKB": 596,
+      "cleanPages": 5
     }
   ]
 }
