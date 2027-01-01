@@ -1152,6 +1152,10 @@ button {
   gap: var(--space-4);
 }
 
+.w-full {
+  width: 100%;
+}
+
 .mt-2 {
   margin-top: var(--space-2);
 }
@@ -1292,6 +1296,24 @@ button {
 .list-row--stack {
   flex-direction: column;
   align-items: flex-start;
+}
+
+.topic-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.topic-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.topic-row-head .list-row-actions {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .toolbar-group--search {
@@ -2684,3 +2706,308 @@ body.modal-open .toast-container {
 
 
 
+
+
+/* ===== Teacher Workspace Upgrade (PDF Lesson, PDF Exam 2025, Bulk Q, Matrix) ===== */
+.sidebar-divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 10px 0;
+}
+
+.modal--xl {
+  max-width: 1180px;
+  width: min(1180px, 96vw);
+}
+
+.teacher-pdf-dropzone {
+  border: 2px dashed #93c5fd;
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.teacher-pdf-dropzone:hover,
+.teacher-pdf-dropzone.is-dragover {
+  border-color: var(--color-primary);
+  background: #eff6ff;
+}
+.teacher-pdf-dropzone--compact {
+  padding: 10px 12px;
+}
+.teacher-pdf-dropzone__title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+.teacher-pdf-dropzone__sub {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  margin-top: 4px;
+}
+.teacher-pdf-status {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1e40af;
+  text-align: left;
+}
+.teacher-pdf-status.is-success {
+  background: #dcfce7;
+  color: #14532d;
+}
+.teacher-pdf-status.is-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+.teacher-pdf-status.is-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.matrix-picker-box {
+  border: 1px solid var(--color-border);
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+.matrix-counts-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+.exam-q-picker-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+.exam-q-pick-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+.exam-q-pick-item:hover {
+  background: #f8fafc;
+  border-color: var(--color-border);
+}
+.exam-q-pick-item.is-selected {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.pdf-builder-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+  align-items: start;
+}
+.pdf-builder-frame {
+  width: 100%;
+  height: 540px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+}
+.pdf-preview-empty {
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+.pdf-builder-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.pdf-count-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.preset-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.chip-btn {
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: #eff6ff;
+}
+.pdf-score-summary {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pdf-builder-answer-grid {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: #ffffff;
+}
+.tpdf-part-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin: 10px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-border);
+}
+.tpdf-part-title:first-child { margin-top: 0; }
+.tpdf-mcq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.tpdf-mcq-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+.tpdf-mcq-row.is-filled {
+  background: #f0f9ff;
+  border-color: #93c5fd;
+}
+.tpdf-key-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  min-width: 26px;
+  height: 24px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.tpdf-key-btn.is-selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+.tpdf-key-btn.is-d {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+.tpdf-key-btn.is-s {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+.tpdf-tf-card {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+}
+.tpdf-tf-subs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+.tpdf-tf-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #f8fafc;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+.tpdf-short-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.bulk-preview-box {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bulk-preview-item {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+.bulk-preview-err {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 960px) {
+  .pdf-builder-split,
+  .pdf-builder-meta-grid,
+  .matrix-counts-row {
+    grid-template-columns: 1fr;
+  }
+  .tpdf-mcq-grid,
+  .tpdf-short-grid {
+    grid-template-columns: 1fr;
+  }
+  .pdf-builder-frame {
+    height: 360px;
+  }
+}

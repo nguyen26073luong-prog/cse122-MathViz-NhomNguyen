@@ -425,8 +425,8 @@
 
           return `
             <article class="list-row list-row--stack">
-              <div class="flex items-center justify-between flex-wrap gap-2 w-full">
-                <div>
+              <div class="topic-row-head">
+                <div class="topic-row-main">
                   <div class="list-row-title">${escapeHtml(t.title)}</div>
                   <div class="list-row-meta">${escapeHtml(gradeLabel)} • ${escapeHtml(topicBranch)} — ${escapeHtml(t.description || "")}</div>
                 </div>
@@ -1144,6 +1144,7 @@
       if (!pdfAnswerSheet) return;
       let html = "";
 
+      const part1Pts = Number(currentPdfExam?.customPart1Score || 0.25);
       if (meta.p1Count > 0) {
         const tnHtml = Array.from({ length: meta.p1Count }, (_, i) => `
           <div class="list-row pdf-ans-row" id="pdf-p1-row-${i}">
@@ -1159,7 +1160,7 @@
             </div>
           </div>
         `).join("");
-        html += `<div class="pdf-sheet-section"><div class="pdf-sheet-part-title">Phần I — Trắc nghiệm nhiều lựa chọn (${meta.p1Count} câu × 0,25đ)</div>${tnHtml}</div>`;
+        html += `<div class="pdf-sheet-section"><div class="pdf-sheet-part-title">Phần I — Trắc nghiệm nhiều lựa chọn (${meta.p1Count} câu × ${String(part1Pts).replace(".", ",")}đ)</div>${tnHtml}</div>`;
       }
 
       if (meta.p2Count > 0) {
@@ -1228,20 +1229,27 @@
     const updateMockPdfViewer = async () => {
       if (!currentPdfExam) return;
       const meta = getPdfExamMeta(currentPdfExam);
-      const pdfUrl = currentPdfExam.pdfPath || currentPdfExam.pdfUrl || "";
-      currentPdfAvailable = pdfUrl ? await checkPdfAvailable(pdfUrl) : false;
+      const rawPdfUrl = currentPdfExam.pdfPath || currentPdfExam.pdfUrl || "";
+      let pdfUrl = rawPdfUrl;
+      let isIdbBlob = false;
+      if (rawPdfUrl.startsWith("idb://") && window.MathVizPdfTools) {
+        pdfUrl = await window.MathVizPdfTools.resolvePdfUrl(rawPdfUrl);
+        isIdbBlob = Boolean(pdfUrl);
+      }
+      currentPdfAvailable = isIdbBlob ? true : (pdfUrl ? await checkPdfAvailable(pdfUrl) : false);
 
       if (currentPdfAvailable && mockPdfFrame) {
         const isDrive = isDrivePreviewUrl(pdfUrl);
-        mockPdfFrame.src = isDrive ? pdfUrl : encodeURI(pdfUrl);
+        mockPdfFrame.src = isIdbBlob ? pdfUrl : (isDrive ? pdfUrl : encodeURI(pdfUrl));
         mockPdfFrame.classList.remove("is-hidden");
         mockPdfFallback?.classList.add("is-hidden");
         if (mockPdfNotice) {
-          const viewHref = currentPdfExam.pdfViewUrl || (isDrive ? toDriveViewUrl(pdfUrl) : encodeURI(pdfUrl));
+          const viewHref = isIdbBlob ? pdfUrl : (currentPdfExam.pdfViewUrl || (isDrive ? toDriveViewUrl(pdfUrl) : encodeURI(pdfUrl)));
           const codeHint = currentPdfExam.examCode ? ` (Mã đề ${escapeHtml(currentPdfExam.examCode)})` : "";
+          const openLabel = isIdbBlob ? "Mở PDF toàn màn hình ↗" : "Mở toàn màn hình trên Drive ↗";
           mockPdfNotice.innerHTML =
             `Đang xem đề: <strong>${escapeHtml(currentPdfExam.title)}</strong>${codeHint} • ` +
-            `<a href="${escapeHtml(viewHref)}" target="_blank" rel="noopener" class="text-primary">Mở toàn màn hình trên Drive ↗</a>`;
+            `<a href="${escapeHtml(viewHref)}" target="_blank" rel="noopener" class="text-primary">${openLabel}</a>`;
         }
       } else {
         if (mockPdfFrame) {
@@ -1356,18 +1364,19 @@
       let maxPoints = 0;
       const answerDetails = [];
 
-      // Phần I: 0.25đ / câu
+      // Phần I: chuẩn 0.25đ hoặc customPart1Score (cho đề TN thuần 20/40/50 câu)
+      const p1Step = Number(currentPdfExam?.customPart1Score || 0.25);
       for (let i = 0; i < p1Count; i++) {
         const sel = pdfAnswerSheet?.querySelector(`input[name="pdf_tn_${i + 1}"]:checked`)?.value || "";
         const expected = p1Key[i] || "";
         const row = document.getElementById(`pdf-p1-row-${i}`);
         const keyTag = document.getElementById(`pdf-p1-key-${i}`);
         if (expected) {
-          maxPoints += 0.25;
+          maxPoints += p1Step;
           const ok = sel === expected;
           if (ok) {
             p1Correct += 1;
-            p1Score += 0.25;
+            p1Score += p1Step;
           }
           const keyLbl = document.getElementById(`pdf-p1-lbl-${i}-${expected}`);
           if (keyLbl) keyLbl.classList.add("pdf-ans-key-opt");
@@ -1375,7 +1384,7 @@
           if (keyTag) {
             keyTag.classList.remove("is-hidden");
             keyTag.className = `pdf-ans-key-tag ${ok ? "pdf-ans-key-tag--ok" : "pdf-ans-key-tag--err"}`;
-            keyTag.textContent = ok ? "✓ +0,25đ" : `ĐA: ${expected}`;
+            keyTag.textContent = ok ? `✓ +${String(p1Step).replace(".", ",")}đ` : `ĐA: ${expected}`;
           }
           answerDetails.push({
             part: "I",
@@ -1968,8 +1977,17 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
 
+    const urlParamsInit = new URLSearchParams(window.location.search);
+    const forcedLessonParam = urlParamsInit.get("lessonId");
+    let forcedLessonObj = forcedLessonParam
+      ? dbLessons.find((l) => String(l.id) === String(forcedLessonParam)) || null
+      : null;
+
     const findMatchedLesson = (tool) => {
       if (!tool) return null;
+      if (forcedLessonObj && (!forcedLessonObj.vizType || forcedLessonObj.vizType === tool.id)) {
+        return forcedLessonObj;
+      }
       const exactViz = dbLessons.find(
         (l) => l.vizType === tool.id || l.vizId === tool.id
       );
@@ -2301,19 +2319,34 @@
     };
 
     const updatePdfPanel = async (matchedLesson, tool) => {
-      const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
+      const gradeNum = Number(String(matchedLesson?.grade || tool.grade || "12").replace(/\D/g, "") || 12);
       const targetLid = matchedLesson ? String(matchedLesson.id) : String(tool.lessonId || tool.id);
-      const gradeMap = await loadSgkGradeData(gradeNum);
-      currentSgkLesson = gradeMap[targetLid] || null;
+      if (matchedLesson && matchedLesson.sgkData) {
+        currentSgkLesson = matchedLesson.sgkData;
+      } else {
+        const gradeMap = await loadSgkGradeData(gradeNum);
+        currentSgkLesson = gradeMap[targetLid] || null;
+      }
       if (lessonSgkPageBadge) {
         if (currentSgkLesson?.sgkPages) {
-          lessonSgkPageBadge.textContent = `SGK KNTT (${currentSgkLesson.volume}): ${currentSgkLesson.sgkPages}`;
+          lessonSgkPageBadge.textContent = `${currentSgkLesson.volume || "SGK KNTT"}: ${currentSgkLesson.sgkPages}`;
           lessonSgkPageBadge.classList.remove("is-hidden");
         } else {
           lessonSgkPageBadge.classList.add("is-hidden");
         }
       }
       renderSgkJsonContent(currentSgkLesson, "");
+      if (matchedLesson && matchedLesson.pdfIdbKey && sgkJsonContainer && window.MathVizPdfTools) {
+        const pdfBar = document.createElement("div");
+        pdfBar.className = "mb-3 flex flex-wrap gap-2 items-center";
+        pdfBar.innerHTML = `<button type="button" class="btn btn-outline btn-sm" id="btnOpenTeacherLessonPdf">📄 Mở file PDF giáo án gốc</button>`;
+        sgkJsonContainer.prepend(pdfBar);
+        pdfBar.querySelector("#btnOpenTeacherLessonPdf")?.addEventListener("click", async () => {
+          const url = await window.MathVizPdfTools.resolvePdfUrl(matchedLesson.pdfIdbKey);
+          if (url) window.open(url, "_blank", "noopener");
+          else showToast("File PDF gốc không còn trong bộ nhớ trình duyệt này.", "warning");
+        });
+      }
     };
 
     sgkJsonContainer?.addEventListener("click", (e) => {
@@ -2379,14 +2412,16 @@
       if (lessonBody) {
         if (exactTitleMatch && (matched.summary || matched.content)) {
           const summaryHtml = matched.summary
-            ? `<p class="m-0"><strong>Trọng tâm:</strong> ${escLab(matched.summary)}</p>`
+            ? `<p class="m-0"><strong>Trọng tâm:</strong> ${formatSgkInline(matched.summary)}</p>`
             : "";
-          lessonBody.innerHTML = summaryHtml + `<p class="m-0">${escLab(matched.content || "")}</p>`;
+          const formattedBody = formatSgkInline(matched.content || "").replace(/\n/g, "<br>");
+          lessonBody.innerHTML = summaryHtml + `<p class="m-0">${formattedBody}</p>`;
         } else {
           lessonBody.innerHTML =
             `<p class="m-0"><strong>Trọng tâm (${escLab(tool.grade)} • ${escLab(tool.chapter)}):</strong> ${escLab(tool.title)}.</p>` +
             `<p class="m-0">${escLab(tool.hint || "Kéo các thanh trượt ở khung trực quan hóa để quan sát sự biến thiên và kết quả phân tích tự động.")}</p>`;
         }
+        renderKatexMath(lessonBody);
       }
       if (tipTexts.length > 0) {
         if (exactTitleMatch && (matched.traps || matched.tip)) {
@@ -2546,7 +2581,9 @@
     const params = new URLSearchParams(window.location.search);
     const paramId = params.get("id") || params.get("vizId");
     const paramTopicId = params.get("topicId");
-    if (paramId && window.MathVizLab.getById(paramId)) {
+    if (forcedLessonObj && forcedLessonObj.vizType && window.MathVizLab.getById(forcedLessonObj.vizType)) {
+      currentToolId = window.MathVizLab.getById(forcedLessonObj.vizType).id;
+    } else if (paramId && window.MathVizLab.getById(paramId)) {
       currentToolId = window.MathVizLab.getById(paramId).id;
     } else if (paramTopicId) {
       const byTopic = allTools.find((t) => String(t.topicId) === String(paramTopicId));
