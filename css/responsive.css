@@ -452,3 +452,46 @@
     padding: 10px 14px;
   }
 }
+
+
+@media (max-width: 767px) {
+  .main-content,
+  .list-panel,
+  .card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .page-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .card-header {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .card-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-bar .form-control,
+  .filter-bar .form-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+}

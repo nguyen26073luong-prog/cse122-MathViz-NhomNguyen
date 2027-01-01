@@ -45,6 +45,8 @@
             >Quản lý đề &amp; chấm</a
           >
           <a class="sidebar-link" href="./class-stats.html">Thống kê lớp</a>
+          <hr class="sidebar-divider" />
+          <a class="sidebar-link" href="./topics.html">👁️ Giao diện Học sinh</a>
         </nav>
       </aside>
 
@@ -53,23 +55,37 @@
           <h1 id="page-heading" class="page-title">
             Quản lý Đề thi &amp; Nhận xét bài làm
           </h1>
-          <button
-            type="button"
-            class="btn btn-primary"
-            data-open-exam-modal
-            aria-controls="exam-create-modal"
-          >
-            + Tạo đề mới
-          </button>
+          <div class="page-header-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-open-pdf-exam-modal
+              aria-controls="pdf-exam-modal"
+            >
+              📄 + Nhập đề PDF &amp; Đáp án
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-open-exam-modal
+              aria-controls="exam-create-modal"
+            >
+              + Tạo đề luyện mới
+            </button>
+          </div>
         </header>
 
-        <section class="kpi-grid" aria-label="Thống kê đề thi và bài nộp">
+        <section class="kpi-grid kpi-grid--4" aria-label="Thống kê đề thi và bài nộp">
           <article class="kpi-card">
             <span id="kpi-exam-open" class="kpi-value kpi-value--success">0</span>
-            <span class="kpi-label">Đề đang mở</span>
+            <span class="kpi-label">Đề luyện đang mở</span>
           </article>
           <article class="kpi-card">
-            <span id="kpi-exam-attempts" class="kpi-value kpi-value--primary">0</span>
+            <span id="kpi-pdf-exam-count" class="kpi-value kpi-value--primary">0</span>
+            <span class="kpi-label">Đề thi thử PDF 2025</span>
+          </article>
+          <article class="kpi-card">
+            <span id="kpi-exam-attempts" class="kpi-value">0</span>
             <span class="kpi-label">Bài học sinh nộp</span>
           </article>
           <article class="kpi-card">
@@ -107,11 +123,56 @@
           <div id="exam-pagination" class="pagination-bar is-hidden"></div>
         </section>
 
+        <section class="list-panel" aria-labelledby="pdf-exam-list-heading">
+          <div class="card-header">
+            <h2 id="pdf-exam-list-heading" class="card-title">Kho đề thi thử PDF chuẩn 2025 (liên thông trang Thi thử)</h2>
+            <span id="pdf-exam-count-badge" class="badge badge-primary">0 đề PDF</span>
+          </div>
+          <div class="filter-bar" role="search" aria-label="Lọc đề PDF">
+            <input
+              type="search"
+              id="pdf-exam-filter-search"
+              class="form-control"
+              placeholder="Tìm tên đề PDF, trường, mã đề..."
+            />
+            <select id="pdf-exam-filter-grade" class="form-select" aria-label="Lọc khối đề PDF">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
+            <select id="pdf-exam-filter-key" class="form-select" aria-label="Lọc tình trạng đáp án">
+              <option value="all">Tất cả tình trạng đáp án</option>
+              <option value="has_key">Đã có đáp án tự chấm</option>
+              <option value="missing_key">Thiếu đáp án (cần GV điền)</option>
+            </select>
+          </div>
+          <div id="pdf-exam-list-rows" class="list-rows"></div>
+          <div id="pdf-exam-pagination" class="pagination-bar is-hidden"></div>
+        </section>
+
         <section class="list-panel" aria-labelledby="attempt-list-heading">
           <div class="card-header">
             <h2 id="attempt-list-heading" class="card-title">
               Danh sách bài nộp &amp; Đánh giá mức độ hiểu bài
             </h2>
+            <span id="attempt-count-badge" class="badge badge-secondary">0 bài nộp</span>
+          </div>
+          <div class="filter-bar" role="search" aria-label="Lọc bài nộp học sinh">
+            <input
+              type="search"
+              id="attempt-search-input"
+              class="form-control"
+              placeholder="Tìm tên học sinh, tên đề..."
+            />
+            <select id="attempt-status-filter" class="form-select" aria-label="Lọc trạng thái chấm">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pending">Chờ nhận xét / chấm</option>
+              <option value="graded">Đã nhận xét</option>
+            </select>
+            <select id="attempt-class-filter" class="form-select" aria-label="Lọc theo lớp học">
+              <option value="all">Tất cả các lớp</option>
+            </select>
             <select id="attempt-mastery-filter" class="form-select" aria-label="Lọc theo mức độ hiểu bài">
               <option value="all">Tất cả mức độ hiểu bài</option>
               <option value="chua_hieu">Chưa hiểu bài (&lt; 5.0)</option>
@@ -121,6 +182,7 @@
             </select>
           </div>
           <div id="attempt-list-rows" class="list-rows"></div>
+          <div id="attempt-pagination" class="pagination-bar is-hidden"></div>
         </section>
 
         <section
@@ -161,9 +223,9 @@
       aria-modal="true"
       aria-labelledby="exam-form-heading"
     >
-      <div class="modal">
+      <div class="modal modal--wide">
         <div class="card-header">
-          <h2 id="exam-form-heading" class="card-title">Tạo đề thi mới</h2>
+          <h2 id="exam-form-heading" class="card-title">Tạo đề luyện mới (Ma trận &amp; Chọn câu hỏi)</h2>
           <button type="button" class="btn btn-outline btn-sm" data-modal-close>Đóng</button>
         </div>
 
@@ -186,7 +248,16 @@
               <select id="exam-topic" class="form-select"></select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="exam-duration">Thời gian làm bài (phút — nhập 0 nếu không giới hạn)</label>
+              <label class="form-label" for="exam-lesson">Gắn với bài học cụ thể (tùy chọn)</label>
+              <select id="exam-lesson" class="form-select">
+                <option value="">-- Không gắn riêng bài học --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="exam-duration">Thời gian làm bài (phút — 0 = không giới hạn)</label>
               <input
                 type="number"
                 id="exam-duration"
@@ -196,21 +267,171 @@
                 required
               />
             </div>
+            <div class="form-group">
+              <label class="form-label" for="exam-status">Trạng thái phát hành</label>
+              <select id="exam-status" class="form-select">
+                <option value="published">Đang mở (Xuất bản)</option>
+                <option value="draft">Bản nháp</option>
+              </select>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="exam-status">Trạng thái phát hành</label>
-            <select id="exam-status" class="form-select">
-              <option value="published">Đang mở (Xuất bản)</option>
-              <option value="draft">Bản nháp</option>
-            </select>
+          <div class="matrix-picker-box">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <strong>Ma trận rút câu hỏi ngẫu nhiên &amp; Chọn câu trực tiếp</strong>
+              <span id="exam-q-picker-count" class="badge badge-primary">Đã chọn: 0 câu</span>
+            </div>
+            <div class="matrix-counts-row">
+              <div class="form-group">
+                <label class="form-label" for="exam-cnt-nb">Nhận biết</label>
+                <input type="number" id="exam-cnt-nb" class="form-control" min="0" max="50" value="5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exam-cnt-th">Thông hiểu</label>
+                <input type="number" id="exam-cnt-th" class="form-control" min="0" max="50" value="5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exam-cnt-vd">Vận dụng</label>
+                <input type="number" id="exam-cnt-vd" class="form-control" min="0" max="50" value="5" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end">
+                <button type="button" id="btn-generate-exam-matrix" class="btn btn-secondary btn-sm">
+                  🎲 Rút ngẫu nhiên
+                </button>
+              </div>
+            </div>
+            <input
+              type="search"
+              id="exam-q-picker-search"
+              class="form-control mt-2"
+              placeholder="Lọc nhanh câu hỏi trong chuyên đề để tick thêm/bớt..."
+            />
+            <div id="exam-q-picker-list" class="exam-q-picker-list mt-2"></div>
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <button type="submit" class="btn btn-primary">Lưu đề thi</button>
+            <button type="submit" class="btn btn-primary">Lưu đề luyện</button>
             <button type="button" class="btn btn-outline" data-modal-close>Hủy</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <div
+      class="modal-backdrop"
+      id="pdf-exam-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pdf-exam-modal-heading"
+    >
+      <div class="modal modal--xl">
+        <div class="card-header">
+          <h2 id="pdf-exam-modal-heading" class="card-title">Nhập đề thi PDF &amp; Cấu hình đáp án chuẩn 2025</h2>
+          <button type="button" class="btn btn-outline btn-sm" data-modal-close>Đóng</button>
+        </div>
+
+        <input type="hidden" id="t-pdf-exam-id" />
+
+        <div class="pdf-builder-split">
+          <div class="pdf-builder-left">
+            <div class="teacher-pdf-dropzone teacher-pdf-dropzone--compact" id="t-pdf-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file PDF đề thi">
+              <input type="file" id="t-pdf-input" accept="application/pdf,.pdf" class="is-hidden" />
+              <div class="teacher-pdf-dropzone__title">📎 Kéo thả file đề <code>.pdf</code> hoặc <strong>bấm chọn từ máy</strong></div>
+              <span id="t-pdf-file-badge" class="badge badge-neutral is-hidden"></span>
+            </div>
+            <div class="form-group mt-2">
+              <label class="form-label" for="t-pdf-url">Hoặc dán link PDF (Google Drive preview / URL)</label>
+              <input type="url" id="t-pdf-url" class="form-control" placeholder="https://drive.google.com/file/d/.../preview" />
+            </div>
+            <div id="t-pdf-preview-empty" class="pdf-preview-empty mt-2">
+              Chưa có file PDF nào được nạp. Hãy chọn file <code>.pdf</code> từ máy hoặc dán link để xem đề trực tiếp khi nhập đáp án.
+            </div>
+            <iframe id="t-pdf-preview-frame" title="Xem trực tiếp đề PDF" class="pdf-builder-frame mt-2 is-hidden"></iframe>
+          </div>
+
+          <div class="pdf-builder-right">
+            <div class="form-group">
+              <label class="form-label" for="t-pdf-title">Tên đề thi PDF</label>
+              <input type="text" id="t-pdf-title" class="form-control" placeholder="VD: Đề kiểm tra HK2 Toán 12 — THPT ..." required />
+            </div>
+            <div class="pdf-builder-meta-grid">
+              <div class="form-group">
+                <label class="form-label" for="t-pdf-grade">Khối</label>
+                <select id="t-pdf-grade" class="form-select">
+                  <option value="10">Lớp 10</option>
+                  <option value="11">Lớp 11</option>
+                  <option value="12" selected>Lớp 12</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="t-pdf-term">Kỳ thi</label>
+                <select id="t-pdf-term" class="form-select">
+                  <option value="Giữa kỳ 1">Giữa kỳ 1</option>
+                  <option value="Cuối kỳ 1">Cuối kỳ 1</option>
+                  <option value="Giữa kỳ 2">Giữa kỳ 2</option>
+                  <option value="Cuối kỳ 2" selected>Cuối kỳ 2</option>
+                  <option value="Thi thử THPT">Thi thử THPT</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="t-pdf-code">Mã đề</label>
+                <input type="text" id="t-pdf-code" class="form-control" value="101" maxlength="12" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="t-pdf-duration">Phút</label>
+                <input type="number" id="t-pdf-duration" class="form-control" min="5" max="180" value="90" />
+              </div>
+            </div>
+
+            <div class="preset-chip-row mt-2">
+              <span class="text-note text-muted">Mẫu nhanh:</span>
+              <button type="button" class="chip-btn" data-tpdf-preset="12,4,6">2025 (12-4-6)</button>
+              <button type="button" class="chip-btn" data-tpdf-preset="12,2,4">GK (12-2-4)</button>
+              <button type="button" class="chip-btn" data-tpdf-preset="12,4,0">TN+ĐS (12-4-0)</button>
+              <button type="button" class="chip-btn" data-tpdf-preset="40,0,0">40 TN</button>
+              <button type="button" class="chip-btn" data-tpdf-preset="50,0,0">50 TN</button>
+            </div>
+
+            <div class="pdf-count-grid mt-2">
+              <div class="form-group">
+                <label class="form-label" for="t-pdf-c1">Phần I — TN</label>
+                <input type="number" id="t-pdf-c1" class="form-control" min="0" max="60" value="12" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="t-pdf-c2">Phần II — Đ/S</label>
+                <input type="number" id="t-pdf-c2" class="form-control" min="0" max="10" value="4" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="t-pdf-c3">Phần III — TLN</label>
+                <input type="number" id="t-pdf-c3" class="form-control" min="0" max="20" value="6" />
+              </div>
+            </div>
+
+            <div id="t-pdf-score-summary" class="pdf-score-summary mt-2"></div>
+
+            <div class="flex flex-wrap gap-2 mt-2">
+              <input type="text" id="t-pdf-quick-paste" class="form-control" style="flex:1 1 180px" placeholder="Dán nhanh Phần I (VD: 1A 2B 3C...)" />
+              <button type="button" id="btn-t-pdf-apply-paste" class="btn btn-secondary btn-sm">Áp dụng</button>
+              <button type="button" id="btn-t-pdf-scan" class="btn btn-outline btn-sm">🔍 Quét PDF</button>
+              <button type="button" id="btn-t-pdf-fill-sample" class="btn btn-outline btn-sm">🎲 Điền mẫu</button>
+            </div>
+
+            <div class="flex items-center justify-between mt-2">
+              <strong class="text-note">Bảng chọn đáp án cho từng câu</strong>
+              <span id="t-pdf-key-progress" class="badge badge-primary">Đã điền: 0 / 22</span>
+            </div>
+
+            <div id="t-pdf-answer-grid" class="pdf-builder-answer-grid mt-2"></div>
+
+            <div class="flex flex-wrap justify-between gap-2 mt-3">
+              <button type="button" id="btn-t-pdf-clear" class="btn btn-outline btn-sm">↺ Xóa đáp án</button>
+              <div class="flex gap-2">
+                <button type="button" class="btn btn-outline" data-modal-close>Hủy</button>
+                <button type="button" id="btn-t-pdf-save" class="btn btn-primary">✅ Lưu &amp; Xuất bản đề PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -266,8 +487,10 @@
       </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="../js/api.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/teacher-pdf.js"></script>
     <script src="../js/pages-manage.js"></script>
   </body>
 </html>

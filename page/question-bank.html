@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ngân hàng Câu hỏi &amp; Mẹo giải nhanh — MathViz THPT</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
   </head>
@@ -45,6 +46,8 @@
             >Quản lý đề &amp; chấm</a
           >
           <a class="sidebar-link" href="./class-stats.html">Thống kê lớp</a>
+          <hr class="sidebar-divider" />
+          <a class="sidebar-link" href="./topics.html">👁️ Giao diện Học sinh</a>
         </nav>
       </aside>
 
@@ -53,14 +56,24 @@
           <h1 id="page-heading" class="page-title">
             Ngân hàng Câu hỏi &amp; Mẹo giải nhanh
           </h1>
-          <button
-            type="button"
-            class="btn btn-primary"
-            data-open-question-modal
-            aria-controls="question-form-modal"
-          >
-            + Thêm câu hỏi
-          </button>
+          <div class="page-header-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-open-bulk-q-modal
+              aria-controls="bulk-question-modal"
+            >
+              ⚡ Nhập hàng loạt (Text / CSV)
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-open-question-modal
+              aria-controls="question-form-modal"
+            >
+              + Thêm câu hỏi
+            </button>
+          </div>
         </header>
 
         <section class="kpi-grid" aria-label="Thống kê ngân hàng câu hỏi">
@@ -98,6 +111,9 @@
               <option value="10">Lớp 10</option>
               <option value="11">Lớp 11</option>
               <option value="12">Lớp 12</option>
+            </select>
+            <select id="qb-filter-lesson" class="form-select" aria-label="Lọc theo bài học">
+              <option value="all">Tất cả bài học</option>
             </select>
             <select id="qb-filter-dang" class="form-select" aria-label="Lọc theo dạng bài">
               <option value="all">Tất cả dạng bài</option>
@@ -189,6 +205,15 @@
               <select id="q-topic" class="form-select"></select>
             </div>
             <div class="form-group">
+              <label class="form-label" for="q-lesson">Gắn bài học cụ thể (tùy chọn)</label>
+              <select id="q-lesson" class="form-select">
+                <option value="">-- Không gắn riêng bài học --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
               <label class="form-label" for="q-dang">Dạng bài</label>
               <select id="q-dang" class="form-select">
                 <option value="tim_cuc_tri">Tìm cực trị</option>
@@ -209,9 +234,6 @@
                 <option value="hinh_hoc">Hình học phẳng</option>
               </select>
             </div>
-          </div>
-
-          <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="q-difficulty">Độ khó</label>
               <select id="q-difficulty" class="form-select">
@@ -220,15 +242,16 @@
                 <option value="van_dung">Vận dụng</option>
               </select>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="q-answer">Đáp án đúng</label>
-              <select id="q-answer" class="form-select">
-                <option value="A">Đáp án A</option>
-                <option value="B">Đáp án B</option>
-                <option value="C">Đáp án C</option>
-                <option value="D">Đáp án D</option>
-              </select>
-            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q-answer">Đáp án đúng</label>
+            <select id="q-answer" class="form-select">
+              <option value="A">Đáp án A</option>
+              <option value="B">Đáp án B</option>
+              <option value="C">Đáp án C</option>
+              <option value="D">Đáp án D</option>
+            </select>
           </div>
 
           <div class="form-group">
@@ -318,8 +341,97 @@
       </div>
     </div>
 
+    <div
+      class="modal-backdrop"
+      id="bulk-question-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="bulk-q-heading"
+    >
+      <div class="modal modal--wide">
+        <div class="card-header">
+          <h2 id="bulk-q-heading" class="card-title">⚡ Nhập câu hỏi hàng loạt (Dán Word / Import CSV)</h2>
+          <button type="button" class="btn btn-outline btn-sm" data-modal-close>Đóng</button>
+        </div>
+
+        <div class="form-stack">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="bulk-q-topic">Chuyên đề áp dụng</label>
+              <select id="bulk-q-topic" class="form-select"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bulk-q-lesson">Bài học áp dụng (tùy chọn)</label>
+              <select id="bulk-q-lesson" class="form-select">
+                <option value="">-- Không gắn riêng --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="bulk-q-dang">Dạng bài mặc định</label>
+              <select id="bulk-q-dang" class="form-select">
+                <option value="tim_cuc_tri">Tìm cực trị</option>
+                <option value="tiem_can">Đường tiệm cận</option>
+                <option value="don_dieu">Tính đơn điệu</option>
+                <option value="min_max">GTLN / GTNN</option>
+                <option value="tich_phan">Tích phân</option>
+                <option value="hinh_3d">Hình 3D / Oxyz</option>
+                <option value="mu_logarit">Mũ &amp; Logarit</option>
+                <option value="luong_giac">Lượng giác</option>
+                <option value="day_so">Dãy số</option>
+                <option value="gioi_han">Giới hạn</option>
+                <option value="dao_ham">Đạo hàm</option>
+                <option value="xac_suat">Xác suất</option>
+                <option value="thong_ke">Thống kê</option>
+                <option value="tap_hop">Tập hợp</option>
+                <option value="ham_so">Hàm số</option>
+                <option value="hinh_hoc">Hình học phẳng</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hoặc nhập từ file <code>.csv</code></label>
+              <div class="flex flex-wrap gap-2">
+                <input type="file" id="bulk-q-csv-input" accept=".csv,text/csv" class="is-hidden" />
+                <button type="button" id="btn-pick-q-csv" class="btn btn-outline btn-sm">📂 Chọn file CSV</button>
+                <button type="button" id="btn-download-q-csv-template" class="btn btn-outline btn-sm">⬇ Tải file mẫu CSV</button>
+                <button type="button" id="btn-fill-bulk-sample" class="btn btn-secondary btn-sm">✨ Chèn mẫu thử</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bulk-q-textarea">Dán danh sách câu hỏi (chuẩn: <code>Câu 1: ... A. ... B. ... C. ... D. ... Đáp án: A | Mức độ: Nhận biết | Giải: ...</code>)</label>
+            <textarea
+              id="bulk-q-textarea"
+              class="form-textarea"
+              rows="7"
+              placeholder="Câu 1: Đạo hàm của hàm số y = x^3 là:&#10;A. 3x^2   B. x^2   C. 3x   D. 2x^2&#10;Đáp án: A | Mức độ: Nhận biết | Giải: Áp dụng (x^n)' = n.x^(n-1)."
+            ></textarea>
+          </div>
+
+          <div id="bulk-q-preview-box" class="bulk-preview-box">
+            <span class="text-muted text-note">Dán nội dung hoặc chọn file CSV để hệ thống tự tách và xem trước danh sách câu hỏi...</span>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span id="bulk-q-summary" class="badge badge-neutral">0 câu hợp lệ</span>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-outline" data-modal-close>Hủy</button>
+              <button type="button" id="btn-bulk-q-save" class="btn btn-primary" disabled>✅ Lưu tất cả vào ngân hàng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <script src="../js/api.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/teacher-pdf.js"></script>
     <script src="../js/pages-manage.js"></script>
   </body>
 </html>

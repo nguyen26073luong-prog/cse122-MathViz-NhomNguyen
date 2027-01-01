@@ -47,6 +47,8 @@
             aria-current="page"
             >Thống kê lớp</a
           >
+          <hr class="sidebar-divider" />
+          <a class="sidebar-link" href="./topics.html">👁️ Giao diện Học sinh</a>
         </nav>
       </aside>
 
@@ -63,6 +65,23 @@
             Xuất báo cáo CSV
           </button>
         </header>
+
+        <section class="list-panel" aria-label="Bộ lọc thống kê theo lớp và đề thi">
+          <div class="filter-bar">
+            <select id="stats-class-filter" class="form-select" aria-label="Lọc theo lớp học">
+              <option value="all">Tất cả các lớp</option>
+            </select>
+            <select id="stats-grade-filter" class="form-select" aria-label="Lọc theo khối lớp">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+            <select id="stats-exam-filter" class="form-select" aria-label="Lọc theo đề thi">
+              <option value="all">Tất cả đề luyện &amp; thi thử</option>
+            </select>
+          </div>
+        </section>
 
         <section class="kpi-grid kpi-grid--4" aria-label="Chỉ số tổng quan lớp học">
           <article class="kpi-card">
@@ -116,6 +135,16 @@
             </select>
           </div>
           <div id="stats-student-rows" class="list-rows"></div>
+        </section>
+
+        <section class="list-panel" aria-labelledby="missing-students-heading">
+          <div class="card-header">
+            <h2 id="missing-students-heading" class="card-title">
+              Học sinh chưa nộp bài (theo bộ lọc lớp / đề đang chọn)
+            </h2>
+            <span id="stats-missing-count" class="badge badge-warning">0 HS chưa làm</span>
+          </div>
+          <div id="stats-missing-rows" class="list-rows"></div>
         </section>
 
         <section class="list-panel" aria-labelledby="lesson-mastery-heading">
