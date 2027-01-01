@@ -84,15 +84,6 @@
       submit: form.querySelector('button[type="submit"]')
     };
 
-    document.querySelectorAll('[data-demo-email]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (emailInput) emailInput.value = btn.getAttribute('data-demo-email') || '';
-        if (passwordInput) passwordInput.value = btn.getAttribute('data-demo-password') || '123456';
-        toggleFormFeedback(feedback, 'none');
-        if (emailInput) emailInput.focus();
-      });
-    });
-
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var email = (emailInput ? emailInput.value : '').trim();
