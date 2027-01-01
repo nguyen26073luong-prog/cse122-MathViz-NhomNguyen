@@ -23,7 +23,7 @@
         <a href="formula-sheet.html" class="topbar-link">Công thức</a>
       </nav>
       <div class="topbar-actions">
-        <span id="timerBadge" class="badge badge-warning badge-timer">15:00</span>
+        <span id="timerBadge" class="badge badge-success badge-timer">∞ Không giới hạn thời gian</span>
         <a href="profile.html" class="user-pill user-pill--compact">
           <span class="badge badge-primary user-pill-avatar">MQ</span>
           <span class="user-pill-name">Minh Quân</span>
@@ -35,33 +35,43 @@
   <main class="container page-main">
     <div class="page-header mb-4">
       <div>
-        <h1 class="page-title" id="quizTitle">Đề luyện nhanh: Đạo hàm &amp; Cực trị (5 câu)</h1>
-        <p class="page-subtitle">Chọn đề luyện, chọn đáp án và nộp bài để chấm tức thì kèm lời giải chi tiết cho câu sai</p>
+        <h1 class="page-title" id="quizTitle">Bài tập luyện theo bài học (15 câu)</h1>
+        <p class="page-subtitle">15 câu trắc nghiệm từ Nhận biết đến Vận dụng • Không giới hạn thời gian • Đánh giá mức độ hiểu bài tự động</p>
       </div>
       <div class="flex flex-wrap gap-2">
+        <a href="lesson-view.html" id="quizBackToLessonBtn" class="btn btn-outline btn-sm">← Xem lại bài giảng</a>
         <button type="button" id="retryWrongBtn" class="btn btn-secondary btn-sm is-hidden">Làm lại câu sai</button>
-        <button type="button" id="submitQuizBtn" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
+        <button type="button" id="submitQuizBtn" class="btn btn-primary">Nộp bài &amp; Đánh giá</button>
       </div>
     </div>
 
     <div class="card mb-4">
       <div class="toolbar">
         <div class="toolbar-group">
-          <label class="form-label m-0" for="quizExamSelect">Chọn đề luyện:</label>
-          <select id="quizExamSelect" class="form-select" aria-label="Chọn đề luyện"></select>
+          <select id="quizGradeFilter" class="form-select" aria-label="Lọc theo khối lớp">
+            <option value="all">Tất cả khối lớp (78 bài)</option>
+            <option value="10">Toán 10 (27 bài)</option>
+            <option value="11">Toán 11 (33 bài)</option>
+            <option value="12">Toán 12 (18 bài)</option>
+          </select>
+          <select id="quizExamSelect" class="form-select" aria-label="Chọn bài luyện tập"></select>
         </div>
-        <span id="quizAnsweredBadge" class="badge badge-secondary">Đã chọn: 0 / 5</span>
+        <span id="quizAnsweredBadge" class="badge badge-secondary">Đã chọn: 0 / 15</span>
       </div>
     </div>
 
     <div id="resultBanner" class="card card--info is-hidden mb-4">
-      <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
         <div>
-          <h2 class="card-title" id="scoreText">Kết quả: 0/5 câu đúng</h2>
-          <p class="text-muted">Xem lại lời giải bên dưới hoặc bấm "Làm lại câu sai".</p>
+          <h2 class="card-title" id="scoreText">Kết quả: 0/15 câu đúng</h2>
+          <p class="text-muted m-0" id="quizMasterySummary">Xem lại lời giải bên dưới hoặc bấm "Làm lại câu sai".</p>
         </div>
-        <a href="my-progress.html" class="btn btn-primary btn-sm">Xem bảng tiến độ</a>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span id="quizMasteryBadge" class="badge badge-primary">Đánh giá mức độ hiểu bài</span>
+          <a href="my-progress.html" class="btn btn-primary btn-sm">Xem bảng tiến độ</a>
+        </div>
       </div>
+      <div id="quizMasteryBreakdown" class="mastery-bars"></div>
     </div>
 
     <div id="quizContainer" class="form-stack"></div>

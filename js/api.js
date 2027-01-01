@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  const DB_STORAGE_KEY = "mathviz_db_v8";
+  const DB_STORAGE_KEY = "mathviz_db_v9";
   const MODE_STORAGE_KEY = "mathviz_api_mode";
   const SESSION_STORAGE_KEY = "mathviz_session";
   const CONFIG_STORAGE_KEY = "mathviz_system_config";

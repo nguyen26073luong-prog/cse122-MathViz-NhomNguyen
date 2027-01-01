@@ -1964,9 +1964,15 @@
     const kpiExplained = document.getElementById("kpi-q-explained");
 
     const filterSearch = document.getElementById("qb-filter-search");
+    const filterGrade = document.getElementById("qb-filter-grade");
     const filterDang = document.getElementById("qb-filter-dang");
     const filterDiff = document.getElementById("qb-filter-diff");
     const filterStatus = document.getElementById("qb-filter-status");
+    const countBadge = document.getElementById("qb-count-badge");
+    const paginationEl = document.getElementById("qb-pagination");
+
+    let qbPage = 1;
+    const QB_PAGE_SIZE = 30;
 
     const qId = document.getElementById("q-id");
     const qTopic = document.getElementById("q-topic");
@@ -2009,38 +2015,50 @@
 
     function renderList() {
       const kw = (filterSearch ? filterSearch.value : "").trim().toLowerCase();
+      const grade = filterGrade ? filterGrade.value : "all";
       const dang = filterDang ? filterDang.value : "all";
       const diff = filterDiff ? filterDiff.value : "all";
       const status = filterStatus ? filterStatus.value : "all";
 
       const filtered = allQuestions.filter((q) => {
         const isArchived = q.status === "archived" || q.isDeleted === true;
+        if (grade !== "all" && String(q.grade || "") !== String(grade)) return false;
         if (dang !== "all" && q.dangBai !== dang) return false;
         if (diff !== "all" && q.difficulty !== diff) return false;
         if (status === "archived" && !isArchived) return false;
         if (status === "active" && isArchived) return false;
         if (kw) {
-          const hay = `${q.content} ${q.tip || ""} ${q.trap || ""} ${q.dangBai}`.toLowerCase();
+          const hay = `${q.content} ${q.tip || ""} ${q.trap || ""} ${q.dangBai} ${q.lessonId || ""}`.toLowerCase();
           if (!hay.includes(kw)) return false;
         }
         return true;
       });
 
+      if (countBadge) countBadge.textContent = `${filtered.length} câu hỏi`;
+
       if (filtered.length === 0) {
         listContainer.innerHTML = "";
+        if (paginationEl) paginationEl.classList.add("is-hidden");
         setSectionState(statesSection, [listContainer], "empty");
         return;
       }
       setSectionState(statesSection, [listContainer], "ready");
 
-      listContainer.innerHTML = filtered
+      const totalPages = Math.max(1, Math.ceil(filtered.length / QB_PAGE_SIZE));
+      if (qbPage > totalPages) qbPage = totalPages;
+      const startIdx = (qbPage - 1) * QB_PAGE_SIZE;
+      const slice = filtered.slice(startIdx, startIdx + QB_PAGE_SIZE);
+
+      listContainer.innerHTML = slice
         .map((q) => {
           const isArchived = q.status === "archived" || q.isDeleted;
+          const lessonTag = q.lessonId ? ` • ${String(q.lessonId).toUpperCase()}` : "";
           return `
             <article class="list-row">
               <div>
                 <div class="list-row-title">${escapeHtml(q.content)}</div>
                 <div class="list-row-meta">
+                  Lớp ${escapeHtml(q.grade || 12)}${escapeHtml(lessonTag)} •
                   Dạng: ${escapeHtml(DANG_BAI_LABELS[q.dangBai] || q.dangBai)} •
                   Độ khó: ${escapeHtml(DIFF_LABELS[q.difficulty] || q.difficulty)} •
                   Đáp án đúng: <strong>${escapeHtml(q.correctAnswer || q.answer || "A")}</strong>
@@ -2057,6 +2075,22 @@
             </article>`;
         })
         .join("");
+
+      if (paginationEl) {
+        if (totalPages <= 1) {
+          paginationEl.classList.add("is-hidden");
+        } else {
+          paginationEl.classList.remove("is-hidden");
+          const endIdx = Math.min(filtered.length, startIdx + QB_PAGE_SIZE);
+          paginationEl.innerHTML = `
+            <span class="text-note text-muted">Hiển thị ${startIdx + 1}–${endIdx} / ${filtered.length} câu hỏi (Trang ${qbPage}/${totalPages})</span>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-outline btn-sm" data-qb-page="${qbPage - 1}" ${qbPage <= 1 ? "disabled" : ""}>← Trang trước</button>
+              <button type="button" class="btn btn-outline btn-sm" data-qb-page="${qbPage + 1}" ${qbPage >= totalPages ? "disabled" : ""}>Trang sau →</button>
+            </div>
+          `;
+        }
+      }
     }
 
     async function loadData() {
@@ -2208,18 +2242,33 @@
       }
     });
 
-    if (filterSearch) filterSearch.addEventListener("input", renderList);
-    if (filterDang) filterDang.addEventListener("change", renderList);
-    if (filterDiff) filterDiff.addEventListener("change", renderList);
-    if (filterStatus) filterStatus.addEventListener("change", renderList);
+    const resetQbAndRender = () => {
+      qbPage = 1;
+      renderList();
+    };
+    if (filterSearch) filterSearch.addEventListener("input", resetQbAndRender);
+    if (filterGrade) filterGrade.addEventListener("change", resetQbAndRender);
+    if (filterDang) filterDang.addEventListener("change", resetQbAndRender);
+    if (filterDiff) filterDiff.addEventListener("change", resetQbAndRender);
+    if (filterStatus) filterStatus.addEventListener("change", resetQbAndRender);
+    if (paginationEl) {
+      paginationEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-qb-page]");
+        if (!btn || btn.disabled) return;
+        qbPage = Math.max(1, Number(btn.getAttribute("data-qb-page")) || 1);
+        renderList();
+      });
+    }
 
     const clearFilterBtn = statesSection ? statesSection.querySelector(".state-card--empty button") : null;
     if (clearFilterBtn) {
       clearFilterBtn.addEventListener("click", () => {
         if (filterSearch) filterSearch.value = "";
+        if (filterGrade) filterGrade.value = "all";
         if (filterDang) filterDang.value = "all";
         if (filterDiff) filterDiff.value = "all";
         if (filterStatus) filterStatus.value = "all";
+        qbPage = 1;
         renderList();
       });
     }
@@ -2257,15 +2306,52 @@
 
     const attemptIdInput = document.getElementById("grade-attempt-id");
     const attemptSummaryEl = document.getElementById("grade-attempt-summary");
+    const attemptMasteryBox = document.getElementById("grade-mastery-box");
     const attemptAnswersEl = document.getElementById("grade-attempt-answers");
     const attemptScoreInput = document.getElementById("grade-score");
     const attemptFeedbackInput = document.getElementById("grade-feedback");
+
+    const examFilterSearch = document.getElementById("exam-filter-search");
+    const examFilterGrade = document.getElementById("exam-filter-grade");
+    const examFilterStatus = document.getElementById("exam-filter-status");
+    const examCountBadge = document.getElementById("exam-count-badge");
+    const examPaginationEl = document.getElementById("exam-pagination");
+    const attemptMasteryFilter = document.getElementById("attempt-mastery-filter");
 
     let allExams = [];
     let allAttempts = [];
     let allTopics = [];
     let allUsers = [];
     let allPdfExams = [];
+    let allQuestions = [];
+    let examPage = 1;
+    const EXAM_PAGE_SIZE = 15;
+
+    function evalAttemptMastery(att) {
+      if (global.MathVizUI && typeof global.MathVizUI.evaluateMastery === "function") {
+        return global.MathVizUI.evaluateMastery(att);
+      }
+      const sc = Number(att.score || 0);
+      return {
+        level: sc >= 8 ? "thanh_thao" : sc >= 6.5 ? "hieu_kha" : sc >= 5 ? "nam_co_ban" : "chua_hieu",
+        label: sc >= 8 ? "Hiểu sâu / Thành thạo" : sc >= 6.5 ? "Hiểu khá" : sc >= 5 ? "Mới nắm cơ bản" : "Chưa hiểu bài",
+        shortLabel: sc >= 8 ? "Thành thạo" : sc >= 6.5 ? "Hiểu khá" : sc >= 5 ? "Nắm cơ bản" : "Chưa hiểu bài",
+        badgeClass: sc >= 8 ? "badge-success" : sc >= 6.5 ? "badge-primary" : sc >= 5 ? "badge-warning" : "badge-danger",
+        advice: "",
+        difficultyStats: att.difficultyStats || null,
+        nbPct: 0,
+        thPct: 0,
+        vdPct: 0,
+      };
+    }
+
+    function fmtDuration(sec) {
+      const s = Number(sec);
+      if (!Number.isFinite(s) || s <= 0) return "";
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}p ${String(r).padStart(2, "0")}s`;
+    }
 
     function updateKPIs() {
       const openCount = allExams.filter((e) => e.status === "published" && !e.isDeleted).length;
@@ -2291,79 +2377,143 @@
       }
       setSectionState(statesSection, listPanels, "ready");
 
-      examListEl.innerHTML = allExams
-        .map((ex) => {
-          const isCancelled = ex.status === "cancelled" || ex.isDeleted;
-          const qCount = Array.isArray(ex.questionIds) ? ex.questionIds.length : 0;
-          const subCount = allAttempts.filter((a) => a.examId === ex.id).length;
-          return `
-            <article class="list-row">
-              <div>
-                <div class="list-row-title">${escapeHtml(ex.title)}</div>
-                <div class="list-row-meta">${qCount} câu • ${escapeHtml(ex.durationMinute)} phút • ${subCount} bài nộp</div>
-              </div>
-              <div class="list-row-actions btn-group-wrap">
-                <span class="badge ${statusBadgeClass(ex.status)}">${statusLabel(ex.status)}</span>
-                <button type="button" class="btn btn-outline btn-sm" data-exam-action="edit" data-id="${escapeHtml(ex.id)}">Sửa</button>
-                <button type="button" class="btn ${isCancelled ? "btn-outline" : "btn-danger"} btn-sm" data-exam-action="toggle-cancel" data-id="${escapeHtml(ex.id)}">
-                  ${isCancelled ? "Mở lại" : "Hủy đề"}
-                </button>
-              </div>
-            </article>`;
-        })
-        .join("");
+      const kw = (examFilterSearch ? examFilterSearch.value : "").trim().toLowerCase();
+      const gradeVal = examFilterGrade ? examFilterGrade.value : "all";
+      const statusVal = examFilterStatus ? examFilterStatus.value : "all";
 
-      if (attemptListEl) {
-        attemptListEl.innerHTML = allAttempts
-          .map((att) => {
-            const stu = allUsers.find((u) => u.id === att.studentId);
-            const ex = allExams.find((e) => e.id === att.examId);
-            const pdf = allPdfExams.find((p) => p.id === att.examId);
-            const examName =
-              att.examTitle ||
-              (att.examId === "mock-50"
-                ? "Đề thi thử THPT Quốc gia (50 câu)"
-                : ex
-                  ? ex.title
-                  : pdf
-                    ? pdf.title
-                    : att.examId);
+      const filteredExams = allExams.filter((ex) => {
+        if (gradeVal !== "all" && String(ex.grade || "") !== String(gradeVal)) return false;
+        if (statusVal !== "all" && ex.status !== statusVal) return false;
+        if (kw) {
+          const hay = `${ex.title} ${ex.id} ${ex.lessonId || ""}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      if (examCountBadge) examCountBadge.textContent = `${filteredExams.length} đề`;
+
+      const totalPages = Math.max(1, Math.ceil(filteredExams.length / EXAM_PAGE_SIZE));
+      if (examPage > totalPages) examPage = totalPages;
+      const startIdx = (examPage - 1) * EXAM_PAGE_SIZE;
+      const pageSlice = filteredExams.slice(startIdx, startIdx + EXAM_PAGE_SIZE);
+
+      if (pageSlice.length === 0) {
+        examListEl.innerHTML = `<p class="text-muted text-note">Không tìm thấy đề luyện phù hợp với bộ lọc.</p>`;
+      } else {
+        examListEl.innerHTML = pageSlice
+          .map((ex) => {
+            const isCancelled = ex.status === "cancelled" || ex.isDeleted;
+            const qCount = Array.isArray(ex.questionIds) ? ex.questionIds.length : 0;
+            const subCount = allAttempts.filter((a) => a.examId === ex.id).length;
+            const timeLabel =
+              ex.isUntimed || Number(ex.durationMinute) === 0
+                ? "Không giới hạn thời gian"
+                : `${escapeHtml(ex.durationMinute)} phút`;
             return `
               <article class="list-row">
                 <div>
-                  <div class="list-row-title">
-                    ${escapeHtml(stu ? stu.fullName : att.studentId)} — ${Number(att.score).toFixed(2)} điểm
-                  </div>
-                  <div class="list-row-meta">
-                    ${escapeHtml(examName)} ${att.examType === "pdf_exam" ? "• Đề PDF 3 phần" : ""}
-                    ${att.teacherFeedback ? `<br><em>Nhận xét: ${escapeHtml(att.teacherFeedback)}</em>` : ""}
-                  </div>
+                  <div class="list-row-title">${escapeHtml(ex.title)}</div>
+                  <div class="list-row-meta">${qCount} câu (Dễ → Vận dụng) • ${timeLabel} • ${subCount} bài nộp</div>
                 </div>
                 <div class="list-row-actions btn-group-wrap">
-                  <span class="badge ${statusBadgeClass(att.status)}">${statusLabel(att.status)}</span>
-                  <button type="button" class="btn btn-primary btn-sm" data-attempt-action="grade" data-id="${escapeHtml(att.id)}">Xem bài &amp; Chấm</button>
+                  <span class="badge ${statusBadgeClass(ex.status)}">${statusLabel(ex.status)}</span>
+                  <button type="button" class="btn btn-outline btn-sm" data-exam-action="edit" data-id="${escapeHtml(ex.id)}">Sửa</button>
+                  <button type="button" class="btn ${isCancelled ? "btn-outline" : "btn-danger"} btn-sm" data-exam-action="toggle-cancel" data-id="${escapeHtml(ex.id)}">
+                    ${isCancelled ? "Mở lại" : "Hủy đề"}
+                  </button>
                 </div>
               </article>`;
           })
           .join("");
+      }
+
+      if (examPaginationEl) {
+        if (totalPages <= 1) {
+          examPaginationEl.classList.add("is-hidden");
+        } else {
+          examPaginationEl.classList.remove("is-hidden");
+          const endIdx = Math.min(filteredExams.length, startIdx + EXAM_PAGE_SIZE);
+          examPaginationEl.innerHTML = `
+            <span class="text-note text-muted">Hiển thị ${startIdx + 1}–${endIdx} / ${filteredExams.length} đề (Trang ${examPage}/${totalPages})</span>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-outline btn-sm" data-exam-page="${examPage - 1}" ${examPage <= 1 ? "disabled" : ""}>← Trang trước</button>
+              <button type="button" class="btn btn-outline btn-sm" data-exam-page="${examPage + 1}" ${examPage >= totalPages ? "disabled" : ""}>Trang sau →</button>
+            </div>
+          `;
+        }
+      }
+
+      if (attemptListEl) {
+        const masteryFilter = attemptMasteryFilter ? attemptMasteryFilter.value : "all";
+        const visibleAttempts = allAttempts.filter((att) => {
+          if (masteryFilter === "all") return true;
+          return evalAttemptMastery(att).level === masteryFilter;
+        });
+
+        if (visibleAttempts.length === 0) {
+          attemptListEl.innerHTML = `<p class="text-muted text-note">Không có bài nộp nào thuộc mức độ hiểu bài đang lọc.</p>`;
+        } else {
+          attemptListEl.innerHTML = visibleAttempts
+            .map((att) => {
+              const stu = allUsers.find((u) => u.id === att.studentId);
+              const ex = allExams.find((e) => e.id === att.examId);
+              const pdf = allPdfExams.find((p) => p.id === att.examId);
+              const examName =
+                att.examTitle ||
+                (att.examId === "mock-50"
+                  ? "Đề thi thử THPT Quốc gia (50 câu)"
+                  : ex
+                    ? ex.title
+                    : pdf
+                      ? pdf.title
+                      : att.examId);
+              const m = evalAttemptMastery(att);
+              const ds = m.difficultyStats;
+              const diffLine = ds
+                ? ` • NB: ${ds.nhan_biet.correct}/${ds.nhan_biet.total} | TH: ${ds.thong_hieu.correct}/${ds.thong_hieu.total} | VD: ${ds.van_dung.correct}/${ds.van_dung.total}`
+                : "";
+              const durText = fmtDuration(att.elapsedSeconds);
+              return `
+                <article class="list-row">
+                  <div>
+                    <div class="list-row-title">
+                      ${escapeHtml(stu ? stu.fullName : att.studentId)} — ${Number(att.score).toFixed(2)} điểm
+                    </div>
+                    <div class="list-row-meta">
+                      ${escapeHtml(examName)} ${att.examType === "pdf_exam" ? "• Đề PDF 3 phần" : ""}${escapeHtml(diffLine)}${durText ? ` • Làm trong ${durText}` : ""}
+                      ${att.teacherFeedback ? `<br><em>Nhận xét GV: ${escapeHtml(att.teacherFeedback)}</em>` : ""}
+                    </div>
+                  </div>
+                  <div class="list-row-actions btn-group-wrap">
+                    <span class="badge ${m.badgeClass}">${escapeHtml(m.shortLabel)}</span>
+                    <span class="badge ${statusBadgeClass(att.status)}">${statusLabel(att.status)}</span>
+                    <button type="button" class="btn btn-primary btn-sm" data-attempt-action="grade" data-id="${escapeHtml(att.id)}">Xem bài &amp; Đánh giá</button>
+                  </div>
+                </article>`;
+            })
+            .join("");
+        }
       }
     }
 
     async function loadData() {
       setSectionState(statesSection, listPanels, "loading");
       try {
-        const [exams, attempts, topics, users, pdfExams] = await Promise.all([
+        const [exams, attempts, topics, users, pdfExams, questions] = await Promise.all([
           API.getAll("exams", { includeDeleted: true }),
           API.getAll("attempts", { includeDeleted: true }),
           API.getAll("topics", { includeDeleted: true }),
           API.getAll("users", { includeDeleted: true }),
           API.getAll("pdfExams", { includeDeleted: true }),
+          API.getAll("questions", { includeDeleted: false }),
         ]);
         allExams = exams;
         allAttempts = attempts;
         allTopics = topics;
         allUsers = users;
         allPdfExams = pdfExams;
+        allQuestions = questions || [];
         populateTopics();
         updateKPIs();
         renderLists();
@@ -2391,7 +2541,7 @@
       populateTopics();
       if (examTitleInput) examTitleInput.value = ex.title || "";
       if (examTopicSelect) examTopicSelect.value = ex.topicId || "0";
-      if (examDurationInput) examDurationInput.value = ex.durationMinute || 45;
+      if (examDurationInput) examDurationInput.value = ex.durationMinute != null ? ex.durationMinute : 0;
       if (examStatusSelect) examStatusSelect.value = ex.status || "published";
       openModal(examModal);
     }
@@ -2422,7 +2572,48 @@
           pdf && pdf.pdfPath
             ? ` • <a href="${escapeHtml(pdf.pdfPath)}" target="_blank" rel="noopener">Mở file đề PDF</a>${pdf.solutionPage ? ` (Lời giải trang ${pdf.solutionPage})` : ""}`
             : "";
-        attemptSummaryEl.innerHTML = `<strong>${escapeHtml(stu ? stu.fullName : att.studentId)}</strong> — ${escapeHtml(examTitle)}${pdfLink}`;
+        const durText = fmtDuration(att.elapsedSeconds);
+        attemptSummaryEl.innerHTML = `<strong>${escapeHtml(stu ? stu.fullName : att.studentId)}</strong> — ${escapeHtml(examTitle)}${durText ? ` • Thời gian làm: ${durText}` : ""}${pdfLink}`;
+      }
+
+      if (attemptMasteryBox) {
+        const m = evalAttemptMastery(att);
+        const ds = m.difficultyStats;
+        const barsHtml = ds
+          ? `<div class="mastery-bars">
+              <div class="mastery-bar-card">
+                <div class="mastery-bar-head"><span>Nhận biết (Dễ)</span><span>${ds.nhan_biet.correct}/${ds.nhan_biet.total} (${m.nbPct}%)</span></div>
+                <div class="mastery-bar-track"><div class="mastery-bar-fill mastery-bar-fill--nb" style="width:${m.nbPct}%"></div></div>
+              </div>
+              <div class="mastery-bar-card">
+                <div class="mastery-bar-head"><span>Thông hiểu (TB)</span><span>${ds.thong_hieu.correct}/${ds.thong_hieu.total} (${m.thPct}%)</span></div>
+                <div class="mastery-bar-track"><div class="mastery-bar-fill mastery-bar-fill--th" style="width:${m.thPct}%"></div></div>
+              </div>
+              <div class="mastery-bar-card">
+                <div class="mastery-bar-head"><span>Vận dụng</span><span>${ds.van_dung.correct}/${ds.van_dung.total} (${m.vdPct}%)</span></div>
+                <div class="mastery-bar-track"><div class="mastery-bar-fill mastery-bar-fill--vd" style="width:${m.vdPct}%"></div></div>
+              </div>
+            </div>`
+          : "";
+        attemptMasteryBox.classList.remove("is-hidden");
+        attemptMasteryBox.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <strong>Đánh giá mức độ hiểu bài của học sinh</strong>
+            <span class="badge ${m.badgeClass}">${escapeHtml(m.label)}</span>
+          </div>
+          ${barsHtml}
+          <p class="text-note text-muted m-0">${escapeHtml(m.advice)}</p>
+          <div>
+            <button type="button" class="btn btn-outline btn-sm" id="grade-insert-advice-btn">Chèn nhận định vào ô nhận xét GV</button>
+          </div>
+        `;
+        const insertBtn = attemptMasteryBox.querySelector("#grade-insert-advice-btn");
+        if (insertBtn && attemptFeedbackInput) {
+          insertBtn.addEventListener("click", () => {
+            attemptFeedbackInput.value = `[${m.label}] ${m.advice}`;
+            attemptFeedbackInput.focus();
+          });
+        }
       }
 
       if (attemptAnswersEl) {
@@ -2464,17 +2655,21 @@
         setFieldError(examTitleInput, "Tên đề thi phải có ít nhất 5 ký tự.");
         valid = false;
       }
-      if (!Number.isFinite(duration) || duration < 5) {
-        setFieldError(examDurationInput, "Thời gian làm bài tối thiểu 5 phút.");
+      if (!Number.isFinite(duration) || duration < 0) {
+        setFieldError(examDurationInput, "Thời gian làm bài không được âm (nhập 0 nếu không giới hạn).");
         valid = false;
       }
       if (!valid) return;
 
       const examStatus = examStatusSelect ? examStatusSelect.value : "published";
+      const chosenTopicId = examTopicSelect ? examTopicSelect.value : "0";
+      const matchedTopic = allTopics.find((t) => String(t.id) === String(chosenTopicId));
       const payload = {
         title,
-        topicId: examTopicSelect ? examTopicSelect.value : "0",
+        topicId: chosenTopicId,
+        grade: matchedTopic ? matchedTopic.grade : 12,
         durationMinute: duration,
+        isUntimed: duration === 0,
         status: examStatus,
         isDeleted: examStatus === "cancelled",
       };
@@ -2485,8 +2680,14 @@
           await API.update("exams", id, payload);
           showToast("Đã cập nhật đề thi thành công!", "success");
         } else {
-          await API.create("exams", { ...payload, authorId: "u-02", questionIds: ["q-01", "q-02", "q-04", "q-09"] });
-          showToast("Đã tạo đề thi mới thành công!", "success");
+          let qPool = allQuestions.filter((q) => q.difficulty !== "van_dung_cao");
+          if (chosenTopicId !== "0") {
+            const byTopic = qPool.filter((q) => String(q.topicId) === String(chosenTopicId));
+            if (byTopic.length >= 15) qPool = byTopic;
+          }
+          const pickedIds = qPool.slice(0, 15).map((q) => q.id);
+          await API.create("exams", { ...payload, authorId: "u-02", questionIds: pickedIds });
+          showToast("Đã tạo đề luyện mới (15 câu) thành công!", "success");
         }
         closeModal(examModal);
         await loadData();
@@ -2565,6 +2766,23 @@
       });
     }
 
+    const resetExamPageAndRender = () => {
+      examPage = 1;
+      renderLists();
+    };
+    if (examFilterSearch) examFilterSearch.addEventListener("input", resetExamPageAndRender);
+    if (examFilterGrade) examFilterGrade.addEventListener("change", resetExamPageAndRender);
+    if (examFilterStatus) examFilterStatus.addEventListener("change", resetExamPageAndRender);
+    if (attemptMasteryFilter) attemptMasteryFilter.addEventListener("change", renderLists);
+    if (examPaginationEl) {
+      examPaginationEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-exam-page]");
+        if (!btn || btn.disabled) return;
+        examPage = Math.max(1, Number(btn.getAttribute("data-exam-page")) || 1);
+        renderLists();
+      });
+    }
+
     const retryBtn = statesSection ? statesSection.querySelector(".state-card--error button") : null;
     if (retryBtn) retryBtn.addEventListener("click", loadData);
 
@@ -2574,9 +2792,11 @@
   async function initClassStats() {
     const svgEl = document.getElementById("score-dist-svg");
     const studentListEl = document.getElementById("stats-student-rows");
+    const lessonMasteryEl = document.getElementById("stats-lesson-mastery-rows");
+    const lessonCountBadge = document.getElementById("stats-lesson-count");
     const statesSection = document.getElementById("stats-system-states");
     const chartCard = document.querySelector(".card");
-    const listPanel = document.querySelector(".list-panel");
+    const listPanels = Array.from(document.querySelectorAll(".list-panel"));
     const filterSelect = document.getElementById("stats-filter-select");
     const exportBtn = document.getElementById("stats-export-csv-btn");
     if (!svgEl || !studentListEl) return;
@@ -2588,6 +2808,32 @@
 
     let allAttempts = [];
     let allUsers = [];
+    let allExams = [];
+    let allPdfExams = [];
+
+    function resolveExamTitle(att) {
+      if (att.examTitle) return att.examTitle;
+      if (att.examId === "mock-50") return "Đề thi thử THPT Quốc gia (50 câu)";
+      const ex = allExams.find((e) => e.id === att.examId || (att.lessonId && e.lessonId === att.lessonId));
+      if (ex) return ex.title;
+      const pdf = allPdfExams.find((p) => p.id === att.examId);
+      if (pdf) return pdf.title;
+      return att.examId || att.lessonId || "Đề luyện tập";
+    }
+
+    function evalM(att) {
+      if (global.MathVizUI && typeof global.MathVizUI.evaluateMastery === "function") {
+        return global.MathVizUI.evaluateMastery(att);
+      }
+      const sc = Number(att.score || 0);
+      return {
+        level: sc >= 8 ? "thanh_thao" : sc >= 6.5 ? "hieu_kha" : sc >= 5 ? "nam_co_ban" : "chua_hieu",
+        label: sc >= 8 ? "Hiểu sâu / Thành thạo" : sc >= 6.5 ? "Hiểu khá" : sc >= 5 ? "Mới nắm cơ bản" : "Chưa hiểu bài",
+        shortLabel: sc >= 8 ? "Thành thạo" : sc >= 6.5 ? "Hiểu khá" : sc >= 5 ? "Nắm cơ bản" : "Chưa hiểu bài",
+        badgeClass: sc >= 8 ? "badge-success" : sc >= 6.5 ? "badge-primary" : sc >= 5 ? "badge-warning" : "badge-danger",
+        difficultyStats: att.difficultyStats || null,
+      };
+    }
 
     function renderChart(scores) {
       const bins = [
@@ -2626,29 +2872,110 @@
       const grouped = {};
       allAttempts.forEach((a) => {
         if (!grouped[a.studentId]) grouped[a.studentId] = [];
-        grouped[a.studentId].push(Number(a.score));
+        grouped[a.studentId].push(a);
       });
       return Object.keys(grouped).map((sid) => {
         const stu = allUsers.find((u) => u.id === sid);
-        const sc = grouped[sid];
-        const avg = sc.reduce((sum, v) => sum + v, 0) / sc.length;
+        const list = grouped[sid];
+        const avg = list.reduce((sum, a) => sum + Number(a.score || 0), 0) / list.length;
+        const aggDs = {
+          nhan_biet: { correct: 0, total: 0 },
+          thong_hieu: { correct: 0, total: 0 },
+          van_dung: { correct: 0, total: 0 },
+        };
+        let hasDs = false;
+        const lessonDetails = list.map((a) => {
+          const m = evalM(a);
+          if (m.difficultyStats) {
+            hasDs = true;
+            ["nhan_biet", "thong_hieu", "van_dung"].forEach((k) => {
+              aggDs[k].correct += m.difficultyStats[k]?.correct || 0;
+              aggDs[k].total += m.difficultyStats[k]?.total || 0;
+            });
+          }
+          const title = resolveExamTitle(a);
+          return `${title}: ${Number(a.score).toFixed(1)}đ (${m.shortLabel})`;
+        });
+        const overall = evalM({ score: avg, difficultyStats: hasDs ? aggDs : null });
         return {
           id: sid,
           name: stu ? stu.fullName : sid,
           className: stu && stu.className ? stu.className : "—",
           avg: Number(avg.toFixed(2)),
-          count: sc.length,
+          count: list.length,
           isWeak: avg < 5.0,
+          overall,
+          hasDs,
+          aggDs,
+          lessonDetails,
         };
       });
     }
 
-    function renderStats() {
-      if (allAttempts.length === 0) {
-        setSectionState(statesSection, [chartCard, listPanel], "empty");
+    function renderLessonMastery() {
+      if (!lessonMasteryEl) return;
+      const byExam = {};
+      allAttempts.forEach((a) => {
+        const key = a.lessonId || a.examId;
+        if (!key) return;
+        if (!byExam[key]) {
+          byExam[key] = {
+            title: resolveExamTitle(a),
+            attempts: [],
+          };
+        }
+        byExam[key].attempts.push(a);
+      });
+      const rows = Object.values(byExam).map((grp) => {
+        const avg = grp.attempts.reduce((s, a) => s + Number(a.score || 0), 0) / grp.attempts.length;
+        const agg = { nhan_biet: { correct: 0, total: 0 }, thong_hieu: { correct: 0, total: 0 }, van_dung: { correct: 0, total: 0 } };
+        let hasDs = false;
+        grp.attempts.forEach((a) => {
+          const m = evalM(a);
+          if (m.difficultyStats) {
+            hasDs = true;
+            ["nhan_biet", "thong_hieu", "van_dung"].forEach((k) => {
+              agg[k].correct += m.difficultyStats[k]?.correct || 0;
+              agg[k].total += m.difficultyStats[k]?.total || 0;
+            });
+          }
+        });
+        const overall = evalM({ score: avg, difficultyStats: hasDs ? agg : null });
+        return { title: grp.title, count: grp.attempts.length, avg, hasDs, agg, overall };
+      }).sort((a, b) => a.avg - b.avg);
+
+      if (lessonCountBadge) lessonCountBadge.textContent = `${rows.length} bài đã có bài nộp`;
+
+      if (rows.length === 0) {
+        lessonMasteryEl.innerHTML = `<p class="text-muted text-note">Chưa có bài nộp nào để tổng hợp theo bài học.</p>`;
         return;
       }
-      setSectionState(statesSection, [chartCard, listPanel], "ready");
+
+      lessonMasteryEl.innerHTML = rows
+        .map((r) => {
+          const dsSummary = r.hasDs
+            ? ` • Nhận biết: ${Math.round((r.agg.nhan_biet.correct / Math.max(1, r.agg.nhan_biet.total)) * 100)}% • Thông hiểu: ${Math.round((r.agg.thong_hieu.correct / Math.max(1, r.agg.thong_hieu.total)) * 100)}% • Vận dụng: ${Math.round((r.agg.van_dung.correct / Math.max(1, r.agg.van_dung.total)) * 100)}%`
+            : "";
+          return `
+            <article class="list-row">
+              <div>
+                <div class="list-row-title">${escapeHtml(r.title)}</div>
+                <div class="list-row-meta">${r.count} lượt làm • Điểm TB: <strong>${r.avg.toFixed(2)}/10</strong>${escapeHtml(dsSummary)}</div>
+              </div>
+              <div class="list-row-actions">
+                <span class="badge ${r.overall.badgeClass}">${escapeHtml(r.overall.shortLabel)}</span>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    function renderStats() {
+      if (allAttempts.length === 0) {
+        setSectionState(statesSection, [chartCard, ...listPanels], "empty");
+        return;
+      }
+      setSectionState(statesSection, [chartCard, ...listPanels], "ready");
 
       const scores = allAttempts.map((a) => Number(a.score));
       const avg = scores.reduce((s, v) => s + v, 0) / scores.length;
@@ -2662,10 +2989,16 @@
       if (kpiTotal) kpiTotal.textContent = String(allAttempts.length);
 
       renderChart(scores);
+      renderLessonMastery();
 
       const mode = filterSelect ? filterSelect.value : "all";
       const visible = studentRows
-        .filter((r) => (mode === "weak" ? r.isWeak : true))
+        .filter((r) => {
+          if (mode === "weak") return r.avg < 5.0;
+          if (mode === "basic") return r.avg >= 5.0 && r.avg < 6.5;
+          if (mode === "good") return r.avg >= 6.5;
+          return true;
+        })
         .sort((a, b) => a.avg - b.avg);
 
       if (visible.length === 0) {
@@ -2674,20 +3007,25 @@
       }
 
       studentListEl.innerHTML = visible
-        .map(
-          (r) => `
-          <article class="list-row">
-            <div>
-              <div class="list-row-title">${escapeHtml(r.name)} (${escapeHtml(r.className)}) — TB: ${r.avg.toFixed(2)} điểm</div>
-              <div class="list-row-meta">Số bài đã nộp: ${r.count} bài</div>
-            </div>
-            <div class="list-row-actions">
-              <span class="badge ${r.isWeak ? "badge-danger" : "badge-success"}">
-                ${r.isWeak ? "Cần kèm (<5.0)" : "Đạt mục tiêu"}
-              </span>
-            </div>
-          </article>`,
-        )
+        .map((r) => {
+          const dsLine = r.hasDs
+            ? ` • NB: ${r.aggDs.nhan_biet.correct}/${r.aggDs.nhan_biet.total} | TH: ${r.aggDs.thong_hieu.correct}/${r.aggDs.thong_hieu.total} | VD: ${r.aggDs.van_dung.correct}/${r.aggDs.van_dung.total}`
+            : "";
+          const recentLessons = r.lessonDetails.slice(0, 3).join(" ; ");
+          return `
+            <article class="list-row">
+              <div>
+                <div class="list-row-title">${escapeHtml(r.name)} (${escapeHtml(r.className)}) — TB: ${r.avg.toFixed(2)} điểm</div>
+                <div class="list-row-meta">
+                  Số bài đã nộp: ${r.count} bài${escapeHtml(dsLine)}
+                  ${recentLessons ? `<br><em>Chi tiết: ${escapeHtml(recentLessons)}</em>` : ""}
+                </div>
+              </div>
+              <div class="list-row-actions">
+                <span class="badge ${r.overall.badgeClass}">${escapeHtml(r.overall.shortLabel)}</span>
+              </div>
+            </article>`;
+        })
         .join("");
     }
 
@@ -2697,11 +3035,10 @@
         showToast("Chưa có dữ liệu để xuất báo cáo CSV.", "warning");
         return;
       }
-      const header = ["Mã HS", "Họ và tên", "Lớp", "Số bài nộp", "Điểm TB", "Phân loại"];
+      const header = ["Mã HS", "Họ và tên", "Lớp", "Số bài nộp", "Điểm TB", "Mức độ hiểu bài"];
       const lines = [header.join(",")];
       rows.forEach((r) => {
-        const cls = r.isWeak ? "Cần kèm (<5.0)" : "Đạt mục tiêu";
-        lines.push([r.id, `"${r.name.replace(/"/g, '""')}"`, r.className, r.count, r.avg.toFixed(2), `"${cls}"`].join(","));
+        lines.push([r.id, `"${r.name.replace(/"/g, '""')}"`, r.className, r.count, r.avg.toFixed(2), `"${r.overall.label}"`].join(","));
       });
       const csvContent = "\uFEFF" + lines.join("\r\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -2717,18 +3054,22 @@
     }
 
     async function loadData() {
-      setSectionState(statesSection, [chartCard, listPanel], "loading");
+      setSectionState(statesSection, [chartCard, ...listPanels], "loading");
       try {
-        const [attempts, users] = await Promise.all([
+        const [attempts, users, exams, pdfExams] = await Promise.all([
           API.getAll("attempts", { includeDeleted: false }),
           API.getAll("users", { includeDeleted: true }),
+          API.getAll("exams", { includeDeleted: true }),
+          API.getAll("pdfExams", { includeDeleted: true }),
         ]);
         allAttempts = attempts;
         allUsers = users;
+        allExams = exams || [];
+        allPdfExams = pdfExams || [];
         renderStats();
       } catch (err) {
         console.error("[class-stats]", err);
-        setSectionState(statesSection, [chartCard, listPanel], "error");
+        setSectionState(statesSection, [chartCard, ...listPanels], "error");
       }
     }
 

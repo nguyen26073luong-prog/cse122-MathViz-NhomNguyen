@@ -810,6 +810,90 @@
     return openModal(backdrop);
   }
 
+  /**
+   * Đánh giá mức độ hiểu bài của học sinh dựa trên kết quả làm đề luyện (Nhận biết / Thông hiểu / Vận dụng)
+   */
+  function evaluateMastery(input) {
+    var data = input || {};
+    var score = Number(data.score);
+    if (!Number.isFinite(score)) score = 0;
+
+    var ds = data.difficultyStats || null;
+    if (!ds && Array.isArray(data.answers) && data.answers.length > 0) {
+      var computed = {
+        nhan_biet: { correct: 0, total: 0 },
+        thong_hieu: { correct: 0, total: 0 },
+        van_dung: { correct: 0, total: 0 }
+      };
+      var hasDiff = false;
+      data.answers.forEach(function (ans) {
+        var d = ans && ans.difficulty;
+        if (d && computed[d]) {
+          hasDiff = true;
+          computed[d].total += 1;
+          if (ans.isCorrect) computed[d].correct += 1;
+        }
+      });
+      if (hasDiff) ds = computed;
+    }
+
+    var nb = ds && ds.nhan_biet ? ds.nhan_biet : null;
+    var th = ds && ds.thong_hieu ? ds.thong_hieu : null;
+    var vd = ds && ds.van_dung ? ds.van_dung : null;
+
+    var nbPct = nb && nb.total > 0 ? Math.round((nb.correct / nb.total) * 100) : Math.round(score * 10);
+    var thPct = th && th.total > 0 ? Math.round((th.correct / th.total) * 100) : Math.round(score * 10);
+    var vdPct = vd && vd.total > 0 ? Math.round((vd.correct / vd.total) * 100) : Math.round(score * 10);
+
+    var level = 'chua_hieu';
+    var label = 'Chưa hiểu bài — cần kèm cặp';
+    var shortLabel = 'Chưa hiểu bài';
+    var badgeClass = 'badge-danger';
+    var advice = '';
+
+    if (score >= 8.0 && nbPct >= 80 && thPct >= 80 && vdPct >= 60) {
+      level = 'thanh_thao';
+      label = 'Hiểu sâu / Thành thạo';
+      shortLabel = 'Thành thạo';
+      badgeClass = 'badge-success';
+      advice = nb && th && vd
+        ? 'Học sinh nắm rất chắc cả lý thuyết lẫn vận dụng (' + nb.correct + '/' + nb.total + ' Nhận biết, ' + th.correct + '/' + th.total + ' Thông hiểu, ' + vd.correct + '/' + vd.total + ' Vận dụng). Có thể chuyển sang bài tiếp theo.'
+        : 'Học sinh đạt điểm giỏi (' + score.toFixed(1) + '/10), nắm vững kiến thức trọng tâm của bài.';
+    } else if (score >= 6.5 && nbPct >= 60) {
+      level = 'hieu_kha';
+      label = 'Hiểu khá — cần luyện thêm Vận dụng';
+      shortLabel = 'Hiểu khá';
+      badgeClass = 'badge-primary';
+      advice = nb && th && vd
+        ? 'Nắm tốt kiến thức cơ bản và thông hiểu (' + nb.correct + '/' + nb.total + ' Nhận biết, ' + th.correct + '/' + th.total + ' Thông hiểu), nhưng còn lúng túng ở câu Vận dụng (' + vd.correct + '/' + vd.total + '). Nên luyện thêm các câu vận dụng.'
+        : 'Học sinh hiểu khá tốt nội dung bài (' + score.toFixed(1) + '/10), cần rèn thêm bài tập vận dụng.';
+    } else if (score >= 5.0 && nbPct >= 60) {
+      level = 'nam_co_ban';
+      label = 'Mới nắm cơ bản';
+      shortLabel = 'Nắm cơ bản';
+      badgeClass = 'badge-warning';
+      advice = nb && th && vd
+        ? 'Nhận biết được công thức cơ bản (' + nb.correct + '/' + nb.total + ' Nhận biết) nhưng còn yếu ở Thông hiểu (' + th.correct + '/' + th.total + ') và Vận dụng (' + vd.correct + '/' + vd.total + '). Cần ôn lại ví dụ mẫu và làm lại câu sai.'
+        : 'Học sinh mới nắm mức cơ bản (' + score.toFixed(1) + '/10), cần củng cố kỹ năng áp dụng công thức.';
+    } else {
+      advice = nb && th && vd
+        ? 'Chưa nắm vững kiến thức nền tảng của bài (' + nb.correct + '/' + nb.total + ' Nhận biết, ' + th.correct + '/' + th.total + ' Thông hiểu, ' + vd.correct + '/' + vd.total + ' Vận dụng). Giáo viên cần hướng dẫn ôn lại lý thuyết gốc và phòng lab trực quan.'
+        : 'Học sinh chưa đạt yêu cầu (' + score.toFixed(1) + '/10), cần giáo viên kèm cặp và ôn lại lý thuyết bài học.';
+    }
+
+    return {
+      level: level,
+      label: label,
+      shortLabel: shortLabel,
+      badgeClass: badgeClass,
+      advice: advice,
+      difficultyStats: ds,
+      nbPct: nbPct,
+      thPct: thPct,
+      vdPct: vdPct
+    };
+  }
+
   function logout(redirectUrl) {
     if (global.MathVizAPI && typeof global.MathVizAPI.clearSession === 'function') {
       global.MathVizAPI.clearSession();
@@ -1100,6 +1184,7 @@
     openModal: openModal,
     closeModal: closeModal,
     openConfirmModal: openConfirmModal,
+    evaluateMastery: evaluateMastery,
     roleHome: roleHome,
     roleLabel: roleLabel,
     getCurrentPage: getCurrentPage,

@@ -83,6 +83,7 @@
             <h2 id="qb-list-heading" class="card-title">
               Câu hỏi theo Dạng bài &amp; Độ khó
             </h2>
+            <span id="qb-count-badge" class="badge badge-primary">0 câu hỏi</span>
           </div>
 
           <div class="filter-bar" role="search" aria-label="Lọc câu hỏi">
@@ -92,6 +93,12 @@
               class="form-control"
               placeholder="Tìm nội dung, mẹo giải, bẫy..."
             />
+            <select id="qb-filter-grade" class="form-select" aria-label="Lọc theo khối lớp">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
             <select id="qb-filter-dang" class="form-select" aria-label="Lọc theo dạng bài">
               <option value="all">Tất cả dạng bài</option>
               <option value="tim_cuc_tri">Tìm cực trị</option>
@@ -113,10 +120,9 @@
             </select>
             <select id="qb-filter-diff" class="form-select" aria-label="Lọc theo độ khó">
               <option value="all">Tất cả độ khó</option>
-              <option value="nhan_biet">Nhận biết</option>
-              <option value="thong_hieu">Thông hiểu</option>
+              <option value="nhan_biet">Nhận biết (Dễ)</option>
+              <option value="thong_hieu">Thông hiểu (TB)</option>
               <option value="van_dung">Vận dụng</option>
-              <option value="van_dung_cao">Vận dụng cao</option>
             </select>
             <select id="qb-filter-status" class="form-select" aria-label="Lọc theo trạng thái">
               <option value="all">Tất cả trạng thái</option>
@@ -126,6 +132,7 @@
           </div>
 
           <div id="qb-list-rows" class="list-rows"></div>
+          <div id="qb-pagination" class="pagination-bar is-hidden"></div>
         </section>
 
         <section
@@ -208,10 +215,9 @@
             <div class="form-group">
               <label class="form-label" for="q-difficulty">Độ khó</label>
               <select id="q-difficulty" class="form-select">
-                <option value="nhan_biet">Nhận biết</option>
-                <option value="thong_hieu" selected>Thông hiểu</option>
+                <option value="nhan_biet">Nhận biết (Dễ)</option>
+                <option value="thong_hieu" selected>Thông hiểu (Trung bình)</option>
                 <option value="van_dung">Vận dụng</option>
-                <option value="van_dung_cao">Vận dụng cao</option>
               </select>
             </div>
             <div class="form-group">

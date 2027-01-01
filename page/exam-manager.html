@@ -79,14 +79,47 @@
         </section>
 
         <section class="list-panel" aria-labelledby="exam-list-heading">
-          <h2 id="exam-list-heading" class="card-title">Danh sách đề thi</h2>
+          <div class="card-header">
+            <h2 id="exam-list-heading" class="card-title">Danh sách đề luyện tập theo bài học</h2>
+            <span id="exam-count-badge" class="badge badge-primary">0 đề</span>
+          </div>
+          <div class="filter-bar" role="search" aria-label="Lọc đề luyện tập">
+            <input
+              type="search"
+              id="exam-filter-search"
+              class="form-control"
+              placeholder="Tìm tên bài học, mã đề..."
+            />
+            <select id="exam-filter-grade" class="form-select" aria-label="Lọc khối lớp">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
+            <select id="exam-filter-status" class="form-select" aria-label="Lọc trạng thái đề">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="published">Đang mở</option>
+              <option value="draft">Bản nháp</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+          </div>
           <div id="exam-list-rows" class="list-rows"></div>
+          <div id="exam-pagination" class="pagination-bar is-hidden"></div>
         </section>
 
         <section class="list-panel" aria-labelledby="attempt-list-heading">
-          <h2 id="attempt-list-heading" class="card-title">
-            Danh sách bài nộp &amp; Chấm phản hồi
-          </h2>
+          <div class="card-header">
+            <h2 id="attempt-list-heading" class="card-title">
+              Danh sách bài nộp &amp; Đánh giá mức độ hiểu bài
+            </h2>
+            <select id="attempt-mastery-filter" class="form-select" aria-label="Lọc theo mức độ hiểu bài">
+              <option value="all">Tất cả mức độ hiểu bài</option>
+              <option value="chua_hieu">Chưa hiểu bài (&lt; 5.0)</option>
+              <option value="nam_co_ban">Mới nắm cơ bản</option>
+              <option value="hieu_kha">Hiểu khá</option>
+              <option value="thanh_thao">Hiểu sâu / Thành thạo</option>
+            </select>
+          </div>
           <div id="attempt-list-rows" class="list-rows"></div>
         </section>
 
@@ -153,13 +186,13 @@
               <select id="exam-topic" class="form-select"></select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="exam-duration">Thời gian làm bài (phút)</label>
+              <label class="form-label" for="exam-duration">Thời gian làm bài (phút — nhập 0 nếu không giới hạn)</label>
               <input
                 type="number"
                 id="exam-duration"
                 class="form-control"
-                min="5"
-                value="45"
+                min="0"
+                value="0"
                 required
               />
             </div>
@@ -195,6 +228,8 @@
         </div>
 
         <p id="grade-attempt-summary" class="text-note"></p>
+
+        <div id="grade-mastery-box" class="mastery-box mb-3 is-hidden"></div>
 
         <div id="grade-attempt-answers" class="attempt-answer-list"></div>
 
