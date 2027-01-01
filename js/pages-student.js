@@ -595,14 +595,10 @@
     const container = document.getElementById("quizContainer");
     if (!container) return;
 
-    const timerBadge = document.getElementById("timerBadge");
     const submitBtn = document.getElementById("submitQuizBtn");
     const retryWrongBtn = document.getElementById("retryWrongBtn");
     const resultBanner = document.getElementById("resultBanner");
     const scoreText = document.getElementById("scoreText");
-    const quizTitleEl = document.getElementById("quizTitle");
-    const quizGradeFilter = document.getElementById("quizGradeFilter");
-    const quizExamSelect = document.getElementById("quizExamSelect");
     const quizAnsweredBadge = document.getElementById("quizAnsweredBadge");
     const quizBackToLessonBtn = document.getElementById("quizBackToLessonBtn");
     const quizMasteryBadge = document.getElementById("quizMasteryBadge");
@@ -640,15 +636,6 @@
 
     const updateQuizHeader = () => {
       const count = activeQuestions.length;
-      if (quizTitleEl) {
-        if (isRetryMode) {
-          quizTitleEl.textContent = `Làm lại câu sai (${count} câu)`;
-        } else if (currentExam && currentExam.title) {
-          quizTitleEl.textContent = `${currentExam.title} (${count} câu)`;
-        } else {
-          quizTitleEl.textContent = `Bài tập luyện theo bài học (${count} câu)`;
-        }
-      }
       if (quizAnsweredBadge) {
         const answered = activeQuestions.filter((q) => Boolean(userAnswers[String(q.id)])).length;
         quizAnsweredBadge.textContent = `Đã chọn: ${answered} / ${count}`;
@@ -660,7 +647,6 @@
     const startElapsedClock = () => {
       if (timerId) clearInterval(timerId);
       elapsedSec = 0;
-      if (timerBadge) timerBadge.textContent = "∞ Không giới hạn thời gian";
       timerId = setInterval(() => {
         if (submitted) {
           clearInterval(timerId);
@@ -855,47 +841,6 @@
       showToast(`Đã nộp bài: ${correctCount}/${activeQuestions.length} câu đúng — ${mastery.label}.`, "success");
     };
 
-    const populateExamSelect = (selectedId) => {
-      if (!quizExamSelect) return;
-      const gradeVal = quizGradeFilter ? quizGradeFilter.value : "all";
-      const list =
-        gradeVal === "all"
-          ? allExams
-          : allExams.filter((ex) => String(ex.grade || "") === String(gradeVal));
-
-      if (list.length === 0) {
-        quizExamSelect.innerHTML = `<option value="">Không có đề luyện cho khối lớp này</option>`;
-        return list;
-      }
-
-      const byGrade = { 10: [], 11: [], 12: [] };
-      list.forEach((ex) => {
-        const g = Number(ex.grade) || 12;
-        if (!byGrade[g]) byGrade[g] = [];
-        byGrade[g].push(ex);
-      });
-      quizExamSelect.innerHTML = [10, 11, 12]
-        .map((g) => {
-          const items = byGrade[g] || [];
-          if (!items.length) return "";
-          const opts = items
-            .map((ex) => {
-              const tag = ex.lessonId ? `[${String(ex.lessonId).toUpperCase()}] ` : "";
-              return `<option value="${escapeHtml(ex.id)}">${tag}${escapeHtml(ex.title)}</option>`;
-            })
-            .join("");
-          return `<optgroup label="Toán Lớp ${g} (${items.length} đề)">${opts}</optgroup>`;
-        })
-        .join("");
-
-      if (selectedId && list.some((ex) => String(ex.id) === String(selectedId))) {
-        quizExamSelect.value = selectedId;
-      } else if (list[0]) {
-        quizExamSelect.value = list[0].id;
-      }
-      return list;
-    };
-
     const loadSelectedExam = (examObj, fallbackLessonId, fallbackTopicId) => {
       currentExam = examObj || null;
       isRetryMode = false;
@@ -980,25 +925,17 @@
       renderQuestions();
     });
 
-    quizGradeFilter?.addEventListener("change", () => {
-      const list = populateExamSelect(null);
-      if (list && list[0]) {
-        loadSelectedExam(list[0], list[0].lessonId, list[0].topicId);
-      }
-    });
-
-    quizExamSelect?.addEventListener("change", () => {
-      const chosen = allExams.find((ex) => String(ex.id) === String(quizExamSelect.value)) || null;
-      loadSelectedExam(chosen, chosen?.lessonId || null, chosen?.topicId || null);
-    });
-
     toggleSectionState("quizStates", [container], "loading");
     try {
       const api = getApi();
       const params = new URLSearchParams(window.location.search);
-      const urlLessonId = params.get("lessonId");
+      let savedLessonId = null;
+      try {
+        savedLessonId = window.localStorage.getItem("mathviz_last_lesson_id");
+      } catch {}
       const urlExamId = params.get("examId");
       const urlTopicId = params.get("topicId");
+      const urlLessonId = params.get("lessonId") || (!urlExamId && !urlTopicId ? savedLessonId : null);
       if (api) {
         const [loadedQs, loadedExams] = await Promise.all([
           api.getAll("questions"),
@@ -1026,10 +963,6 @@
         initialExam = allExams.find((ex) => ex.lessonId === "l-61") || allExams[0];
       }
 
-      if (quizGradeFilter && initialExam && (urlLessonId || urlExamId || urlTopicId)) {
-        quizGradeFilter.value = String(initialExam.grade || "all");
-      }
-      populateExamSelect(initialExam ? initialExam.id : null);
       loadSelectedExam(initialExam, urlLessonId, urlTopicId);
     } catch {
       toggleSectionState("quizStates", [container], "error");
@@ -2656,6 +2589,9 @@
         }
       }
       const targetLid = matched ? String(matched.id) : String(tool.lessonId || tool.id);
+      try {
+        window.localStorage.setItem("mathviz_last_lesson_id", targetLid);
+      } catch {}
       if (lessonPracticeLink) {
         lessonPracticeLink.href = `quiz-taking.html?lessonId=${encodeURIComponent(targetLid)}`;
         lessonPracticeLink.textContent = "Làm bài tập bài này (15 câu) →";
