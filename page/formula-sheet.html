@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng công thức Toán THPT — MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="lesson-view.html" class="brand-logo">
+        <span class="brand-mark">∑</span>
+        <span>MathViz THPT</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Điều hướng học sinh">
+        <a href="lesson-view.html" class="topbar-link">Bài giảng</a>
+        <a href="quiz-taking.html" class="topbar-link">Làm đề luyện</a>
+        <a href="mock-exam.html" class="topbar-link">Thi thử</a>
+        <a href="my-progress.html" class="topbar-link">Tiến độ</a>
+        <a href="formula-sheet.html" class="topbar-link active" aria-current="page">Công thức</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="pinnedCount" class="badge badge-secondary">Đã ghim: 0</span>
+        <a href="profile.html" class="user-pill user-pill--compact">
+          <span class="badge badge-primary user-pill-avatar">MQ</span>
+          <span class="user-pill-name">Minh Quân</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Bảng công thức Toán THPT</h1>
+        <p class="page-subtitle">Tìm kiếm nhanh và ghim các công thức hay quên để ôn tập trước giờ thi</p>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="toolbar">
+        <div class="toolbar-group toolbar-group--search">
+          <input type="search" id="formulaSearch" class="form-control" placeholder="Tìm công thức (vd: Đạo hàm, Thể tích, Logarit)...">
+        </div>
+        <div class="toolbar-group">
+          <select id="formulaTopic" class="form-select">
+            <option value="all">Tất cả chuyên đề</option>
+            <option value="Đạo hàm">Đạo hàm</option>
+            <option value="Logarit">Logarit</option>
+            <option value="Hình học 3D">Hình học 3D</option>
+          </select>
+          <label class="flex items-center gap-2 check-label">
+            <input type="checkbox" id="onlyPinnedCheck"> Chỉ hiện đã ghim
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="formulaList" class="list-rows"></div>
+
+    <section class="state-grid is-hidden mt-4" id="formulaStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+        <h2 class="state-title">Không tìm thấy công thức phù hợp</h2>
+        <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc bỏ lọc chuyên đề / đã ghim.</p>
+        <button type="button" class="btn btn-primary btn-sm">Xóa bộ lọc</button>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h2 class="state-title">Không thể tải bảng công thức</h2>
+        <p class="state-desc">Đã xảy ra sự cố khi nạp dữ liệu công thức. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages-student.js"></script>
+</body>
+</html>
+

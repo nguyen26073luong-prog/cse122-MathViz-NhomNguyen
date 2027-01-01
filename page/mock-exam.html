@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thi thử toàn đề 90 phút — MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="lesson-view.html" class="brand-logo">
+        <span class="brand-mark">∑</span>
+        <span>MathViz THPT</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Điều hướng học sinh">
+        <a href="lesson-view.html" class="topbar-link">Bài giảng</a>
+        <a href="quiz-taking.html" class="topbar-link">Làm đề luyện</a>
+        <a href="mock-exam.html" class="topbar-link active" aria-current="page">Thi thử</a>
+        <a href="my-progress.html" class="topbar-link">Tiến độ</a>
+        <a href="formula-sheet.html" class="topbar-link">Công thức</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="examTimer" class="badge badge-danger badge-timer">90:00</span>
+        <button type="button" id="submitExamBtn" class="btn btn-primary btn-sm">Nộp bài thi</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Phòng thi thử THPT Quốc gia — 50 câu / 90 phút</h1>
+        <p class="page-subtitle">Tô đáp án trên phiếu OMR bên phải. Hệ thống sẽ cảnh báo nếu còn câu bỏ trống.</p>
+      </div>
+      <span id="answeredCount" class="badge badge-primary">Đã tô: 0 / 50</span>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-4">
+      <button type="button" id="modePdfBtn" class="btn btn-primary btn-sm btn-pill">📄 Kho 60 đề thi PDF</button>
+      <button type="button" id="modeMcqBtn" class="btn btn-secondary btn-sm btn-pill">⚡ Đề trắc nghiệm 50 câu</button>
+    </div>
+
+    <div id="examResult" class="card card--success is-hidden mb-4">
+      <h2 class="card-title" id="examScoreTitle">Điểm quy đổi THPT: 0.0 / 10.0</h2>
+      <p class="text-muted mt-2" id="examScoreMeta"></p>
+    </div>
+
+    <div id="pdfExamPanel" class="form-row-2 exam-layout">
+      <section class="card">
+        <div class="toolbar mb-3">
+          <div class="toolbar-group">
+            <select id="pdfExamGradeFilter" class="form-select" aria-label="Lọc khối lớp">
+              <option value="all">Tất cả lớp</option>
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
+            <select id="pdfExamTermFilter" class="form-select" aria-label="Lọc kỳ thi">
+              <option value="all">Tất cả kỳ</option>
+              <option value="GK1">GK1</option>
+              <option value="CK1">CK1</option>
+              <option value="GK2">GK2</option>
+              <option value="CK2">CK2</option>
+            </select>
+            <select id="pdfExamSelect" class="form-select" aria-label="Chọn đề PDF"></select>
+          </div>
+          <button type="button" id="jumpSolutionBtn" class="btn btn-outline btn-sm">Xem lời giải PDF</button>
+        </div>
+        <iframe id="mockPdfFrame" title="Đề thi PDF" width="100%" height="460" src=""></iframe>
+        <p id="mockPdfNotice" class="text-muted m-0 mt-2"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title mb-3">Phiếu trả lời 3 phần chuẩn Bộ GD&amp;ĐT</h2>
+        <div id="pdfAnswerSheet" class="form-stack"></div>
+        <button type="button" id="submitPdfExamBtn" class="btn btn-primary mt-4">Nộp bài PDF &amp; Chấm điểm</button>
+      </section>
+    </div>
+
+    <div id="mcqExamPanel" class="form-row-2 exam-layout is-hidden">
+      <section class="card">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h2 class="card-title m-0">Đề thi 50 câu (10 câu / trang)</h2>
+          <div id="mcqPagination" class="flex gap-2"></div>
+        </div>
+        <div id="mcqQuestionsList" class="form-stack"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title mb-4">Phiếu tô đáp án OMR (50 câu)</h2>
+        <div id="omrGrid" class="omr-grid"></div>
+      </section>
+    </div>
+
+    <section class="state-grid is-hidden mt-4" id="mockExamStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+        <h2 class="state-title">Hiện chưa có đề thi thử đang mở</h2>
+        <p class="state-desc">Bạn có thể làm đề luyện nhanh trong lúc chờ giáo viên mở đề mới.</p>
+        <a href="quiz-taking.html" class="btn btn-primary btn-sm">Làm đề luyện</a>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h2 class="state-title">Không thể tải đề thi thử</h2>
+        <p class="state-desc">Mất kết nối khi tải đề thi hoặc nộp bài. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages-student.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư viện đề mẫu — MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">∑</span>
+        <span>MathViz THPT</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="topbar-link">Trang chủ</a>
+        <a href="topics.html" class="topbar-link">Chuyên đề</a>
+        <a href="sample-library.html" class="topbar-link active" aria-current="page">Thư viện đề mẫu</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Đăng ký miễn phí</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Thư viện đề minh họa &amp; Mẹo giải nhanh</h1>
+        <p class="page-subtitle">Xem trước cấu trúc đề thi THPT Quốc gia và các câu hỏi mẫu kèm bẫy thường gặp</p>
+      </div>
+      <a href="login.html" class="btn btn-primary">Đăng nhập để thi thử 50 câu</a>
+    </div>
+
+    <div class="card mb-4">
+      <div class="toolbar">
+        <div class="toolbar-group toolbar-group--search">
+          <input type="search" id="sampleSearchInput" class="form-control" placeholder="Tìm đề thi PDF (vd: Giữa kỳ 1, Cuối kỳ 2, Lớp 12)...">
+        </div>
+        <div class="toolbar-group">
+          <select id="sampleGradeFilter" class="form-select" aria-label="Lọc theo khối lớp">
+            <option value="all">Tất cả khối lớp</option>
+            <option value="12">Lớp 12</option>
+            <option value="11">Lớp 11</option>
+            <option value="10">Lớp 10</option>
+          </select>
+          <select id="sampleTermFilter" class="form-select" aria-label="Lọc theo kỳ thi">
+            <option value="all">Tất cả kỳ thi</option>
+            <option value="GK1">Giữa kỳ 1 (GK1)</option>
+            <option value="CK1">Cuối kỳ 1 (CK1)</option>
+            <option value="GK2">Giữa kỳ 2 (GK2)</option>
+            <option value="CK2">Cuối kỳ 2 (CK2)</option>
+          </select>
+          <button type="button" id="sampleResetBtn" class="btn btn-outline btn-sm">Xóa bộ lọc</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-panel mb-4">
+      <div class="card-header mb-0">
+        <h2 class="card-title">Đề minh họa chuẩn cấu trúc</h2>
+        <span id="sampleCountBadge" class="badge badge-primary">60 đề PDF</span>
+      </div>
+      <div id="sampleExamList" class="list-rows"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Câu hỏi mẫu kèm Mẹo giải nhanh &amp; Bẫy thường gặp</h2>
+        <span class="badge badge-primary">Khảo sát hàm số</span>
+      </div>
+      <p class="font-semibold mb-3">
+        Câu 1: Cho hàm số y = x³ - 3x² + 2. Số điểm cực trị của hàm số đã cho là bao nhiêu?
+      </p>
+      <div class="form-row-2 mb-4">
+        <div class="list-row"><span>A. 0</span></div>
+        <div class="list-row"><span>B. 1</span></div>
+        <div class="list-row list-row--correct">
+          <strong>C. 2 (Đáp án đúng)</strong>
+        </div>
+        <div class="list-row"><span>D. 3</span></div>
+      </div>
+      <div class="form-row-2">
+        <div class="card card--info card--compact">
+          <strong class="text-primary">Mẹo giải nhanh</strong>
+          <p class="text-muted mt-2">Đạo hàm y' = 3x² - 6x = 0 có 2 nghiệm phân biệt x = 0 và x = 2 nên hàm bậc 3 luôn có 2 cực trị.</p>
+        </div>
+        <div class="card card--warning card--compact">
+          <strong class="text-warning">Bẫy thường gặp</strong>
+          <p class="text-muted mt-2">Nhiều bạn nhầm y' = 0 có nghiệm kép vẫn tính là cực trị. Nhớ: phải đổi dấu qua nghiệm mới là cực trị!</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="state-grid is-hidden mt-4" id="sampleStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+        <h2 class="state-title">Chưa có đề minh họa nào</h2>
+        <p class="state-desc">Thư viện đề mẫu đang được cập nhật, vui lòng quay lại sau.</p>
+        <a href="topics.html" class="btn btn-primary btn-sm">Xem chuyên đề</a>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h2 class="state-title">Không thể tải thư viện đề mẫu</h2>
+        <p class="state-desc">Đã xảy ra sự cố khi tải dữ liệu đề minh họa. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages-student.js"></script>
+</body>
+</html>

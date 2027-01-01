@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Chuyên đề &amp; Thứ tự bài giảng — MathViz THPT Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="mobile-topbar">
+      <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+      <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Mở menu điều hướng" aria-controls="adminSidebar" aria-expanded="false">☰</button>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="adminSidebar" aria-label="Điều hướng Quản trị viên">
+      <div class="sidebar-header">
+        <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+        <span class="badge badge-secondary">Quản trị viên</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu quản trị">
+        <a href="admin-dashboard.html" class="sidebar-link">Tổng quan hệ thống</a>
+        <a href="admin-users.html" class="sidebar-link">Quản lý tài khoản</a>
+        <a href="admin-topics.html" class="sidebar-link active" aria-current="page">Quản lý chuyên đề</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-link">Hồ sơ cá nhân</a>
+        <a href="login.html" class="sidebar-link js-logout-link">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Chuyên đề &amp; Thứ tự bài giảng</h1>
+          <p class="page-subtitle">Thêm/sửa chuyên đề, sắp xếp thứ tự hiển thị và hủy/khôi phục mềm không mất dữ liệu</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnAddTopic">+ Thêm chuyên đề</button>
+      </header>
+
+      <section class="kpi-grid kpi-grid--4" aria-label="Thống kê chuyên đề theo khối lớp">
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--primary" id="kpiGrade12">0</p>
+          <h2 class="kpi-label">Chuyên đề Lớp 12</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--secondary" id="kpiGrade11">0</p>
+          <h2 class="kpi-label">Chuyên đề Lớp 11</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--success" id="kpiGrade10">0</p>
+          <h2 class="kpi-label">Chuyên đề Lớp 10</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--warning" id="kpiPendingTopics">0 / 0</p>
+          <h2 class="kpi-label">Chờ duyệt / Đã hủy</h2>
+        </article>
+      </section>
+
+      <section class="card" aria-label="Bộ lọc tìm kiếm chuyên đề">
+        <div class="toolbar">
+          <div class="toolbar-group toolbar-group--search">
+            <input type="search" id="topicSearchInput" class="form-control" placeholder="Tìm theo tên chuyên đề hoặc mô tả...">
+          </div>
+          <div class="toolbar-group">
+            <select id="topicGradeFilter" class="form-select" aria-label="Lọc theo khối lớp">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="12">Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+            <select id="topicBranchFilter" class="form-select" aria-label="Lọc theo phân môn">
+              <option value="all">Tất cả phân môn</option>
+              <option value="Giải tích">Giải tích</option>
+              <option value="Đại số">Đại số</option>
+              <option value="Hình học">Hình học</option>
+              <option value="Xác suất - Thống kê">Xác suất - Thống kê</option>
+            </select>
+            <select id="topicStatusFilter" class="form-select" aria-label="Lọc theo trạng thái">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Đang mở</option>
+              <option value="pending">Chờ duyệt</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+            <button type="button" id="topicResetFilterBtn" class="btn btn-outline btn-sm">Xóa bộ lọc</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="list-panel" aria-labelledby="topicListHeading">
+        <div class="card-header mb-0">
+          <h2 class="card-title" id="topicListHeading">Danh mục chuyên đề toàn trường</h2>
+          <span class="badge badge-primary" id="topicResultCount">0 chuyên đề</span>
+        </div>
+        <ul class="list-rows" id="adminTopicsList"></ul>
+      </section>
+
+      <section class="state-grid is-hidden" id="admin-topics-states" aria-label="Các trạng thái giao diện">
+        <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text--short"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </article>
+        <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+          <h2 class="state-title">Chưa có chuyên đề nào phù hợp</h2>
+          <p class="state-desc">Hãy thêm chuyên đề mới hoặc xóa bộ lọc khối lớp / phân môn.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="topicEmptyAddBtn">+ Thêm chuyên đề</button>
+        </article>
+        <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+          <h2 class="state-title">Không thể tải danh mục chuyên đề</h2>
+          <p class="state-desc">Đã xảy ra sự cố khi kết nối dữ liệu chuyên đề. Vui lòng thử lại.</p>
+          <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="topic-form-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="topicFormModalTitle">
+    <div class="modal modal--wide">
+      <div class="modal-header">
+        <h2 class="card-title" id="topicFormModalTitle">Thêm chuyên đề mới</h2>
+        <button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>
+      </div>
+      <form id="topicForm" class="form-stack" novalidate>
+        <input type="hidden" id="topicFormId">
+        <div class="form-group">
+          <label class="form-label" for="topicFormTitle">Tên chuyên đề</label>
+          <input type="text" id="topicFormTitle" class="form-control" placeholder="VD: Ứng dụng Tích phân tính diện tích &amp; thể tích" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="topicFormGrade">Khối lớp</label>
+            <select id="topicFormGrade" class="form-select">
+              <option value="12">Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="topicFormBranch">Phân môn</label>
+            <select id="topicFormBranch" class="form-select">
+              <option value="Giải tích">Giải tích</option>
+              <option value="Đại số">Đại số</option>
+              <option value="Hình học">Hình học</option>
+              <option value="Xác suất - Thống kê">Xác suất - Thống kê</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="topicFormOrder">Thứ tự hiển thị</label>
+            <input type="number" id="topicFormOrder" class="form-control" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="topicFormLessonCount">Số bài giảng dự kiến</label>
+            <input type="number" id="topicFormLessonCount" class="form-control" min="0" value="6" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="topicFormStatus">Trạng thái</label>
+          <select id="topicFormStatus" class="form-select">
+            <option value="active">Đang mở</option>
+            <option value="pending">Chờ duyệt</option>
+            <option value="cancelled">Đã hủy</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="topicFormDesc">Mô tả ngắn</label>
+          <textarea id="topicFormDesc" class="form-textarea" rows="3" placeholder="Tóm tắt trọng tâm kiến thức của chuyên đề..."></textarea>
+        </div>
+        <p class="form-error is-hidden" id="topicFormError" role="alert"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>
+          <button type="submit" class="btn btn-primary btn-sm">Lưu chuyên đề</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+  <script src="../js/pages-manage.js"></script>
+</body>
+</html>

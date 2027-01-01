@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản mới — MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="centered-page">
+  <main class="centered-main">
+    <section class="auth-card" aria-labelledby="registerHeading">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">∑</span>
+        <span>MathViz THPT</span>
+      </a>
+      <span class="badge badge-secondary">Tạo tài khoản mới</span>
+      <h1 class="auth-title" id="registerHeading">Đăng ký học Toán cùng MathViz</h1>
+
+      <form class="form-stack" id="registerForm" action="#" method="post" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="registerFullName">Họ và tên</label>
+          <input
+            class="form-control"
+            type="text"
+            id="registerFullName"
+            name="fullName"
+            placeholder="Nguyễn Minh Quân"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="registerEmail">Email</label>
+          <input
+            class="form-control"
+            type="email"
+            id="registerEmail"
+            name="email"
+            placeholder="minhquan.12a1@thpt.edu.vn"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="registerRole">Vai trò &amp; Khối lớp</label>
+          <div class="form-row-2">
+            <select class="form-select" id="registerRole" name="role" aria-label="Vai trò">
+              <option value="student" selected>Học sinh</option>
+              <option value="teacher">Giáo viên (chờ duyệt)</option>
+            </select>
+            <select class="form-select" id="registerGrade" name="grade" aria-label="Khối lớp">
+              <option value="12" selected>Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+          </div>
+          <p class="form-hint" id="registerRoleHint">Chọn khối lớp để hệ thống gợi ý lộ trình Toán phù hợp.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="registerPassword">Mật khẩu</label>
+          <input
+            class="form-control"
+            type="password"
+            id="registerPassword"
+            name="password"
+            placeholder="Tối thiểu 6 ký tự"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <div class="form-links">
+          <span class="text-muted">Đã có tài khoản?</span>
+          <a href="login.html">Đăng nhập ngay</a>
+        </div>
+
+        <p class="form-error is-hidden" id="registerError" role="alert">Email đã tồn tại hoặc thông tin chưa hợp lệ.</p>
+        <div class="card card--success card--compact is-hidden" id="registerSuccess">
+          <strong class="text-success">Tạo tài khoản thành công!</strong> Đang chuyển đến trang đăng nhập...
+        </div>
+        <div class="state-card state-card--loading is-hidden" id="registerLoading" aria-label="Đang tạo tài khoản">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary btn-block">Tạo tài khoản</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+  <script src="../js/pages-manage.js"></script>
+</body>
+</html>

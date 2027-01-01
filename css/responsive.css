@@ -1,0 +1,361 @@
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 220px;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .main-content {
+    padding: var(--space-6);
+    gap: var(--space-5);
+  }
+
+  .kpi-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .state-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-layout,
+  .lab-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .modal--wide {
+    max-width: 94vw;
+  }
+
+  .list-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .list-row-title {
+    flex: 1 1 100%;
+  }
+
+  .list-row-meta {
+    flex: 1 1 auto;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    height: 60px;
+    padding: 0 var(--space-4);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 45;
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 55;
+    width: 260px;
+    max-width: 82vw;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--shadow-md);
+    will-change: transform;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  .sidebar-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 60px;
+    padding: var(--space-2) 0;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+  }
+
+  .brand-logo {
+    font-size: var(--text-lg);
+  }
+
+  .topbar-nav {
+    display: none;
+  }
+
+  .topbar-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+    order: 3;
+    gap: 4px;
+  }
+
+  .topbar-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+    font-size: 1.05rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .topbar-actions {
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    min-height: auto;
+    max-width: 100%;
+  }
+
+  .topbar-actions .btn {
+    padding: 7px 10px;
+    font-size: var(--text-xs);
+  }
+
+  .user-pill-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-layout,
+  .main-content {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .main-content {
+    padding: var(--space-5) var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .card-header {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .page-header .btn {
+    width: 100%;
+  }
+
+  .page-title {
+    font-size: var(--text-xl);
+  }
+
+  .kpi-grid,
+  .kpi-grid--4,
+  .state-grid,
+  .form-row-2,
+  .exam-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    padding: var(--space-4);
+    gap: var(--space-5);
+  }
+
+  .hero-title {
+    font-size: var(--text-3xl);
+  }
+
+  .page-main,
+  .page-main--lg {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-8);
+  }
+
+  .progress-chart {
+    gap: var(--space-2);
+  }
+
+  .list-panel,
+  .card {
+    padding: var(--space-4);
+  }
+
+  .list-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .list-row-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-group {
+    width: 100%;
+  }
+
+  .toolbar-group--search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .toolbar-group .form-control,
+  .toolbar-group .form-select {
+    flex: 1 1 100%;
+  }
+
+  .modal,
+  .modal--wide {
+    max-width: 100%;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .pdf-viewer-frame {
+    height: 420px;
+  }
+
+  .sgk-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lesson-selector-grid,
+  .exam-picker-grid,
+  .short-answer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .omr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .viz-canvas {
+    height: 260px;
+    max-height: 260px;
+  }
+
+  .centered-main {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .auth-card,
+  .error-card {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .auth-title {
+    font-size: var(--text-2xl);
+  }
+
+  .error-title {
+    font-size: var(--text-xl);
+  }
+
+  .error-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .error-actions .btn {
+    width: 100%;
+  }
+
+  .toast-container {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card,
+  .error-card {
+    padding: var(--space-5);
+    gap: 14px;
+  }
+
+  .error-code {
+    font-size: 3.5rem;
+  }
+
+  .btn {
+    padding: 10px 14px;
+  }
+}

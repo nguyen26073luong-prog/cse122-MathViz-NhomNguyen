@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Hệ thống — MathViz THPT Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="mobile-topbar">
+      <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+      <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Mở menu điều hướng" aria-controls="adminSidebar" aria-expanded="false">☰</button>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="adminSidebar" aria-label="Điều hướng Quản trị viên">
+      <div class="sidebar-header">
+        <a href="admin-dashboard.html" class="brand-logo">MathViz THPT</a>
+        <span class="badge badge-secondary">Quản trị viên</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu quản trị">
+        <a href="admin-dashboard.html" class="sidebar-link active" aria-current="page">Tổng quan hệ thống</a>
+        <a href="admin-users.html" class="sidebar-link">Quản lý tài khoản</a>
+        <a href="admin-topics.html" class="sidebar-link">Quản lý chuyên đề</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-link">Hồ sơ cá nhân</a>
+        <a href="login.html" class="sidebar-link js-logout-link">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Tổng quan Hệ thống MathViz THPT</h1>
+          <p class="page-subtitle">Thống kê trực tiếp từ dữ liệu hệ thống và duyệt nhanh yêu cầu chờ xử lý</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnSystemConfig" aria-controls="system-config-modal">Cấu hình hệ thống</button>
+      </header>
+
+      <section class="kpi-grid kpi-grid--4" aria-label="Thống kê tổng quan hệ thống">
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--primary" id="kpiTotalUsers">0</p>
+          <h2 class="kpi-label">Tổng tài khoản</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--secondary" id="kpiTotalTopics">0</p>
+          <h2 class="kpi-label">Chuyên đề đang mở</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--warning" id="kpiTotalExams">0</p>
+          <h2 class="kpi-label">Đề thi hoạt động</h2>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-value kpi-value--success" id="kpiTotalAttempts">0</p>
+          <h2 class="kpi-label">Lượt làm bài</h2>
+        </article>
+      </section>
+
+      <section class="list-panel" aria-labelledby="pendingTeachersHeading">
+        <div class="card-header mb-0">
+          <h2 class="card-title" id="pendingTeachersHeading">Duyệt nhanh tài khoản Giáo viên</h2>
+          <span class="badge badge-warning" id="pendingTeacherCount">0 chờ duyệt</span>
+        </div>
+        <ul class="list-rows" id="pendingTeachersList"></ul>
+      </section>
+
+      <section class="list-panel" aria-labelledby="pendingTopicsHeading">
+        <div class="card-header mb-0">
+          <h2 class="card-title" id="pendingTopicsHeading">Duyệt chuyên đề do Giáo viên đề xuất</h2>
+          <span class="badge badge-warning" id="pendingTopicCount">0 chờ duyệt</span>
+        </div>
+        <ul class="list-rows" id="pendingTopicsList"></ul>
+      </section>
+
+      <section class="list-panel" aria-labelledby="recentActivitiesHeading">
+        <h2 class="card-title" id="recentActivitiesHeading">Tóm tắt trạng thái hệ thống</h2>
+        <ul class="list-rows" id="recentActivitiesList"></ul>
+      </section>
+
+      <section class="state-grid is-hidden" id="admin-dashboard-states" aria-label="Các trạng thái giao diện">
+        <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text--short"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </article>
+        <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+          <h2 class="state-title">Chưa có hoạt động quản trị nào</h2>
+          <p class="state-desc">Các thao tác duyệt tài khoản và chuyên đề sẽ hiển thị tại đây.</p>
+          <button type="button" class="btn btn-primary btn-sm">Làm mới dữ liệu</button>
+        </article>
+        <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+          <h2 class="state-title">Không thể tải thống kê hệ thống</h2>
+          <p class="state-desc">Đã xảy ra sự cố kết nối máy chủ dữ liệu. Vui lòng thử lại.</p>
+          <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="system-config-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="systemConfigHeading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="systemConfigHeading">Cấu hình hệ thống MathViz THPT</h2>
+        <button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>
+      </div>
+      <form id="systemConfigForm" class="form-stack" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="cfgSiteName">Tên hệ thống</label>
+          <input type="text" id="cfgSiteName" class="form-control" value="MathViz THPT" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cfgAcademicYear">Năm học áp dụng</label>
+          <input type="text" id="cfgAcademicYear" class="form-control" value="2026–2027" required>
+        </div>
+        <label class="flex items-center gap-2 check-label">
+          <input type="checkbox" id="cfgAllowRegister" checked>
+          Cho phép Giáo viên tự đăng ký (ở trạng thái chờ duyệt)
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger btn-sm" id="resetDemoDataBtn">Khôi phục dữ liệu mẫu</button>
+          <button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>
+          <button type="submit" class="btn btn-primary btn-sm">Lưu cấu hình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+  <script src="../js/pages-manage.js"></script>
+</body>
+</html>

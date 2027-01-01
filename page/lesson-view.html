@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học bài tương tác — MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="lesson-view.html" class="brand-logo">
+        <span class="brand-mark">∑</span>
+        <span>MathViz THPT</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Điều hướng học sinh">
+        <a href="lesson-view.html" class="topbar-link active" aria-current="page">Bài giảng</a>
+        <a href="quiz-taking.html" class="topbar-link">Làm đề luyện</a>
+        <a href="mock-exam.html" class="topbar-link">Thi thử</a>
+        <a href="my-progress.html" class="topbar-link">Tiến độ</a>
+        <a href="formula-sheet.html" class="topbar-link">Công thức</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="profile.html" class="user-pill">
+          <span class="badge badge-primary user-pill-avatar">MQ</span>
+          <span class="user-pill-name">Minh Quân (12A1)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="card mb-4">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <select id="lessonGradeFilter" class="form-select" aria-label="Chọn khối lớp">
+            <option value="all">Tất cả khối lớp</option>
+            <option value="G10">Toán 10</option>
+            <option value="G11">Toán 11</option>
+            <option value="G12">Toán 12</option>
+          </select>
+          <select id="lessonChapterSelect" class="form-select" aria-label="Chọn chương"></select>
+          <select id="lessonSelect" class="form-select" aria-label="Chọn bài học"></select>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" id="prevLessonBtn" class="btn btn-outline btn-sm">← Bài trước</button>
+          <button type="button" id="nextLessonBtn" class="btn btn-outline btn-sm">Bài tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson-grid">
+      <section class="card lesson-card">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="leftTabSummaryBtn" class="btn btn-primary btn-sm btn-pill">📝 Tóm tắt bài</button>
+          <button type="button" id="leftTabPdfBtn" class="btn btn-secondary btn-sm btn-pill">📖 Đọc SGK gốc</button>
+        </div>
+
+        <div id="leftPanelSummary" class="lesson-panel">
+          <div>
+            <span id="lessonTopicBadge" class="badge badge-primary">Chương 1 • Khảo sát hàm số</span>
+          </div>
+          <h1 id="lessonTitle" class="page-title lesson-title">Bài 2: Cực trị của hàm số bậc 3</h1>
+
+          <div id="lessonBody" class="lesson-body">
+            <p class="m-0">Xét hàm số <strong>y = ax³ + bx² + cx + d</strong> (a ≠ 0). Đạo hàm <strong>y' = 3ax² + 2bx + c</strong>.</p>
+          </div>
+
+          <aside id="tipBox" class="tip-box">
+            <strong class="tip-box-title">💡 Mẹo giải nhanh &amp; Bẫy thường gặp</strong>
+            <p class="tip-box-text">Bẫy hay gặp: Quên kiểm tra trường hợp hệ số a = 0 khi đề bài chứa tham số m!</p>
+            <p class="tip-box-text">Mẹo: Hoành độ điểm uốn là trung điểm của hai điểm cực trị: x_u = -b / (3a).</p>
+          </aside>
+
+          <div id="variationBox" class="variation-box">
+            <strong id="variationTitle" class="variation-box-title">Bảng biến thiên tự động</strong>
+            <pre id="variationTable" class="variation-table"></pre>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="markDoneBtn" class="btn btn-success">✓ Đánh dấu đã hoàn thành</button>
+            <a href="quiz-taking.html" class="btn btn-secondary">Làm bài tập bài này →</a>
+          </div>
+        </div>
+
+        <div id="leftPanelPdf" class="lesson-panel is-hidden">
+          <div class="toolbar mb-3">
+            <div class="toolbar-group">
+              <label class="form-label m-0" for="sgkPageInput">Trang SGK:</label>
+              <input type="number" id="sgkPageInput" class="form-control" min="1" value="1">
+              <button type="button" id="sgkGoPageBtn" class="btn btn-primary btn-sm">Đi tới trang</button>
+            </div>
+            <a id="sgkNewTabLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở tab mới ↗</a>
+          </div>
+          <iframe id="sgkPdfFrame" title="SGK Toán THPT PDF" width="100%" height="360" src=""></iframe>
+          <p id="sgkPdfNotice" class="text-muted m-0"></p>
+        </div>
+      </section>
+
+      <section class="card lesson-card">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <select id="labExplorerSelect" class="form-select" aria-label="Khám phá nhanh 78 công cụ"></select>
+          <button type="button" id="labResetBtn" class="btn btn-outline btn-sm">↺ Đặt lại</button>
+        </div>
+
+        <canvas id="lessonLabCanvas" width="580" height="340" class="viz-canvas"></canvas>
+
+        <div id="labControls" class="slider-grid"></div>
+      </section>
+    </div>
+
+    <section class="state-grid is-hidden mt-4" id="lessonStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
+        <h2 class="state-title">Chưa có nội dung bài giảng</h2>
+        <p class="state-desc">Bài giảng này chưa được xuất bản hoặc đã được giáo viên đóng.</p>
+        <a href="quiz-taking.html" class="btn btn-primary btn-sm">Làm đề luyện</a>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h2 class="state-title">Không thể tải bài giảng</h2>
+        <p class="state-desc">Đã xảy ra sự cố khi nạp dữ liệu bài giảng và đồ thị. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/math-viz.js"></script>
+  <script src="../js/math-viz-g10.js"></script>
+  <script src="../js/math-viz-g11.js"></script>
+  <script src="../js/math-viz-g12.js"></script>
+  <script src="../js/pages-student.js"></script>
+</body>
+</html>

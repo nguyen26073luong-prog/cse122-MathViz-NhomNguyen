@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách chuyên đề — MathViz THPT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">∑</span>
+        <span>MathViz THPT</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="topbar-link">Trang chủ</a>
+        <a href="topics.html" class="topbar-link active" aria-current="page">Chuyên đề</a>
+        <a href="sample-library.html" class="topbar-link">Thư viện đề mẫu</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Đăng ký miễn phí</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-header mb-4">
+      <div>
+        <h1 class="page-title">Danh sách chuyên đề Toán THPT</h1>
+        <p class="page-subtitle">Tìm kiếm, lọc theo khối lớp / phân môn và lưu lộ trình học tập của bạn</p>
+      </div>
+      <span id="savedCountBadge" class="badge badge-primary">Đã lưu: 0 chuyên đề</span>
+    </div>
+
+    <div class="card mb-4">
+      <div class="toolbar">
+        <div class="toolbar-group toolbar-group--search">
+          <input type="search" id="searchInput" class="form-control" placeholder="Tìm chuyên đề (vd: Đạo hàm, Hình chóp, Logarit)...">
+        </div>
+        <div class="toolbar-group">
+          <select id="gradeFilter" class="form-select" aria-label="Lọc theo khối lớp">
+            <option value="all">Tất cả khối lớp</option>
+            <option value="12">Lớp 12</option>
+            <option value="11">Lớp 11</option>
+            <option value="10">Lớp 10</option>
+          </select>
+          <select id="branchFilter" class="form-select" aria-label="Lọc theo phân môn">
+            <option value="all">Tất cả phân môn</option>
+            <option value="Giải tích">Giải tích</option>
+            <option value="Hình học">Hình học</option>
+          </select>
+          <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm">Xóa bộ lọc</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="topicsList" class="list-rows"></div>
+
+    <section class="state-grid is-hidden mt-4" id="topicsStates" aria-label="Các trạng thái giao diện">
+      <article class="state-card state-card--loading" aria-label="Trạng thái đang tải">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text--short"></div>
+        <div class="skeleton skeleton-btn"></div>
+      </article>
+      <article id="emptyState" class="state-card state-card--empty">
+        <h3 class="state-title">Không tìm thấy chuyên đề phù hợp</h3>
+        <p class="state-desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc khối lớp và phân môn.</p>
+        <button type="button" id="emptyResetBtn" class="btn btn-primary btn-sm">Xóa bộ lọc</button>
+      </article>
+      <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
+        <h3 class="state-title">Không thể tải danh sách chuyên đề</h3>
+        <p class="state-desc">Đã xảy ra sự cố kết nối dữ liệu. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-danger-solid btn-sm">Thử lại</button>
+      </article>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages-student.js"></script>
+</body>
+</html>
