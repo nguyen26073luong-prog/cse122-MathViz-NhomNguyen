@@ -425,8 +425,8 @@
 
           return `
             <article class="list-row list-row--stack">
-              <div class="flex items-center justify-between flex-wrap gap-2 w-full">
-                <div>
+              <div class="topic-row-head">
+                <div class="topic-row-main">
                   <div class="list-row-title">${escapeHtml(t.title)}</div>
                   <div class="list-row-meta">${escapeHtml(gradeLabel)} • ${escapeHtml(topicBranch)} — ${escapeHtml(t.description || "")}</div>
                 </div>

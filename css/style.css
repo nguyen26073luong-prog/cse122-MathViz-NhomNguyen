@@ -1152,6 +1152,10 @@ button {
   gap: var(--space-4);
 }
 
+.w-full {
+  width: 100%;
+}
+
 .mt-2 {
   margin-top: var(--space-2);
 }
@@ -1292,6 +1296,24 @@ button {
 .list-row--stack {
   flex-direction: column;
   align-items: flex-start;
+}
+
+.topic-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.topic-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.topic-row-head .list-row-actions {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .toolbar-group--search {

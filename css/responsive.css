@@ -303,6 +303,16 @@
     flex-wrap: wrap;
   }
 
+  .topic-row-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .topic-row-head .list-row-actions {
+    margin-left: 0;
+  }
+
   .toolbar {
     flex-direction: column;
     align-items: stretch;
