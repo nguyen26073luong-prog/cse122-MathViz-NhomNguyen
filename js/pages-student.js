@@ -595,14 +595,10 @@
     const container = document.getElementById("quizContainer");
     if (!container) return;
 
-    const timerBadge = document.getElementById("timerBadge");
     const submitBtn = document.getElementById("submitQuizBtn");
     const retryWrongBtn = document.getElementById("retryWrongBtn");
     const resultBanner = document.getElementById("resultBanner");
     const scoreText = document.getElementById("scoreText");
-    const quizTitleEl = document.getElementById("quizTitle");
-    const quizGradeFilter = document.getElementById("quizGradeFilter");
-    const quizExamSelect = document.getElementById("quizExamSelect");
     const quizAnsweredBadge = document.getElementById("quizAnsweredBadge");
     const quizBackToLessonBtn = document.getElementById("quizBackToLessonBtn");
     const quizMasteryBadge = document.getElementById("quizMasteryBadge");
@@ -640,15 +636,6 @@
 
     const updateQuizHeader = () => {
       const count = activeQuestions.length;
-      if (quizTitleEl) {
-        if (isRetryMode) {
-          quizTitleEl.textContent = `Làm lại câu sai (${count} câu)`;
-        } else if (currentExam && currentExam.title) {
-          quizTitleEl.textContent = `${currentExam.title} (${count} câu)`;
-        } else {
-          quizTitleEl.textContent = `Bài tập luyện theo bài học (${count} câu)`;
-        }
-      }
       if (quizAnsweredBadge) {
         const answered = activeQuestions.filter((q) => Boolean(userAnswers[String(q.id)])).length;
         quizAnsweredBadge.textContent = `Đã chọn: ${answered} / ${count}`;
@@ -660,7 +647,6 @@
     const startElapsedClock = () => {
       if (timerId) clearInterval(timerId);
       elapsedSec = 0;
-      if (timerBadge) timerBadge.textContent = "∞ Không giới hạn thời gian";
       timerId = setInterval(() => {
         if (submitted) {
           clearInterval(timerId);
@@ -855,47 +841,6 @@
       showToast(`Đã nộp bài: ${correctCount}/${activeQuestions.length} câu đúng — ${mastery.label}.`, "success");
     };
 
-    const populateExamSelect = (selectedId) => {
-      if (!quizExamSelect) return;
-      const gradeVal = quizGradeFilter ? quizGradeFilter.value : "all";
-      const list =
-        gradeVal === "all"
-          ? allExams
-          : allExams.filter((ex) => String(ex.grade || "") === String(gradeVal));
-
-      if (list.length === 0) {
-        quizExamSelect.innerHTML = `<option value="">Không có đề luyện cho khối lớp này</option>`;
-        return list;
-      }
-
-      const byGrade = { 10: [], 11: [], 12: [] };
-      list.forEach((ex) => {
-        const g = Number(ex.grade) || 12;
-        if (!byGrade[g]) byGrade[g] = [];
-        byGrade[g].push(ex);
-      });
-      quizExamSelect.innerHTML = [10, 11, 12]
-        .map((g) => {
-          const items = byGrade[g] || [];
-          if (!items.length) return "";
-          const opts = items
-            .map((ex) => {
-              const tag = ex.lessonId ? `[${String(ex.lessonId).toUpperCase()}] ` : "";
-              return `<option value="${escapeHtml(ex.id)}">${tag}${escapeHtml(ex.title)}</option>`;
-            })
-            .join("");
-          return `<optgroup label="Toán Lớp ${g} (${items.length} đề)">${opts}</optgroup>`;
-        })
-        .join("");
-
-      if (selectedId && list.some((ex) => String(ex.id) === String(selectedId))) {
-        quizExamSelect.value = selectedId;
-      } else if (list[0]) {
-        quizExamSelect.value = list[0].id;
-      }
-      return list;
-    };
-
     const loadSelectedExam = (examObj, fallbackLessonId, fallbackTopicId) => {
       currentExam = examObj || null;
       isRetryMode = false;
@@ -980,25 +925,17 @@
       renderQuestions();
     });
 
-    quizGradeFilter?.addEventListener("change", () => {
-      const list = populateExamSelect(null);
-      if (list && list[0]) {
-        loadSelectedExam(list[0], list[0].lessonId, list[0].topicId);
-      }
-    });
-
-    quizExamSelect?.addEventListener("change", () => {
-      const chosen = allExams.find((ex) => String(ex.id) === String(quizExamSelect.value)) || null;
-      loadSelectedExam(chosen, chosen?.lessonId || null, chosen?.topicId || null);
-    });
-
     toggleSectionState("quizStates", [container], "loading");
     try {
       const api = getApi();
       const params = new URLSearchParams(window.location.search);
-      const urlLessonId = params.get("lessonId");
+      let savedLessonId = null;
+      try {
+        savedLessonId = window.localStorage.getItem("mathviz_last_lesson_id");
+      } catch {}
       const urlExamId = params.get("examId");
       const urlTopicId = params.get("topicId");
+      const urlLessonId = params.get("lessonId") || (!urlExamId && !urlTopicId ? savedLessonId : null);
       if (api) {
         const [loadedQs, loadedExams] = await Promise.all([
           api.getAll("questions"),
@@ -1026,10 +963,6 @@
         initialExam = allExams.find((ex) => ex.lessonId === "l-61") || allExams[0];
       }
 
-      if (quizGradeFilter && initialExam && (urlLessonId || urlExamId || urlTopicId)) {
-        quizGradeFilter.value = String(initialExam.grade || "all");
-      }
-      populateExamSelect(initialExam ? initialExam.id : null);
       loadSelectedExam(initialExam, urlLessonId, urlTopicId);
     } catch {
       toggleSectionState("quizStates", [container], "error");
@@ -1038,13 +971,8 @@
 
   /* ==================== 5. mock-exam.html ==================== */
   async function initMockExamPage() {
-    const omrGrid = document.getElementById("omrGrid");
-    if (!omrGrid) return;
-
-    const modePdfBtn = document.getElementById("modePdfBtn");
-    const modeMcqBtn = document.getElementById("modeMcqBtn");
     const pdfPanel = document.getElementById("pdfExamPanel");
-    const mcqPanel = document.getElementById("mcqExamPanel");
+    if (!pdfPanel) return;
 
     const pdfGradeFilter = document.getElementById("pdfExamGradeFilter");
     const pdfTermFilter = document.getElementById("pdfExamTermFilter");
@@ -1060,8 +988,6 @@
     const pdfAnswerSheet = document.getElementById("pdfAnswerSheet");
     const submitPdfExamBtn = document.getElementById("submitPdfExamBtn");
 
-    const mcqPagination = document.getElementById("mcqPagination");
-    const mcqQuestionsList = document.getElementById("mcqQuestionsList");
     const timerEl = document.getElementById("examTimer");
     const answeredEl = document.getElementById("answeredCount");
     const submitBtn = document.getElementById("submitExamBtn");
@@ -1069,46 +995,22 @@
     const scoreTitle = document.getElementById("examScoreTitle");
     const scoreMeta = document.getElementById("examScoreMeta");
     const scoreBreakdown = document.getElementById("examScoreBreakdown");
-    const mockPageTitle = document.getElementById("mockPageTitle");
-    const mockPageSubtitle = document.getElementById("mockPageSubtitle");
     const mockConfirmTitle = document.getElementById("mockConfirmTitle");
     const mockConfirmMessage = document.getElementById("mockConfirmMessage");
     const mockConfirmSubmitBtn = document.getElementById("mockConfirmSubmitBtn");
 
-    let pendingConfirmMode = null;
     let pdfResultState = null;
-    let mcqResultState = null;
 
     const api = getApi();
     let pdfExams = buildSamplePdfExams();
-    let mcqBank = [];
 
     if (api) {
       try {
-        const [dbPdfs, dbQs] = await Promise.all([
-          api.getAll("pdfExams"),
-          api.getAll("questions"),
-        ]);
+        const dbPdfs = await api.getAll("pdfExams");
         if (Array.isArray(dbPdfs) && dbPdfs.length > 0) pdfExams = dbPdfs;
-        if (Array.isArray(dbQs) && dbQs.length > 0) mcqBank = dbQs;
       } catch {}
     }
-    if (mcqBank.length === 0) mcqBank = FALLBACK_QUESTIONS;
 
-    const total = 50;
-    const examQuestions = Array.from({ length: total }, (_, idx) => {
-      const base = mcqBank[idx % mcqBank.length];
-      return {
-        num: idx + 1,
-        id: base.id || `q-${idx + 1}`,
-        content: base.content,
-        options: Array.isArray(base.options) && base.options.length === 4 ? base.options : ["0", "1", "2", "3"],
-        correctAnswer: getQuestionCorrectAnswer(base) || "A",
-        dangBai: base.dangBai || "tong_hop",
-      };
-    });
-
-    let activeMode = "pdf";
     let currentPdfExam = pdfExams[0];
     let currentPdfAvailable = false;
     let pdfSubmitted = false;
@@ -1182,12 +1084,12 @@
 
     const syncSubmitBtnDisabled = () => {
       if (submitBtn) {
-        submitBtn.disabled = activeMode === "pdf" ? pdfSubmitted : submitted;
+        submitBtn.disabled = pdfSubmitted;
       }
     };
 
     const renderResultBox = () => {
-      const state = activeMode === "pdf" ? pdfResultState : mcqResultState;
+      const state = pdfResultState;
       if (!resultBox) return;
       if (!state) {
         resultBox.classList.add("is-hidden");
@@ -1319,13 +1221,8 @@
 
     const updateAnsweredCount = () => {
       if (!answeredEl) return;
-      if (activeMode === "pdf") {
-        const meta = getPdfExamMeta(currentPdfExam);
-        answeredEl.textContent = `Đã trả lời: ${countPdfAnswered()} / ${meta.totalItems}`;
-      } else {
-        const count = answers.filter(Boolean).length;
-        answeredEl.textContent = `Đã tô: ${count} / ${total}`;
-      }
+      const meta = getPdfExamMeta(currentPdfExam);
+      answeredEl.textContent = `Đã trả lời: ${countPdfAnswered()} / ${meta.totalItems}`;
     };
 
     const updateMockPdfViewer = async () => {
@@ -1362,7 +1259,7 @@
               Cấu trúc: <strong>${meta.p1Count} TN</strong> + <strong>${meta.p2Count} Đúng/Sai</strong> + <strong>${meta.p3Count} Trả lời ngắn</strong>.
             </p>
             <p class="text-muted m-0">
-              <em>Tệp PDF gốc chưa khả dụng ngoại tuyến. Bạn vẫn có thể điền phiếu trả lời bên cạnh để chấm điểm tự động, hoặc chuyển sang tab <strong>"Đề trắc nghiệm 50 câu"</strong>.</em>
+              <em>Tệp PDF gốc chưa khả dụng ngoại tuyến. Bạn vẫn có thể điền phiếu trả lời bên cạnh để chấm điểm tự động.</em>
             </p>
           `;
         }
@@ -1371,35 +1268,6 @@
         }
       }
     };
-
-    const switchMode = (mode) => {
-      activeMode = mode;
-      const isPdf = mode === "pdf";
-      pdfPanel?.classList.toggle("is-hidden", !isPdf);
-      mcqPanel?.classList.toggle("is-hidden", isPdf);
-      modePdfBtn?.classList.toggle("btn-primary", isPdf);
-      modePdfBtn?.classList.toggle("btn-outline", !isPdf);
-      modePdfBtn?.classList.remove("btn-secondary");
-      modeMcqBtn?.classList.toggle("btn-primary", !isPdf);
-      modeMcqBtn?.classList.toggle("btn-outline", isPdf);
-      modeMcqBtn?.classList.remove("btn-secondary");
-      if (mockPageTitle) {
-        mockPageTitle.textContent = isPdf
-          ? "Kho 60 đề thi thử PDF chuẩn Bộ GD&ĐT"
-          : "Phòng thi thử THPT Quốc gia — 50 câu / 90 phút";
-      }
-      if (mockPageSubtitle) {
-        mockPageSubtitle.textContent = isPdf
-          ? "Xem đề PDF trực tuyến và điền phiếu trả lời tự động sinh đúng theo cấu trúc từng đề (TN / Đúng-Sai / Trả lời ngắn). Chấm điểm tự động chuẩn Bộ GD&ĐT 2025."
-          : "Tô đáp án trên phiếu OMR tương ứng. Hệ thống sẽ cảnh báo nếu còn câu bỏ trống.";
-      }
-      renderResultBox();
-      updateAnsweredCount();
-      syncSubmitBtnDisabled();
-    };
-
-    modePdfBtn?.addEventListener("click", () => switchMode("pdf"));
-    modeMcqBtn?.addEventListener("click", () => switchMode("mcq"));
 
     const renderPdfSelect = () => {
       const g = pdfGradeFilter?.value || "all";
@@ -1468,7 +1336,6 @@
       const answeredPdf = countPdfAnswered();
       const missingPdf = meta.totalItems - answeredPdf;
       if (!force && missingPdf > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("mockConfirmModal")) {
-        pendingConfirmMode = "pdf";
         if (mockConfirmTitle) mockConfirmTitle.textContent = "Xác nhận nộp phiếu trả lời PDF";
         if (mockConfirmMessage) {
           mockConfirmMessage.textContent = `Bạn mới điền ${answeredPdf}/${meta.totalItems} mục (còn ${missingPdf} mục bỏ trống). Bạn có chắc chắn muốn nộp bài PDF ngay bây giờ không?`;
@@ -1666,201 +1533,26 @@
 
     submitPdfExamBtn?.addEventListener("click", () => submitPdfExam(false));
 
-    const perPage = 10;
-    let currentPage = 1;
-    const answers = new Array(total).fill(null);
     let remainingSec = 90 * 60;
-    let submitted = false;
-
-    const renderMcqPage = () => {
-      if (!mcqQuestionsList || !mcqPagination) return;
-      const LETTERS = ["A", "B", "C", "D"];
-      const start = (currentPage - 1) * perPage;
-      const end = Math.min(total, start + perPage);
-      mcqQuestionsList.innerHTML = Array.from({ length: end - start }, (_, idx) => {
-        const qIdx = start + idx;
-        const q = examQuestions[qIdx];
-        const qNum = q.num;
-        return `
-          <div id="mcq_q_${qNum}" class="list-row list-row--stack">
-            <div><strong>Câu ${qNum}:</strong> ${escapeHtml(q.content)}</div>
-            <div class="form-row-2 mt-2 w-full">
-              ${q.options
-                .map((opt, optIdx) => {
-                  const letter = LETTERS[optIdx] || "A";
-                  const optStr = String(opt == null ? "" : opt).trim();
-                  const display = /^[A-D]\.\s*/i.test(optStr) ? optStr : `${letter}. ${optStr}`;
-                  return `<label class="quiz-option-row"><input type="radio" name="mcq_q_${qNum}" value="${letter}" ${answers[qIdx] === letter ? "checked" : ""} ${submitted ? "disabled" : ""}><span>${escapeHtml(display)}</span></label>`;
-                })
-                .join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const totalPages = Math.ceil(total / perPage);
-      mcqPagination.innerHTML = Array.from({ length: totalPages }, (_, i) => {
-        const p = i + 1;
-        return `<button type="button" class="btn btn-sm ${p === currentPage ? "btn-primary" : "btn-outline"}" data-mcq-page="${p}">Trang ${p}</button>`;
-      }).join("");
-    };
-
-    mcqPagination?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-mcq-page]");
-      if (!btn) return;
-      currentPage = Number(btn.getAttribute("data-mcq-page"));
-      renderMcqPage();
-    });
-
-    mcqQuestionsList?.addEventListener("change", (e) => {
-      const input = e.target.closest('input[type="radio"]');
-      if (!input || submitted) return;
-      const qIdx = Number(input.name.replace("mcq_q_", "")) - 1;
-      answers[qIdx] = input.value;
-      const omrRadio = omrGrid.querySelector(`input[name="omr_${qIdx + 1}"][value="${input.value}"]`);
-      if (omrRadio) omrRadio.checked = true;
-      updateAnsweredCount();
-    });
-
-    omrGrid.innerHTML = Array.from({ length: total }, (_, idx) => {
-      const qNum = idx + 1;
-      return `
-        <div class="list-row list-row--stack" data-omr-jump="${qNum}">
-          <strong>Câu ${qNum}</strong>
-          <div class="flex gap-2">
-            ${["A", "B", "C", "D"]
-              .map((opt) => `<label class="check-label"><input type="radio" name="omr_${qNum}" value="${opt}"> ${opt}</label>`)
-              .join("")}
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    omrGrid.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-omr-jump]");
-      if (!card) return;
-      const qNum = Number(card.getAttribute("data-omr-jump"));
-      const targetPage = Math.ceil(qNum / perPage);
-      if (targetPage !== currentPage) {
-        currentPage = targetPage;
-        renderMcqPage();
-      }
-      document.getElementById(`mcq_q_${qNum}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
-    omrGrid.addEventListener("change", (e) => {
-      const input = e.target.closest('input[type="radio"]');
-      if (!input || submitted) return;
-      const qIdx = Number(input.name.replace("omr_", "")) - 1;
-      answers[qIdx] = input.value;
-      renderMcqPage();
-      updateAnsweredCount();
-    });
-
     const timerId = setInterval(() => {
-      if (submitted || remainingSec <= 0) {
+      if (pdfSubmitted || remainingSec <= 0) {
         clearInterval(timerId);
-        if (!submitted && remainingSec <= 0) submitExam(true);
+        if (!pdfSubmitted && remainingSec <= 0) submitPdfExam(true);
         return;
       }
       remainingSec -= 1;
       if (timerEl) timerEl.textContent = formatTimer(remainingSec);
     }, 1000);
 
-    async function submitExam(force = false) {
-      if (submitted) return;
-      const answeredCount = answers.filter(Boolean).length;
-      const missingCount = total - answeredCount;
-      if (!force && missingCount > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("mockConfirmModal")) {
-        pendingConfirmMode = "mcq";
-        if (mockConfirmTitle) mockConfirmTitle.textContent = "Cảnh báo còn câu bỏ trống";
-        if (mockConfirmMessage) {
-          mockConfirmMessage.textContent = `Bạn mới tô ${answeredCount}/${total} câu (còn ${missingCount} câu bỏ trống). Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không?`;
-        }
-        window.MathVizUI.openModal("mockConfirmModal");
-        return;
-      }
-
-      submitted = true;
-      clearInterval(timerId);
-      omrGrid.querySelectorAll('input[type="radio"]').forEach((inp) => {
-        inp.disabled = true;
-      });
-      syncSubmitBtnDisabled();
-
-      let correct = 0;
-      const correctByDang = {};
-      const answerDetails = [];
-      for (let i = 0; i < total; i++) {
-        const q = examQuestions[i];
-        const ok = answers[i] === q.correctAnswer;
-        answerDetails.push({
-          questionId: q.id,
-          label: `Câu ${q.num}`,
-          selected: answers[i] || "(Bỏ trống)",
-          correct: q.correctAnswer,
-          isCorrect: ok,
-        });
-        if (ok) {
-          correct += 1;
-          correctByDang[q.dangBai] = (correctByDang[q.dangBai] || 0) + 1;
-        }
-      }
-
-      const score = Math.round(((correct / total) * 10) * 10) / 10;
-      mcqResultState = {
-        title: `Điểm quy đổi THPT: ${score.toFixed(1)} / 10.0`,
-        meta: `Đề thi thử THPT Quốc gia (50 câu) • Số câu đúng: ${correct}/${total} • Đã tô: ${answeredCount}/${total}`,
-      };
-      renderResultBox();
-
-      if (api) {
-        try {
-          const user = getCurrentUser();
-          await api.create("attempts", {
-            studentId: user?.id || "u-01",
-            examId: "mock-50",
-            examTitle: "Đề thi thử THPT Quốc gia (50 câu)",
-            examType: "mock_mcq",
-            score,
-            autoScore: score,
-            correctCount: correct,
-            totalQuestions: total,
-            correctByDang,
-            answers: answerDetails,
-            teacherFeedback: "",
-            submittedAt: new Date().toISOString(),
-            status: "graded",
-          });
-        } catch {}
-      }
-      renderMcqPage();
-      showToast(`Đã nộp bài! Điểm của bạn: ${score.toFixed(1)}/10`, "success");
-    }
-
     mockConfirmSubmitBtn?.addEventListener("click", () => {
       if (window.MathVizUI && typeof window.MathVizUI.closeModal === "function") {
         window.MathVizUI.closeModal("mockConfirmModal");
       }
-      const modeToSubmit = pendingConfirmMode;
-      pendingConfirmMode = null;
-      if (modeToSubmit === "pdf") {
-        submitPdfExam(true);
-      } else if (modeToSubmit === "mcq") {
-        submitExam(true);
-      }
+      submitPdfExam(true);
     });
 
-    submitBtn?.addEventListener("click", () => {
-      if (activeMode === "pdf") {
-        submitPdfExam(false);
-      } else {
-        submitExam(false);
-      }
-    });
+    submitBtn?.addEventListener("click", () => submitPdfExam(false));
     renderPdfSelect();
-    renderMcqPage();
-    switchMode("pdf");
   }
 
   /* ==================== 6. my-progress.html ==================== */
@@ -2055,6 +1747,7 @@
     if (!listEl) return;
 
     const searchInput = document.getElementById("formulaSearch");
+    const gradeSelect = document.getElementById("formulaGrade");
     const topicSelect = document.getElementById("formulaTopic");
     const onlyPinnedCheck = document.getElementById("onlyPinnedCheck");
     const pinnedCountEl = document.getElementById("pinnedCount");
@@ -2067,34 +1760,62 @@
       if (pinnedCountEl) pinnedCountEl.textContent = `Đã ghim: ${pinnedIds.length}`;
     };
 
+    const renderFormulaMath = (f) => {
+      if (f.latex && window.katex && typeof window.katex.renderToString === "function") {
+        try {
+          return window.katex.renderToString(f.latex, {
+            displayMode: true,
+            throwOnError: false,
+            strict: false,
+          });
+        } catch {}
+      }
+      return `<strong>${escapeHtml(f.expression || f.latex || "")}</strong>`;
+    };
+
+    const getGradeFilteredFormulas = () => {
+      const grade = gradeSelect?.value || "all";
+      if (grade === "all") return formulas;
+      return formulas.filter((f) => String(f.grade || "") === String(grade));
+    };
+
     const populateTopicOptions = () => {
       if (!topicSelect) return;
+      const prev = topicSelect.value;
+      const pool = getGradeFilteredFormulas();
       const groups = Array.from(
-        new Set(formulas.map((f) => String(f.group || f.topic || "").trim()).filter(Boolean))
+        new Set(pool.map((f) => String(f.group || f.topic || "").trim()).filter(Boolean))
       );
-      if (groups.length > 0) {
-        topicSelect.innerHTML =
-          `<option value="all">Tất cả chuyên đề (${groups.length} nhóm)</option>` +
-          groups.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      topicSelect.innerHTML =
+        `<option value="all">Tất cả chuyên đề (${groups.length} nhóm)</option>` +
+        groups.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      if (prev && groups.includes(prev)) {
+        topicSelect.value = prev;
+      } else {
+        topicSelect.value = "all";
       }
     };
 
     const renderFormulas = () => {
       const kw = (searchInput?.value || "").trim().toLowerCase();
+      const grade = gradeSelect?.value || "all";
       const topic = topicSelect?.value || "all";
       const onlyPinned = Boolean(onlyPinnedCheck?.checked);
 
       const filtered = formulas.filter((f) => {
         const fid = String(f.id);
+        const matchGrade = grade === "all" || String(f.grade || "") === String(grade);
+        const topicLabel = String(f.group || f.topic || "");
+        const matchTopic = topic === "all" || topicLabel === topic || topicLabel.includes(topic);
         const matchKw =
           !kw ||
           (f.title || "").toLowerCase().includes(kw) ||
           (f.expression || "").toLowerCase().includes(kw) ||
-          (f.note || "").toLowerCase().includes(kw);
-        const topicLabel = String(f.group || f.topic || "");
-        const matchTopic = topic === "all" || topicLabel === topic || topicLabel.includes(topic);
+          (f.latex || "").toLowerCase().includes(kw) ||
+          (f.note || "").toLowerCase().includes(kw) ||
+          topicLabel.toLowerCase().includes(kw);
         const matchPinned = !onlyPinned || pinnedIds.includes(fid);
-        return matchKw && matchTopic && matchPinned;
+        return matchGrade && matchTopic && matchKw && matchPinned;
       });
 
       if (filtered.length === 0) {
@@ -2109,17 +1830,22 @@
           const fid = String(f.id);
           const isPinned = pinnedIds.includes(fid);
           const grp = f.group || f.topic || "";
+          const gradeBadge = f.grade ? `<span class="badge badge-primary">Toán ${escapeHtml(f.grade)}</span>` : "";
+          const grpBadge = grp ? `<span class="badge badge-neutral">${escapeHtml(grp)}</span>` : "";
           return `
-            <article class="list-row">
-              <div>
-                <div class="list-row-title">${escapeHtml(f.title)}${grp ? ` <span class="badge badge-neutral">${escapeHtml(grp)}</span>` : ""}</div>
-                <div class="list-row-meta"><strong>${escapeHtml(f.expression)}</strong> — ${escapeHtml(f.note || "")}</div>
-              </div>
-              <div class="list-row-actions">
+            <article class="list-row list-row--stack formula-card">
+              <div class="formula-card-head">
+                <div class="flex flex-wrap items-center gap-2">
+                  <strong class="list-row-title m-0">${escapeHtml(f.title)}</strong>
+                  ${gradeBadge}
+                  ${grpBadge}
+                </div>
                 <button type="button" class="btn btn-sm ${isPinned ? "btn-warning" : "btn-outline"}" data-pin-formula="${escapeHtml(fid)}">
                   ${isPinned ? "★ Đã ghim" : "☆ Ghim"}
                 </button>
               </div>
+              <div class="formula-latex-box">${renderFormulaMath(f)}</div>
+              ${f.note ? `<p class="formula-note m-0">💡 ${escapeHtml(f.note)}</p>` : ""}
             </article>
           `;
         })
@@ -2143,20 +1869,41 @@
     });
 
     searchInput?.addEventListener("input", renderFormulas);
+    gradeSelect?.addEventListener("change", () => {
+      populateTopicOptions();
+      renderFormulas();
+    });
     topicSelect?.addEventListener("change", renderFormulas);
     onlyPinnedCheck?.addEventListener("change", renderFormulas);
     emptyResetBtn?.addEventListener("click", () => {
       if (searchInput) searchInput.value = "";
+      if (gradeSelect) gradeSelect.value = "all";
+      populateTopicOptions();
       if (topicSelect) topicSelect.value = "all";
       if (onlyPinnedCheck) onlyPinnedCheck.checked = false;
       renderFormulas();
     });
 
+    window.addEventListener("load", () => {
+      if (formulas.length > 0) renderFormulas();
+    });
+
     toggleSectionState("formulaStates", [listEl], "loading");
     try {
-      const api = getApi();
-      const loaded = api ? await api.getAll("formulas") : FALLBACK_FORMULAS;
-      formulas = Array.isArray(loaded) && loaded.length ? loaded : FALLBACK_FORMULAS;
+      let loaded = null;
+      try {
+        const res = await fetch("../data/formulas.json");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) loaded = json;
+        }
+      } catch {}
+      if (!loaded) {
+        const api = getApi();
+        const apiData = api ? await api.getAll("formulas") : FALLBACK_FORMULAS;
+        loaded = Array.isArray(apiData) && apiData.length ? apiData : FALLBACK_FORMULAS;
+      }
+      formulas = loaded;
       populateTopicOptions();
       updatePinnedCount();
       renderFormulas();
@@ -2192,18 +1939,7 @@
     const openSgkJsonQuickBtn = document.getElementById("openSgkJsonQuickBtn");
     const lessonPracticeLink = document.getElementById("lessonPracticeLink");
 
-    const sgkModeJsonBtn = document.getElementById("sgkModeJsonBtn");
-    const sgkModeDriveBtn = document.getElementById("sgkModeDriveBtn");
-    const sgkJsonView = document.getElementById("sgkJsonView");
-    const sgkDriveView = document.getElementById("sgkDriveView");
-    const sgkSearchInput = document.getElementById("sgkSearchInput");
     const sgkJsonContainer = document.getElementById("sgkJsonContainer");
-
-    const sgkPageInput = document.getElementById("sgkPageInput");
-    const sgkGoPageBtn = document.getElementById("sgkGoPageBtn");
-    const sgkNewTabLink = document.getElementById("sgkNewTabLink");
-    const sgkPdfFrame = document.getElementById("sgkPdfFrame");
-    const sgkPdfNotice = document.getElementById("sgkPdfNotice");
 
     const explorerSelect = document.getElementById("labExplorerSelect");
     const resetBtn = document.getElementById("labResetBtn");
@@ -2218,15 +1954,10 @@
 
     const api = getApi();
     let dbLessons = [];
-    let dbTextbooks = [];
     if (api) {
       try {
-        const [resLessons, resTextbooks] = await Promise.all([
-          api.getAll("lessons", { includeDeleted: true }),
-          api.getAll("textbooks"),
-        ]);
+        const resLessons = await api.getAll("lessons", { includeDeleted: true });
         if (Array.isArray(resLessons)) dbLessons = resLessons;
-        if (Array.isArray(resTextbooks)) dbTextbooks = resTextbooks;
       } catch {}
     }
 
@@ -2420,11 +2151,7 @@
       });
     };
 
-    let sgkViewMode = "json";
     let currentSgkLesson = null;
-    let currentMatchedLesson = null;
-    let currentActiveTool = null;
-    let driveIframeLoadedForId = null;
     const sgkGradeCache = {};
 
     const renderKatexMath = (el) => {
@@ -2469,7 +2196,7 @@
     const renderSgkJsonContent = (sgkLesson, query = "") => {
       if (!sgkJsonContainer) return;
       if (!sgkLesson) {
-        sgkJsonContainer.innerHTML = `<p class="text-muted m-0">Đang cập nhật nội dung SGK chắt lọc cho bài học này. Bạn có thể mở tab <strong>"Xem PDF gốc (Drive)"</strong> để xem trang sách gốc.</p>`;
+        sgkJsonContainer.innerHTML = `<p class="text-muted m-0">Đang cập nhật nội dung kiến thức cho bài học này.</p>`;
         return;
       }
 
@@ -2573,52 +2300,7 @@
       renderKatexMath(sgkJsonContainer);
     };
 
-    const loadDrivePdfLazy = async (matchedLesson, tool) => {
-      if (!sgkPdfFrame || !sgkPdfNotice || !tool) return;
-      const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
-      const tbById = matchedLesson?.textbookId
-        ? dbTextbooks.find((tb) => String(tb.id) === String(matchedLesson.textbookId))
-        : null;
-      const fallbackTb = tbById || dbTextbooks.find((tb) => Number(tb.grade) === gradeNum) || dbTextbooks[0] || null;
-      const baseUrl = matchedLesson?.pdfUrl || matchedLesson?.sgkPdfPath || fallbackTb?.pdfPath || "";
-      const page = matchedLesson?.sgkPage || currentSgkLesson?.sgkPageStart || 1;
-      if (sgkPageInput) sgkPageInput.value = page;
-
-      const isDrive = isDrivePreviewUrl(baseUrl);
-      const openUrl = isDrive ? (matchedLesson?.pdfViewUrl || fallbackTb?.pdfViewUrl || toDriveViewUrl(baseUrl)) : `${encodeURI(baseUrl)}#page=${page}`;
-      if (sgkNewTabLink) {
-        if (baseUrl) {
-          sgkNewTabLink.href = openUrl;
-          sgkNewTabLink.classList.remove("is-hidden");
-        } else {
-          sgkNewTabLink.href = "#";
-          sgkNewTabLink.classList.add("is-hidden");
-        }
-      }
-
-      if (sgkViewMode !== "drive") return;
-      const targetKey = `${matchedLesson?.id || tool.id}:${baseUrl}:${page}`;
-      if (driveIframeLoadedForId === targetKey) return;
-
-      const available = baseUrl ? await checkPdfAvailable(baseUrl) : false;
-      if (available) {
-        const iframeUrl = isDrive ? baseUrl : `${encodeURI(baseUrl)}#page=${page}`;
-        sgkPdfFrame.src = iframeUrl;
-        sgkPdfFrame.classList.remove("is-hidden");
-        sgkPdfNotice.textContent = isDrive
-          ? `Đang mở SGK (${fallbackTb?.title || tool.grade}) từ Google Drive — nội dung bài bắt đầu ở trang ${page}.`
-          : `Đang mở SGK (${tool.grade}) trang ${page}.`;
-        driveIframeLoadedForId = targetKey;
-      } else {
-        sgkPdfFrame.src = "about:blank";
-        sgkPdfFrame.classList.add("is-hidden");
-        sgkPdfNotice.textContent = `Tệp SGK gốc (${tool.grade}, trang ${page}) chưa khả dụng trực tiếp. Bạn hãy dùng tab "SGK JSON (Tải tức thì)" để đọc đầy đủ kiến thức & công thức LaTeX.`;
-      }
-    };
-
     const updatePdfPanel = async (matchedLesson, tool) => {
-      currentMatchedLesson = matchedLesson;
-      currentActiveTool = tool;
       const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
       const targetLid = matchedLesson ? String(matchedLesson.id) : String(tool.lessonId || tool.id);
       const gradeMap = await loadSgkGradeData(gradeNum);
@@ -2631,30 +2313,9 @@
           lessonSgkPageBadge.classList.add("is-hidden");
         }
       }
-      if (sgkSearchInput) sgkSearchInput.value = "";
       renderSgkJsonContent(currentSgkLesson, "");
-      await loadDrivePdfLazy(matchedLesson, tool);
     };
 
-    const setSgkViewMode = (mode) => {
-      sgkViewMode = mode;
-      const isJson = mode === "json";
-      sgkJsonView?.classList.toggle("is-hidden", !isJson);
-      sgkDriveView?.classList.toggle("is-hidden", isJson);
-      sgkModeJsonBtn?.classList.toggle("btn-primary", isJson);
-      sgkModeJsonBtn?.classList.toggle("btn-outline", !isJson);
-      sgkModeDriveBtn?.classList.toggle("btn-primary", !isJson);
-      sgkModeDriveBtn?.classList.toggle("btn-outline", isJson);
-      if (!isJson && currentActiveTool) {
-        loadDrivePdfLazy(currentMatchedLesson, currentActiveTool);
-      }
-    };
-
-    sgkModeJsonBtn?.addEventListener("click", () => setSgkViewMode("json"));
-    sgkModeDriveBtn?.addEventListener("click", () => setSgkViewMode("drive"));
-    sgkSearchInput?.addEventListener("input", () => {
-      renderSgkJsonContent(currentSgkLesson, sgkSearchInput.value);
-    });
     sgkJsonContainer?.addEventListener("click", (e) => {
       const solBtn = e.target.closest(".js-toggle-sgk-sol");
       if (solBtn) {
@@ -2742,6 +2403,9 @@
         }
       }
       const targetLid = matched ? String(matched.id) : String(tool.lessonId || tool.id);
+      try {
+        window.localStorage.setItem("mathviz_last_lesson_id", targetLid);
+      } catch {}
       if (lessonPracticeLink) {
         lessonPracticeLink.href = `quiz-taking.html?lessonId=${encodeURIComponent(targetLid)}`;
         lessonPracticeLink.textContent = "Làm bài tập bài này (15 câu) →";
@@ -2778,21 +2442,7 @@
     });
     openSgkJsonQuickBtn?.addEventListener("click", () => {
       switchLeftTab("pdf");
-      setSgkViewMode("json");
       if (sgkJsonContainer) renderKatexMath(sgkJsonContainer);
-    });
-
-    sgkGoPageBtn?.addEventListener("click", () => {
-      const p = Math.max(1, parseInt(sgkPageInput?.value || "1", 10));
-      const base = (sgkPdfFrame?.src || "").split("#")[0];
-      if (!base) return;
-      if (isDrivePreviewUrl(base)) {
-        showToast(`Trình xem Google Drive không hỗ trợ nhảy trang tự động — hãy cuộn tới trang ${p} trong khung PDF hoặc bấm "Mở tab mới ↗".`, "info");
-        return;
-      }
-      const full = `${base}#page=${p}`;
-      sgkPdfFrame.src = full;
-      if (sgkNewTabLink) sgkNewTabLink.href = full;
     });
 
     gradeFilter?.addEventListener("change", () => {

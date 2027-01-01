@@ -30,18 +30,30 @@
   </header>
 
   <main class="container page-main">
-    <div class="page-header mb-4">
-      <div>
-        <h1 class="page-title" id="mockPageTitle">Kho 60 đề thi thử PDF chuẩn Bộ GD&amp;ĐT</h1>
-        <p class="page-subtitle" id="mockPageSubtitle">Xem đề PDF trực tuyến và điền phiếu trả lời tự động sinh đúng theo cấu trúc từng đề (TN / Đúng-Sai / Trả lời ngắn). Chấm điểm tự động chuẩn Bộ GD&amp;ĐT 2025.</p>
+    <section class="card mb-4">
+      <div class="toolbar mock-toolbar">
+        <div class="toolbar-group mock-toolbar-filters">
+          <select id="pdfExamGradeFilter" class="form-select" aria-label="Lọc khối lớp">
+            <option value="all">Tất cả lớp</option>
+            <option value="10">Lớp 10</option>
+            <option value="11">Lớp 11</option>
+            <option value="12">Lớp 12</option>
+          </select>
+          <select id="pdfExamTermFilter" class="form-select" aria-label="Lọc kỳ thi">
+            <option value="all">Tất cả kỳ</option>
+            <option value="GK1">GK1</option>
+            <option value="CK1">CK1</option>
+            <option value="GK2">GK2</option>
+            <option value="CK2">CK2</option>
+          </select>
+          <select id="pdfExamSelect" class="form-select" aria-label="Chọn đề PDF"></select>
+        </div>
+        <div class="toolbar-group mock-toolbar-actions">
+          <button type="button" id="jumpSolutionBtn" class="btn btn-outline btn-sm">Xem lời giải PDF</button>
+          <span id="answeredCount" class="badge badge-primary">Đã trả lời: 0 / 18</span>
+        </div>
       </div>
-      <span id="answeredCount" class="badge badge-primary">Đã trả lời: 0 / 18</span>
-    </div>
-
-    <div class="flex flex-wrap gap-2 mb-4">
-      <button type="button" id="modePdfBtn" class="btn btn-primary btn-sm btn-pill">📄 Kho 60 đề thi PDF</button>
-      <button type="button" id="modeMcqBtn" class="btn btn-outline btn-sm btn-pill">⚡ Đề trắc nghiệm 50 câu</button>
-    </div>
+    </section>
 
     <div id="examResult" class="card card--success is-hidden mb-4">
       <h2 class="card-title" id="examScoreTitle">Điểm tự động: 0.0 / 10.0</h2>
@@ -51,25 +63,6 @@
 
     <div id="pdfExamPanel" class="form-row-2 exam-layout">
       <section class="card">
-        <div class="toolbar mb-3">
-          <div class="toolbar-group">
-            <select id="pdfExamGradeFilter" class="form-select" aria-label="Lọc khối lớp">
-              <option value="all">Tất cả lớp</option>
-              <option value="10">Lớp 10</option>
-              <option value="11">Lớp 11</option>
-              <option value="12">Lớp 12</option>
-            </select>
-            <select id="pdfExamTermFilter" class="form-select" aria-label="Lọc kỳ thi">
-              <option value="all">Tất cả kỳ</option>
-              <option value="GK1">GK1</option>
-              <option value="CK1">CK1</option>
-              <option value="GK2">GK2</option>
-              <option value="CK2">CK2</option>
-            </select>
-            <select id="pdfExamSelect" class="form-select" aria-label="Chọn đề PDF"></select>
-          </div>
-          <button type="button" id="jumpSolutionBtn" class="btn btn-outline btn-sm">Xem lời giải PDF</button>
-        </div>
         <div id="pdfExamMetaBar" class="pdf-meta-bar mb-2"></div>
         <p id="pdfExamNote" class="pdf-note-bar mb-3 is-hidden"></p>
         <iframe id="mockPdfFrame" title="Đề thi PDF" width="100%" height="520" src=""></iframe>
@@ -84,21 +77,6 @@
         </div>
         <div id="pdfAnswerSheet" class="form-stack"></div>
         <button type="button" id="submitPdfExamBtn" class="btn btn-primary mt-4">Nộp bài PDF &amp; Chấm điểm</button>
-      </section>
-    </div>
-
-    <div id="mcqExamPanel" class="form-row-2 exam-layout is-hidden">
-      <section class="card">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-          <h2 class="card-title m-0">Đề thi 50 câu (10 câu / trang)</h2>
-          <div id="mcqPagination" class="flex flex-wrap gap-2"></div>
-        </div>
-        <div id="mcqQuestionsList" class="form-stack"></div>
-      </section>
-
-      <section class="card">
-        <h2 class="card-title mb-4">Phiếu tô đáp án OMR (50 câu)</h2>
-        <div id="omrGrid" class="omr-grid"></div>
       </section>
     </div>
 

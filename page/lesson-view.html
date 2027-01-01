@@ -37,8 +37,8 @@
 
   <main class="container page-main">
     <section class="card mb-4">
-      <div class="toolbar">
-        <div class="toolbar-group">
+      <div class="toolbar lesson-toolbar">
+        <div class="toolbar-group lesson-toolbar-filters">
           <select id="lessonGradeFilter" class="form-select" aria-label="Chọn khối lớp">
             <option value="all">Tất cả khối lớp</option>
             <option value="G10">Toán 10</option>
@@ -48,7 +48,7 @@
           <select id="lessonChapterSelect" class="form-select" aria-label="Chọn chương"></select>
           <select id="lessonSelect" class="form-select" aria-label="Chọn bài học"></select>
         </div>
-        <div class="toolbar-group">
+        <div class="toolbar-group lesson-toolbar-nav">
           <button type="button" id="prevLessonBtn" class="btn btn-outline btn-sm">← Bài trước</button>
           <button type="button" id="nextLessonBtn" class="btn btn-outline btn-sm">Bài tiếp →</button>
         </div>
@@ -59,7 +59,7 @@
       <section class="card lesson-card">
         <div class="flex flex-wrap gap-2">
           <button type="button" id="leftTabSummaryBtn" class="btn btn-primary btn-sm btn-pill">📝 Tóm tắt bài</button>
-          <button type="button" id="leftTabPdfBtn" class="btn btn-secondary btn-sm btn-pill">📖 SGK Chắt lọc (LaTeX)</button>
+          <button type="button" id="leftTabPdfBtn" class="btn btn-secondary btn-sm btn-pill">📖 Nội dung kiến thức</button>
         </div>
 
         <div id="leftPanelSummary" class="lesson-panel">
@@ -92,31 +92,8 @@
         </div>
 
         <div id="leftPanelPdf" class="lesson-panel is-hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="sgkModeJsonBtn" class="btn btn-primary btn-sm">⚡ SGK JSON (Tải tức thì)</button>
-              <button type="button" id="sgkModeDriveBtn" class="btn btn-outline btn-sm">📄 Xem PDF gốc (Drive)</button>
-            </div>
-            <a id="sgkNewTabLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở PDF gốc ↗</a>
-          </div>
-
           <div id="sgkJsonView" class="sgk-json-view">
-            <div class="mb-3">
-              <input type="search" id="sgkSearchInput" class="form-control" placeholder="Tìm nhanh định nghĩa, công thức, ví dụ trong bài học này..." aria-label="Tìm trong SGK bài học">
-            </div>
             <div id="sgkJsonContainer" class="sgk-json-container"></div>
-          </div>
-
-          <div id="sgkDriveView" class="is-hidden">
-            <div class="toolbar mb-3">
-              <div class="toolbar-group">
-                <label class="form-label m-0" for="sgkPageInput">Trang SGK:</label>
-                <input type="number" id="sgkPageInput" class="form-control" min="1" value="1">
-                <button type="button" id="sgkGoPageBtn" class="btn btn-primary btn-sm">Đi tới trang</button>
-              </div>
-            </div>
-            <iframe id="sgkPdfFrame" title="SGK Toán THPT PDF" width="100%" height="420" src=""></iframe>
-            <p id="sgkPdfNotice" class="text-muted m-0 mt-2"></p>
           </div>
         </div>
       </section>
