@@ -2646,6 +2646,41 @@ body.modal-open .toast-container {
   }
 }
 
+/* ==================== Formula Sheet (KaTeX) ==================== */
+.formula-card {
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.formula-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.formula-latex-box {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: var(--color-surface-subtle, #F8FAFC);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  font-size: 1rem;
+}
+
+.formula-latex-box .katex-display {
+  margin: 0.2em 0;
+}
+
+.formula-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
 
 
 

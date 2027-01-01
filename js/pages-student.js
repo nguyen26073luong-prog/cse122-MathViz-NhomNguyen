@@ -1747,6 +1747,7 @@
     if (!listEl) return;
 
     const searchInput = document.getElementById("formulaSearch");
+    const gradeSelect = document.getElementById("formulaGrade");
     const topicSelect = document.getElementById("formulaTopic");
     const onlyPinnedCheck = document.getElementById("onlyPinnedCheck");
     const pinnedCountEl = document.getElementById("pinnedCount");
@@ -1759,34 +1760,62 @@
       if (pinnedCountEl) pinnedCountEl.textContent = `Đã ghim: ${pinnedIds.length}`;
     };
 
+    const renderFormulaMath = (f) => {
+      if (f.latex && window.katex && typeof window.katex.renderToString === "function") {
+        try {
+          return window.katex.renderToString(f.latex, {
+            displayMode: true,
+            throwOnError: false,
+            strict: false,
+          });
+        } catch {}
+      }
+      return `<strong>${escapeHtml(f.expression || f.latex || "")}</strong>`;
+    };
+
+    const getGradeFilteredFormulas = () => {
+      const grade = gradeSelect?.value || "all";
+      if (grade === "all") return formulas;
+      return formulas.filter((f) => String(f.grade || "") === String(grade));
+    };
+
     const populateTopicOptions = () => {
       if (!topicSelect) return;
+      const prev = topicSelect.value;
+      const pool = getGradeFilteredFormulas();
       const groups = Array.from(
-        new Set(formulas.map((f) => String(f.group || f.topic || "").trim()).filter(Boolean))
+        new Set(pool.map((f) => String(f.group || f.topic || "").trim()).filter(Boolean))
       );
-      if (groups.length > 0) {
-        topicSelect.innerHTML =
-          `<option value="all">Tất cả chuyên đề (${groups.length} nhóm)</option>` +
-          groups.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      topicSelect.innerHTML =
+        `<option value="all">Tất cả chuyên đề (${groups.length} nhóm)</option>` +
+        groups.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      if (prev && groups.includes(prev)) {
+        topicSelect.value = prev;
+      } else {
+        topicSelect.value = "all";
       }
     };
 
     const renderFormulas = () => {
       const kw = (searchInput?.value || "").trim().toLowerCase();
+      const grade = gradeSelect?.value || "all";
       const topic = topicSelect?.value || "all";
       const onlyPinned = Boolean(onlyPinnedCheck?.checked);
 
       const filtered = formulas.filter((f) => {
         const fid = String(f.id);
+        const matchGrade = grade === "all" || String(f.grade || "") === String(grade);
+        const topicLabel = String(f.group || f.topic || "");
+        const matchTopic = topic === "all" || topicLabel === topic || topicLabel.includes(topic);
         const matchKw =
           !kw ||
           (f.title || "").toLowerCase().includes(kw) ||
           (f.expression || "").toLowerCase().includes(kw) ||
-          (f.note || "").toLowerCase().includes(kw);
-        const topicLabel = String(f.group || f.topic || "");
-        const matchTopic = topic === "all" || topicLabel === topic || topicLabel.includes(topic);
+          (f.latex || "").toLowerCase().includes(kw) ||
+          (f.note || "").toLowerCase().includes(kw) ||
+          topicLabel.toLowerCase().includes(kw);
         const matchPinned = !onlyPinned || pinnedIds.includes(fid);
-        return matchKw && matchTopic && matchPinned;
+        return matchGrade && matchTopic && matchKw && matchPinned;
       });
 
       if (filtered.length === 0) {
@@ -1801,17 +1830,22 @@
           const fid = String(f.id);
           const isPinned = pinnedIds.includes(fid);
           const grp = f.group || f.topic || "";
+          const gradeBadge = f.grade ? `<span class="badge badge-primary">Toán ${escapeHtml(f.grade)}</span>` : "";
+          const grpBadge = grp ? `<span class="badge badge-neutral">${escapeHtml(grp)}</span>` : "";
           return `
-            <article class="list-row">
-              <div>
-                <div class="list-row-title">${escapeHtml(f.title)}${grp ? ` <span class="badge badge-neutral">${escapeHtml(grp)}</span>` : ""}</div>
-                <div class="list-row-meta"><strong>${escapeHtml(f.expression)}</strong> — ${escapeHtml(f.note || "")}</div>
-              </div>
-              <div class="list-row-actions">
+            <article class="list-row list-row--stack formula-card">
+              <div class="formula-card-head">
+                <div class="flex flex-wrap items-center gap-2">
+                  <strong class="list-row-title m-0">${escapeHtml(f.title)}</strong>
+                  ${gradeBadge}
+                  ${grpBadge}
+                </div>
                 <button type="button" class="btn btn-sm ${isPinned ? "btn-warning" : "btn-outline"}" data-pin-formula="${escapeHtml(fid)}">
                   ${isPinned ? "★ Đã ghim" : "☆ Ghim"}
                 </button>
               </div>
+              <div class="formula-latex-box">${renderFormulaMath(f)}</div>
+              ${f.note ? `<p class="formula-note m-0">💡 ${escapeHtml(f.note)}</p>` : ""}
             </article>
           `;
         })
@@ -1835,20 +1869,41 @@
     });
 
     searchInput?.addEventListener("input", renderFormulas);
+    gradeSelect?.addEventListener("change", () => {
+      populateTopicOptions();
+      renderFormulas();
+    });
     topicSelect?.addEventListener("change", renderFormulas);
     onlyPinnedCheck?.addEventListener("change", renderFormulas);
     emptyResetBtn?.addEventListener("click", () => {
       if (searchInput) searchInput.value = "";
+      if (gradeSelect) gradeSelect.value = "all";
+      populateTopicOptions();
       if (topicSelect) topicSelect.value = "all";
       if (onlyPinnedCheck) onlyPinnedCheck.checked = false;
       renderFormulas();
     });
 
+    window.addEventListener("load", () => {
+      if (formulas.length > 0) renderFormulas();
+    });
+
     toggleSectionState("formulaStates", [listEl], "loading");
     try {
-      const api = getApi();
-      const loaded = api ? await api.getAll("formulas") : FALLBACK_FORMULAS;
-      formulas = Array.isArray(loaded) && loaded.length ? loaded : FALLBACK_FORMULAS;
+      let loaded = null;
+      try {
+        const res = await fetch("../data/formulas.json");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) loaded = json;
+        }
+      } catch {}
+      if (!loaded) {
+        const api = getApi();
+        const apiData = api ? await api.getAll("formulas") : FALLBACK_FORMULAS;
+        loaded = Array.isArray(apiData) && apiData.length ? apiData : FALLBACK_FORMULAS;
+      }
+      formulas = loaded;
       populateTopicOptions();
       updatePinnedCount();
       renderFormulas();
