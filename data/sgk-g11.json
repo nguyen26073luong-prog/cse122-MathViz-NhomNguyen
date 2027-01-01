@@ -1,0 +1,1640 @@
+{
+  "grade": 11,
+  "curriculum": "GDPT 2018 – Kết nối tri thức với cuộc sống",
+  "lessons": [
+    {
+      "id": "l-28",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 5,
+      "chapter": "Chương I • Hàm số lượng giác và phương trình lượng giác",
+      "title": "Bài 1. Giá trị lượng giác của góc lượng giác",
+      "sgkPages": "Trang 5 – 16",
+      "terms": [
+        "Góc lượng giác",
+        "Đơn vị radian",
+        "Đường tròn lượng giác",
+        "Các cung liên kết (đối, bù, phụ, hơn kém $\\pi$)"
+      ],
+      "objectives": [
+        "Đổi thành thạo giữa độ và radian ($180^\\circ = \\pi$ rad).",
+        "Tính giá trị lượng giác góc bất kì và vận dụng quy tắc các góc có liên quan đặc biệt."
+      ],
+      "sections": [
+        {
+          "heading": "1. Đơn vị radian và đường tròn lượng giác",
+          "keyBoxes": [
+            "**Đổi đơn vị:** $a^\\circ = \\frac{\\pi a}{180}\\text{ rad}$; độ dài cung tròn bán kính $R$ chắn góc $\\alpha\\text{ (rad)}$ là $l = R\\alpha$.",
+            "**4 cung liên kết (\"cos đối, sin bù, phụ chéo, khác pi tang\"):** $\\cos(-\\alpha)=\\cos\\alpha$; $\\sin(\\pi-\\alpha)=\\sin\\alpha$; $\\sin(\\frac{\\pi}{2}-\\alpha)=\\cos\\alpha$; $\\tan(\\alpha+\\pi)=\\tan\\alpha$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 12)",
+              "prompt": "Cho $\\sin\\alpha = -\\frac{3}{5}$ và $\\pi < \\alpha < \\frac{3\\pi}{2}$. Tính $\\cos\\alpha$ và $\\tan\\alpha$.",
+              "solution": "Ở góc phần tư thứ III, $\\cos\\alpha < 0 \\Rightarrow \\cos\\alpha = -\\sqrt{1 - \\frac{9}{25}} = -\\frac{4}{5}$. Suy ra $\\tan\\alpha = \\frac{-3/5}{-4/5} = \\frac{3}{4}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên xét dấu của $\\sin\\alpha, \\cos\\alpha$ theo đúng góc phần tư của cung lượng giác."
+      ],
+      "quickCheck": [
+        {
+          "question": "Đổi góc $150^\\circ$ sang đơn vị radian:",
+          "options": [
+            "$\\frac{5\\pi}{6}$",
+            "$\\frac{2\\pi}{3}$",
+            "$\\frac{3\\pi}{4}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$150^\\circ = \\frac{150\\pi}{180} = \\frac{5\\pi}{6}$."
+        }
+      ]
+    },
+    {
+      "id": "l-29",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 17,
+      "chapter": "Chương I • Hàm số lượng giác và phương trình lượng giác",
+      "title": "Bài 2. Công thức lượng giác",
+      "sgkPages": "Trang 17 – 21",
+      "terms": [
+        "Công thức cộng",
+        "Công thức nhân đôi",
+        "Công thức hạ bậc",
+        "Công thức biến đổi tích ↔ tổng"
+      ],
+      "objectives": [
+        "Áp dụng công thức cộng, nhân đôi, hạ bậc để rút gọn biểu thức và tính giá trị lượng giác."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức cộng và nhân đôi trọng tâm",
+          "keyBoxes": [
+            "**Công thức cộng:** $\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b$; $\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$.",
+            "**Công thức nhân đôi:** $\\sin 2a = 2\\sin a\\cos a$; $\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$.",
+            "**Công thức hạ bậc:** $\\cos^2 a = \\frac{1 + \\cos 2a}{2}$, $\\sin^2 a = \\frac{1 - \\cos 2a}{2}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 19)",
+              "prompt": "Cho $\\sin a = \\frac{1}{3}$. Tính $\\cos 2a$.",
+              "solution": "$\\cos 2a = 1 - 2\\sin^2 a = 1 - 2\\cdot\\frac{1}{9} = \\frac{7}{9}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm dấu trong công thức $\\cos(a + b) = \\cos a\\cos b - \\sin a\\sin b$ (dấu cộng thành trừ)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Biểu thức $\\sin 15^\\circ \\cos 15^\\circ$ bằng:",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$\\frac{1}{4}$",
+            "$\\frac{\\sqrt{3}}{4}$"
+          ],
+          "answerIndex": 1,
+          "explain": "$\\sin 15^\\circ\\cos 15^\\circ = \\frac{1}{2}\\sin 30^\\circ = \\frac{1}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "l-30",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 22,
+      "chapter": "Chương I • Hàm số lượng giác và phương trình lượng giác",
+      "title": "Bài 3. Hàm số lượng giác",
+      "sgkPages": "Trang 22 – 30",
+      "terms": [
+        "Hàm số chẵn, lẻ",
+        "Hàm số tuần hoàn",
+        "Chu kì $T$",
+        "Đồ thị $\\sin x, \\cos x, \\tan x, \\cot x$"
+      ],
+      "objectives": [
+        "Xác định tập xác định, tập giá trị, tính chẵn lẻ, chu kì và sự biến thiên của 4 hàm số lượng giác."
+      ],
+      "sections": [
+        {
+          "heading": "1. Đặc trưng của 4 hàm số lượng giác",
+          "keyBoxes": [
+            "$y = \\sin x$ (hàm **lẻ**), $y = \\cos x$ (hàm **chẵn**): TXĐ $\\mathbb{R}$, tập giá trị $[-1; 1]$, tuần hoàn chu kì $T = 2\\pi$.",
+            "$y = \\tan x$ (lẻ, TXĐ $\\mathbb{R} \\setminus \\{\\frac{\\pi}{2}+k\\pi\\}$) và $y = \\cot x$ (lẻ, TXĐ $\\mathbb{R} \\setminus \\{k\\pi\\}$): tuần hoàn chu kì $T = \\pi$.",
+            "Hàm $y = A\\sin(\\omega x + \\varphi)$ ($\\omega > 0$) có chu kì $T = \\frac{2\\pi}{\\omega}$ và tập giá trị $[-|A|; |A|]$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 27)",
+              "prompt": "Tìm GTLN và GTNN của $y = 3\\sin x - 2$.",
+              "solution": "Vì $-1 \\le \\sin x \\le 1 \\Rightarrow -5 \\le 3\\sin x - 2 \\le 1$. Vậy $\\max y = 1$, $\\min y = -5$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm $y = \\cos x$ là hàm lẻ (chỉ có $\\cos x$ là hàm chẵn, 3 hàm còn lại là hàm lẻ)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Chu kì tuần hoàn của hàm số $y = \\sin(2x + \\frac{\\pi}{3})$ là:",
+          "options": [
+            "$2\\pi$",
+            "$\\pi$",
+            "$4\\pi$"
+          ],
+          "answerIndex": 1,
+          "explain": "$T = \\frac{2\\pi}{2} = \\pi$."
+        }
+      ]
+    },
+    {
+      "id": "l-31",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 31,
+      "chapter": "Chương I • Hàm số lượng giác và phương trình lượng giác",
+      "title": "Bài 4. Phương trình lượng giác cơ bản",
+      "sgkPages": "Trang 31 – 39",
+      "terms": [
+        "Phương trình $\\sin x = m$, $\\cos x = m$, $\\tan x = m$, $\\cot x = m$",
+        "Họ nghiệm",
+        "Trường hợp đặc biệt"
+      ],
+      "objectives": [
+        "Giải thành thạo 4 phương trình lượng giác cơ bản và tìm nghiệm trên một đoạn cho trước."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức nghiệm 4 phương trình cơ bản",
+          "keyBoxes": [
+            "$\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = \\pi - \\alpha + k2\\pi\\ (k \\in \\mathbb{Z})$.",
+            "$\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi\\ (k \\in \\mathbb{Z})$.",
+            "$\\tan x = \\tan\\alpha \\Leftrightarrow x = \\alpha + k\\pi$; $\\cot x = \\cot\\alpha \\Leftrightarrow x = \\alpha + k\\pi\\ (k \\in \\mathbb{Z})$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 34)",
+              "prompt": "Giải phương trình $\\cos x = \\frac{1}{2}$.",
+              "solution": "$\\cos x = \\cos\\frac{\\pi}{3} \\Leftrightarrow x = \\pm\\frac{\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên điều kiện $|m| \\le 1$ cho $\\sin x = m, \\cos x = m$ hoặc trộn lẫn đơn vị độ và radian trong cùng một công thức nghiệm."
+      ],
+      "quickCheck": [
+        {
+          "question": "Phương trình $\\sin x = 1$ có họ nghiệm là:",
+          "options": [
+            "$x = \\frac{\\pi}{2} + k\\pi$",
+            "$x = \\frac{\\pi}{2} + k2\\pi$",
+            "$x = k2\\pi$"
+          ],
+          "answerIndex": 1,
+          "explain": "$\\sin x = 1$ chỉ xảy ra tại điểm cao nhất đường tròn: $x = \\frac{\\pi}{2} + k2\\pi$."
+        }
+      ]
+    },
+    {
+      "id": "l-32",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 42,
+      "chapter": "Chương II • Dãy số, Cấp số cộng và Cấp số nhân",
+      "title": "Bài 5. Dãy số",
+      "sgkPages": "Trang 42 – 47",
+      "terms": [
+        "Dãy số $(u_n)$",
+        "Công thức truy hồi",
+        "Dãy tăng, dãy giảm",
+        "Dãy bị chặn"
+      ],
+      "objectives": [
+        "Xác định các số hạng của dãy số, xét tính tăng/giảm và tính bị chặn của dãy."
+      ],
+      "sections": [
+        {
+          "heading": "1. Tính đơn điệu và tính bị chặn",
+          "keyBoxes": [
+            "**Dãy tăng:** $u_{n+1} > u_n\\ \\forall n \\in \\mathbb{N}^*$; **dãy giảm:** $u_{n+1} < u_n\\ \\forall n \\in \\mathbb{N}^*$.",
+            "**Bị chặn:** Tồn tại $m, M$ sao cho $m \\le u_n \\le M\\ \\forall n \\in \\mathbb{N}^*$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 45)",
+              "prompt": "Xét tính tăng giảm của dãy $u_n = \\frac{1}{n + 1}$.",
+              "solution": "$u_{n+1} - u_n = \\frac{1}{n+2} - \\frac{1}{n+1} = \\frac{-1}{(n+1)(n+2)} < 0 \\Rightarrow$ dãy số **giảm**."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Chỉ kiểm tra $u_2 > u_1$ rồi kết luận dãy tăng (phải chứng minh $u_{n+1} - u_n > 0$ với mọi $n \\ge 1$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho dãy $u_n = 2n - 1$. Số hạng $u_5$ bằng:",
+          "options": [
+            "$9$",
+            "$10$",
+            "$11$"
+          ],
+          "answerIndex": 0,
+          "explain": "$u_5 = 2\\cdot 5 - 1 = 9$."
+        }
+      ]
+    },
+    {
+      "id": "l-33",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 48,
+      "chapter": "Chương II • Dãy số, Cấp số cộng và Cấp số nhân",
+      "title": "Bài 6. Cấp số cộng",
+      "sgkPages": "Trang 48 – 51",
+      "terms": [
+        "Cấp số cộng",
+        "Công sai $d$",
+        "Số hạng tổng quát $u_n$",
+        "Tổng $n$ số hạng đầu $S_n$"
+      ],
+      "objectives": [
+        "Nhận biết cấp số cộng, tìm $u_1, d, u_n$ và tính tổng $S_n$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức cấp số cộng",
+          "keyBoxes": [
+            "**Định nghĩa:** $u_{n+1} = u_n + d$. **Số hạng tổng quát:** $u_n = u_1 + (n - 1)d$.",
+            "**Tổng $n$ số hạng đầu:** $$S_n = \\frac{n(u_1 + u_n)}{2} = \\frac{n[2u_1 + (n - 1)d]}{2}.$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 50)",
+              "prompt": "Cho CSC có $u_1 = 3, d = 4$. Tính $u_{10}$ và $S_{10}$.",
+              "solution": "$u_{10} = 3 + 9\\cdot 4 = 39$; $S_{10} = \\frac{10(3 + 39)}{2} = 210$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm $u_n = u_1 + nd$ (đúng phải là $(n-1)d$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "CSC có $u_1 = 2, u_2 = 7$. Giá trị $u_6$ bằng:",
+          "options": [
+            "$27$",
+            "$32$",
+            "$22$"
+          ],
+          "answerIndex": 0,
+          "explain": "$d = 7 - 2 = 5 \\Rightarrow u_6 = 2 + 5\\cdot 5 = 27$."
+        }
+      ]
+    },
+    {
+      "id": "l-34",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 52,
+      "chapter": "Chương II • Dãy số, Cấp số cộng và Cấp số nhân",
+      "title": "Bài 7. Cấp số nhân",
+      "sgkPages": "Trang 52 – 55",
+      "terms": [
+        "Cấp số nhân",
+        "Công bội $q$",
+        "Số hạng tổng quát $u_n$",
+        "Tổng $S_n$"
+      ],
+      "objectives": [
+        "Nhận biết cấp số nhân, tính $u_n$, $S_n$ và áp dụng vào bài toán lãi kép, tăng trưởng."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức cấp số nhân",
+          "keyBoxes": [
+            "**Định nghĩa:** $u_{n+1} = u_n \\cdot q$. **Số hạng tổng quát:** $u_n = u_1 \\cdot q^{n-1}$.",
+            "**Tổng $n$ số hạng đầu ($q \\ne 1$):** $$S_n = u_1\\frac{1 - q^n}{1 - q}.$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 54)",
+              "prompt": "Cho CSN có $u_1 = 2, q = 3$. Tính $u_5$ và $S_5$.",
+              "solution": "$u_5 = 2\\cdot 3^4 = 162$; $S_5 = 2\\cdot\\frac{1 - 3^5}{1 - 3} = 3^5 - 1 = 242$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên xét dấu $\\pm$ khi giải $q^2 = 9$ (phải có $q = 3$ hoặc $q = -3$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "CSN có $u_1 = 5, q = -2$. Số hạng $u_4$ bằng:",
+          "options": [
+            "$-40$",
+            "$40$",
+            "$-80$"
+          ],
+          "answerIndex": 0,
+          "explain": "$u_4 = 5\\cdot(-2)^3 = -40$."
+        }
+      ]
+    },
+    {
+      "id": "l-35",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 58,
+      "chapter": "Chương III • Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "title": "Bài 8. Mẫu số liệu ghép nhóm",
+      "sgkPages": "Trang 58 – 61",
+      "terms": [
+        "Nhóm số liệu $[a_i; a_{i+1})$",
+        "Độ dài nhóm",
+        "Giá trị đại diện $c_i$",
+        "Ghép nhóm dữ liệu"
+      ],
+      "objectives": [
+        "Lập bảng tần số ghép nhóm và xác định giá trị đại diện của từng nhóm."
+      ],
+      "sections": [
+        {
+          "heading": "1. Bảng tần số ghép nhóm và giá trị đại diện",
+          "keyBoxes": [
+            "Mỗi nhóm dạng $[a_i; a_{i+1})$ có **độ dài nhóm** $a_{i+1} - a_i$ và **giá trị đại diện** $c_i = \\frac{a_i + a_{i+1}}{2}$.",
+            "Khi số liệu là số nguyên rời rạc (ví dụ $[10; 14], [15; 19]$), cần hiệu chỉnh biên thành $[9,5; 14,5), [14,5; 19,5)$ trước khi tính tứ phân vị/mốt."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 60)",
+              "prompt": "Tìm giá trị đại diện của nhóm $[40; 50)$.",
+              "solution": "$c = \\frac{40 + 50}{2} = 45$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên hiệu chỉnh khoảng rời rạc sang khoảng liên tục khi hai đầu mút không nối tiếp nhau."
+      ],
+      "quickCheck": [
+        {
+          "question": "Nhóm số liệu $[150; 160)$ có giá trị đại diện bằng:",
+          "options": [
+            "$150$",
+            "$155$",
+            "$160$"
+          ],
+          "answerIndex": 1,
+          "explain": "$\\frac{150+160}{2} = 155$."
+        }
+      ]
+    },
+    {
+      "id": "l-36",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 62,
+      "chapter": "Chương III • Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "title": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+      "sgkPages": "Trang 62 – 68",
+      "terms": [
+        "Số trung bình ghép nhóm $\\bar{x}$",
+        "Trung vị $M_e$",
+        "Tứ phân vị $Q_1, Q_2, Q_3$",
+        "Mốt $M_o$"
+      ],
+      "objectives": [
+        "Tính đúng số trung bình, trung vị, tứ phân vị và mốt của mẫu số liệu ghép nhóm."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức số trung bình, trung vị, tứ phân vị và mốt",
+          "keyBoxes": [
+            "**Số trung bình:** $\\bar{x} = \\frac{m_1 c_1 + m_2 c_2 + \\dots + m_k c_k}{n}$.",
+            "**Trung vị** (nhóm chứa $M_e$ là $[u_m; u_{m+1})$): $$M_e = u_m + \\frac{\\frac{n}{2} - C}{n_m}(u_{m+1} - u_m),$$ với $C$ là tần số tích lũy các nhóm trước nhóm chứa $M_e$.",
+            "**Mốt** (nhóm có tần số lớn nhất $n_m$): $$M_o = u_m + \\frac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})}(u_{m+1} - u_m).$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 65)",
+              "prompt": "Mẫu có $n = 40$; tần số tích lũy trước nhóm $[20; 30)$ là $C = 14$, nhóm $[20; 30)$ có tần số $n_m = 12$. Tính $M_e$.",
+              "solution": "$M_e = 20 + \\frac{20 - 14}{12}\\cdot(30 - 20) = 20 + 5 = 25$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Thay nhầm tần số $n_m$ bằng tần số tích lũy vào mẫu số của công thức $M_e$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Trong công thức tính $Q_1$ của mẫu ghép nhóm cỡ $n$, đại lượng $\\frac{n}{2}$ trong $M_e$ được thay bằng:",
+          "options": [
+            "$\\frac{n}{4}$",
+            "$\\frac{3n}{4}$",
+            "$\\frac{n}{3}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$Q_1$ ứng với vị trí $25\\%$, tức $\\frac{n}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "l-37",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 70,
+      "chapter": "Chương IV • Quan hệ song song trong không gian",
+      "title": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+      "sgkPages": "Trang 70 – 77",
+      "terms": [
+        "Mặt phẳng",
+        "Giao tuyến hai mặt phẳng",
+        "Giao điểm đường thẳng và mặt phẳng",
+        "Hình chóp, tứ diện"
+      ],
+      "objectives": [
+        "Tìm giao tuyến của hai mặt phẳng (tìm 2 điểm chung phân biệt) và giao điểm của đường thẳng với mặt phẳng."
+      ],
+      "sections": [
+        {
+          "heading": "1. Các tiên đề & cách tìm giao tuyến",
+          "keyBoxes": [
+            "**Tìm giao tuyến $(\\alpha) \\cap (\\beta)$:** Tìm hai điểm chung phân biệt $M, N$ thuộc cả hai mặt phẳng $\\Rightarrow (\\alpha) \\cap (\\beta) = MN$.",
+            "**Tìm giao điểm $d \\cap (\\alpha)$:** Chọn mặt phẳng phụ $(P) \\supset d$, tìm giao tuyến $\\Delta = (P) \\cap (\\alpha)$, giao điểm $I = d \\cap \\Delta$ chính là $d \\cap (\\alpha)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 74)",
+              "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Tìm giao tuyến của $(SAC)$ và $(SBD)$.",
+              "solution": "Điểm chung thứ nhất là $S$. Trong đáy $(ABCD)$, $O = AC \\cap BD$ nên $O$ là điểm chung thứ hai. Vậy $(SAC) \\cap (SBD) = SO$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Cho hai đường thẳng cắt nhau dù chúng không cùng nằm trong một mặt phẳng!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Số mặt phẳng phân biệt tối đa đi qua 3 điểm không thẳng hàng là:",
+          "options": [
+            "$1$",
+            "$2$",
+            "Vô số"
+          ],
+          "answerIndex": 0,
+          "explain": "Qua 3 điểm không thẳng hàng có duy nhất một mặt phẳng."
+        }
+      ]
+    },
+    {
+      "id": "l-38",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 78,
+      "chapter": "Chương IV • Quan hệ song song trong không gian",
+      "title": "Bài 11. Hai đường thẳng song song",
+      "sgkPages": "Trang 78 – 83",
+      "terms": [
+        "Hai đường thẳng song song",
+        "Hai đường thẳng chéo nhau",
+        "Định lí về giao tuyến của 3 mặt phẳng"
+      ],
+      "objectives": [
+        "Phân biệt 4 vị trí tương đối của 2 đường thẳng trong không gian và tìm giao tuyến bằng phương pháp song song."
+      ],
+      "sections": [
+        {
+          "heading": "1. Vị trí tương đối & Định lí giao tuyến song song",
+          "keyBoxes": [
+            "Hai đường thẳng **chéo nhau** khi không cùng thuộc bất kì mặt phẳng nào (không cắt và không song song).",
+            "**Định lí giao tuyến:** Nếu hai mặt phẳng $(\\alpha)$ và $(\\beta)$ cắt nhau theo giao tuyến $d$, đồng thời lần lượt chứa hai đường thẳng song song $a, b$, thì $d \\parallel a \\parallel b$ (hoặc trùng)."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 81)",
+              "prompt": "Cho hình chóp $S.ABCD$ đáy là hình thang ($AB \\parallel CD$). Tìm giao tuyến của $(SAB)$ và $(SCD)$.",
+              "solution": "$S$ là điểm chung; $AB \\subset (SAB)$, $CD \\subset (SCD)$ và $AB \\parallel CD \\Rightarrow$ giao tuyến là đường thẳng $Sx$ đi qua $S$ và song song với $AB, CD$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Khẳng định \"hai đường thẳng không có điểm chung thì song song\" — sai trong không gian vì chúng có thể chéo nhau!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Hai đường thẳng không đồng phẳng thì ở vị trí tương đối nào?",
+          "options": [
+            "Song song",
+            "Chéo nhau",
+            "Cắt nhau"
+          ],
+          "answerIndex": 1,
+          "explain": "Hai đường thẳng không cùng nằm trong một mặt phẳng nào gọi là chéo nhau."
+        }
+      ]
+    },
+    {
+      "id": "l-39",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 84,
+      "chapter": "Chương IV • Quan hệ song song trong không gian",
+      "title": "Bài 12. Đường thẳng và mặt phẳng song song",
+      "sgkPages": "Trang 84 – 87",
+      "terms": [
+        "Đường thẳng song song mặt phẳng",
+        "Dấu hiệu nhận biết $d \\parallel (\\alpha)$"
+      ],
+      "objectives": [
+        "Chứng minh đường thẳng song song với mặt phẳng và xác định giao tuyến sử dụng $d \\parallel (\\alpha)$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Dấu hiệu nhận biết & tính chất",
+          "keyBoxes": [
+            "**Dấu hiệu:** Nếu $d \\not\\subset (\\alpha)$ và $d \\parallel d'$ với $d' \\subset (\\alpha)$ thì $d \\parallel (\\alpha)$.",
+            "**Tính chất giao tuyến:** Nếu $d \\parallel (\\alpha)$ và mặt phẳng $(\\beta) \\supset d$ cắt $(\\alpha)$ theo giao tuyến $d'$ thì $d' \\parallel d$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 86)",
+              "prompt": "Cho chóp $S.ABCD$ đáy hình bình hành, $M, N$ là trung điểm $SA, SB$. Chứng minh $MN \\parallel (SCD)$.",
+              "solution": "$MN$ là đường trung bình $\\triangle SAB \\Rightarrow MN \\parallel AB \\parallel CD$. Vì $CD \\subset (SCD)$ và $MN \\not\\subset (SCD)$ nên $MN \\parallel (SCD)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên kiểm tra điều kiện $d \\not\\subset (\\alpha)$ trước khi kết luận $d \\parallel (\\alpha)$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Nếu $d \\parallel (P)$ thì số điểm chung giữa $d$ và $(P)$ là:",
+          "options": [
+            "$0$",
+            "$1$",
+            "Vô số"
+          ],
+          "answerIndex": 0,
+          "explain": "Đường thẳng song song với mặt phẳng không có điểm chung nào với mặt phẳng đó."
+        }
+      ]
+    },
+    {
+      "id": "l-40",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 88,
+      "chapter": "Chương IV • Quan hệ song song trong không gian",
+      "title": "Bài 13. Hai mặt phẳng song song",
+      "sgkPages": "Trang 88 – 94",
+      "terms": [
+        "Hai mặt phẳng song song",
+        "Định lí Thalès trong không gian",
+        "Hình lăng trụ, hình hộp"
+      ],
+      "objectives": [
+        "Chứng minh $(\\alpha) \\parallel (\\beta)$ và dựng thiết diện song song với mặt phẳng."
+      ],
+      "sections": [
+        {
+          "heading": "1. Dấu hiệu $(\\alpha) \\parallel (\\beta)$ & Định lí Thalès",
+          "keyBoxes": [
+            "**Dấu hiệu:** Nếu $(\\alpha)$ chứa **hai đường thẳng cắt nhau** $a, b$ cùng song song với $(\\beta)$ thì $(\\alpha) \\parallel (\\beta)$.",
+            "**Giao tuyến với mặt phẳng thứ ba:** Nếu $(\\alpha) \\parallel (\\beta)$ và $(\\gamma)$ cắt cả hai theo giao tuyến $a, b$ thì $a \\parallel b$.",
+            "**Định lí Thalès:** Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 91)",
+              "prompt": "Trong hình hộp $ABCD.A'B'C'D'$, chứng minh $(BDA') \\parallel (B'D'C)$.",
+              "solution": "Có $BD \\parallel B'D'$ và $A'D \\parallel B'C$; hai đường $BD, A'D$ cắt nhau trong $(BDA')$ nên $(BDA') \\parallel (B'D'C)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Chỉ chỉ ra hai đường song song (không cắt nhau) cùng song song với $(\\beta)$ — hai đường đó phải **cắt nhau**!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Để chứng minh $(\\alpha) \\parallel (\\beta)$, cần chỉ ra trong $(\\alpha)$ có hai đường thẳng như thế nào cùng song song với $(\\beta)$?",
+          "options": [
+            "Hai đường song song",
+            "Hai đường cắt nhau",
+            "Hai đường chéo nhau"
+          ],
+          "answerIndex": 1,
+          "explain": "Phải là hai đường thẳng cắt nhau cùng nằm trong $(\\alpha)$."
+        }
+      ]
+    },
+    {
+      "id": "l-41",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 95,
+      "chapter": "Chương IV • Quan hệ song song trong không gian",
+      "title": "Bài 14. Phép chiếu song song",
+      "sgkPages": "Trang 95 – 101",
+      "terms": [
+        "Phép chiếu song song",
+        "Phương chiếu",
+        "Hình biểu diễn của hình không gian"
+      ],
+      "objectives": [
+        "Vận dụng các tính chất bảo toàn của phép chiếu song song để vẽ hình biểu diễn đúng quy tắc."
+      ],
+      "sections": [
+        {
+          "heading": "1. Tính chất bất biến của phép chiếu song song",
+          "keyBoxes": [
+            "Phép chiếu song song biến 3 điểm thẳng hàng thành 3 điểm thẳng hàng và **bảo toàn thứ tự**.",
+            "Biến hai đường thẳng song song thành hai đường thẳng song song (hoặc trùng nhau) và **bảo toàn tỉ số độ dài** của hai đoạn thẳng cùng phương.",
+            "**Hình biểu diễn:** Hình bình hành (kể cả hình vuông, chữ nhật, thoi) biểu diễn bằng hình bình hành; đường tròn biểu diễn bằng elip."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 98)",
+              "prompt": "Qua phép chiếu song song, trung điểm $M$ của đoạn $AB$ (không song song phương chiếu) biến thành điểm nào của $A'B'$?",
+              "solution": "Vì bảo toàn tỉ số $\\frac{A'M'}{A'B'} = \\frac{AM}{AB} = \\frac{1}{2}$ nên $M'$ là **trung điểm** của $A'B'$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Cho rằng phép chiếu song song bảo toàn góc vuông hoặc độ dài đoạn thẳng (sai — chỉ bảo toàn song song và tỉ số cùng phương)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Đại lượng nào sau đây **luôn được bảo toàn** qua phép chiếu song song (không song song phương chiếu)?",
+          "options": [
+            "Số đo góc vuông",
+            "Tỉ số độ dài hai đoạn thẳng nằm trên hai đường song song",
+            "Diện tích tam giác"
+          ],
+          "answerIndex": 1,
+          "explain": "Phép chiếu song song bảo toàn tỉ số của hai đoạn thẳng cùng phương."
+        }
+      ]
+    },
+    {
+      "id": "l-42",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 104,
+      "chapter": "Chương V • Giới hạn và Hàm số liên tục",
+      "title": "Bài 15. Giới hạn của dãy số",
+      "sgkPages": "Trang 104 – 110",
+      "terms": [
+        "Giới hạn hữu hạn $\\lim u_n = L$",
+        "Giới hạn vô cực",
+        "Tổng cấp số nhân lùi vô hạn"
+      ],
+      "objectives": [
+        "Tính giới hạn dãy phân thức, chứa căn, lũy thừa và tổng cấp số nhân lùi vô hạn."
+      ],
+      "sections": [
+        {
+          "heading": "1. Các giới hạn cơ bản & Tổng CSN lùi vô hạn",
+          "keyBoxes": [
+            "$\\lim \\frac{1}{n^k} = 0\\ (k \\in \\mathbb{N}^*)$; $\\lim q^n = 0$ nếu $|q| < 1$.",
+            "**Tổng CSN lùi vô hạn ($|q| < 1$):** $$S = u_1 + u_1 q + u_1 q^2 + \\dots = \\frac{u_1}{1 - q}.$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 108)",
+              "prompt": "Tính $\\lim \\frac{3n^2 - 2n + 1}{2n^2 + 5}$ và tổng $S = 1 + \\frac{1}{2} + \\frac{1}{4} + \\dots$",
+              "solution": "- Chia tử và mẫu cho $n^2$: $\\lim \\frac{3 - 2/n + 1/n^2}{2 + 5/n^2} = \\frac{3}{2}$.\n- Với $u_1 = 1, q = \\frac{1}{2}$: $S = \\frac{1}{1 - 1/2} = 2$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Áp dụng công thức $\\frac{u_1}{1-q}$ khi $|q| \\ge 1$ (khi đó chuỗi phân kì, không có tổng hữu hạn)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Giới hạn $\\lim \\frac{4n - 1}{2n + 3}$ bằng:",
+          "options": [
+            "$2$",
+            "$4$",
+            "$-\\frac{1}{3}$"
+          ],
+          "answerIndex": 0,
+          "explain": "Chia tử và mẫu cho $n$ được $\\frac{4}{2} = 2$."
+        }
+      ]
+    },
+    {
+      "id": "l-43",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 111,
+      "chapter": "Chương V • Giới hạn và Hàm số liên tục",
+      "title": "Bài 16. Giới hạn của hàm số",
+      "sgkPages": "Trang 111 – 118",
+      "terms": [
+        "Giới hạn tại một điểm",
+        "Giới hạn một bên ($x \\to x_0^+, x_0^-$)",
+        "Dạng vô định $\\frac{0}{0}, \\frac{\\infty}{\\infty}$"
+      ],
+      "objectives": [
+        "Tính giới hạn hàm số, khử dạng vô định $\\frac{0}{0}$ bằng phân tích nhân tử / nhân liên hợp và tính giới hạn một bên."
+      ],
+      "sections": [
+        {
+          "heading": "1. Giới hạn một bên & Khử dạng vô định",
+          "keyBoxes": [
+            "$\\lim_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$.",
+            "**Khử dạng $\\frac{0}{0}$:** Phân tích nhân tử $(x - x_0)$ hoặc nhân biểu thức liên hợp rồi rút gọn trước khi thế $x_0$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 115)",
+              "prompt": "Tính $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$.",
+              "solution": "$\\lim_{x \\to 2} \\frac{(x-2)(x+2)}{x-2} = \\lim_{x \\to 2}(x+2) = 4$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Khi đưa $x$ ra khỏi $\\sqrt{x^2}$ ở giới hạn $x \\to -\\infty$, quên dấu trừ ($\\sqrt{x^2} = |x| = -x$ khi $x < 0$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Giới hạn $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$ bằng:",
+          "options": [
+            "$0$",
+            "$3$",
+            "$6$"
+          ],
+          "answerIndex": 2,
+          "explain": "$\\frac{(x-3)(x+3)}{x-3} = x + 3 \\to 6$."
+        }
+      ]
+    },
+    {
+      "id": "l-44",
+      "grade": 11,
+      "volume": "Tập 1",
+      "textbookId": "sgk-11-1",
+      "sgkPageStart": 119,
+      "chapter": "Chương V • Giới hạn và Hàm số liên tục",
+      "title": "Bài 17. Hàm số liên tục",
+      "sgkPages": "Trang 119 – 122",
+      "terms": [
+        "Liên tục tại điểm $x_0$",
+        "Liên tục trên khoảng, đoạn",
+        "Định lí giá trị trung gian"
+      ],
+      "objectives": [
+        "Kiểm tra tính liên tục của hàm số tách nhánh và chứng minh phương trình có nghiệm trên $(a; b)$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Điều kiện liên tục & Chứng minh có nghiệm",
+          "keyBoxes": [
+            "$f(x)$ **liên tục tại $x_0$** $\\Leftrightarrow \\lim_{x \\to x_0} f(x) = f(x_0)$ (tức $\\lim_{x \\to x_0^+} f = \\lim_{x \\to x_0^-} f = f(x_0)$).",
+            "**Hệ quả có nghiệm:** Nếu $f(x)$ liên tục trên $[a; b]$ và $f(a)\\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có **ít nhất một nghiệm** trong $(a; b)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 121)",
+              "prompt": "Tìm $m$ để $f(x) = \\begin{cases} \\frac{x^2 - 1}{x - 1} & x \\ne 1 \\\\ m & x = 1 \\end{cases}$ liên tục tại $x = 1$.",
+              "solution": "$\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1}(x+1) = 2$. Để hàm liên tục tại $1$ thì $f(1) = m = 2$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Chỉ kiểm tra giới hạn tồn tại mà quên so sánh với $f(x_0)$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Nếu $f(x)$ liên tục trên $[0; 2]$ với $f(0) = -1, f(2) = 3$ thì $f(x) = 0$ chắc chắn có ít nhất 1 nghiệm thuộc:",
+          "options": [
+            "$(0; 2)$",
+            "$(-1; 0)$",
+            "$(2; 3)$"
+          ],
+          "answerIndex": 0,
+          "explain": "$f(0)\\cdot f(2) = -3 < 0$ nên có ít nhất một nghiệm trong $(0; 2)$."
+        }
+      ]
+    },
+    {
+      "id": "l-45",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 4,
+      "chapter": "Chương VI • Hàm số mũ và hàm số lôgarit",
+      "title": "Bài 18. Luỹ thừa với số mũ thực",
+      "sgkPages": "Trang 4 – 9",
+      "terms": [
+        "Lũy thừa số mũ nguyên, hữu tỉ, thực",
+        "Căn bậc $n$",
+        "Tính chất lũy thừa"
+      ],
+      "objectives": [
+        "Rút gọn biểu thức chứa lũy thừa, căn thức và so sánh hai lũy thừa."
+      ],
+      "sections": [
+        {
+          "heading": "1. Quy tắc lũy thừa với cơ số $a > 0$",
+          "keyBoxes": [
+            "$a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$ ($a > 0$); $a^{-n} = \\frac{1}{a^n}$; $a^0 = 1$.",
+            "$a^\\alpha \\cdot a^\\beta = a^{\\alpha + \\beta}$; $\\frac{a^\\alpha}{a^\\beta} = a^{\\alpha - \\beta}$; $(a^\\alpha)^\\beta = a^{\\alpha\\beta}$; $(ab)^\\alpha = a^\\alpha b^\\alpha$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 7)",
+              "prompt": "Tính giá trị $A = 8^{\\frac{2}{3}} + 27^{-\\frac{1}{3}}$.",
+              "solution": "$A = (2^3)^{\\frac{2}{3}} + (3^3)^{-\\frac{1}{3}} = 2^2 + 3^{-1} = 4 + \\frac{1}{3} = \\frac{13}{3}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm $(a^\\alpha)^\\beta = a^{\\alpha + \\beta}$ (đúng là $a^{\\alpha\\beta}$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Biểu thức $\\sqrt{a\\sqrt{a}}$ ($a > 0$) viết dưới dạng lũy thừa là:",
+          "options": [
+            "$a^{3/4}$",
+            "$a^{1/2}$",
+            "$a^{3/2}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$(a \\cdot a^{1/2})^{1/2} = (a^{3/2})^{1/2} = a^{3/4}$."
+        }
+      ]
+    },
+    {
+      "id": "l-46",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 10,
+      "chapter": "Chương VI • Hàm số mũ và hàm số lôgarit",
+      "title": "Bài 19. Lôgarit",
+      "sgkPages": "Trang 10 – 15",
+      "terms": [
+        "Lôgarit cơ số $a$",
+        "Lôgarit thập phân ($\\log$) & tự nhiên ($\\ln$)",
+        "Công thức đổi cơ số"
+      ],
+      "objectives": [
+        "Tính và biến đổi biểu thức lôgarit thành thạo bằng các quy tắc cộng, trừ, đưa mũ và đổi cơ số."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định nghĩa và các quy tắc lôgarit",
+          "keyBoxes": [
+            "Với $0 < a \\ne 1, M, N > 0$: $\\log_a M = \\alpha \\Leftrightarrow a^\\alpha = M$.",
+            "$\\log_a(MN) = \\log_a M + \\log_a N$; $\\log_a\\frac{M}{N} = \\log_a M - \\log_a N$; $\\log_a(M^\\alpha) = \\alpha\\log_a M$; $\\log_{a^\\beta} M = \\frac{1}{\\beta}\\log_a M$.",
+            "**Đổi cơ số:** $\\log_a b = \\frac{\\log_c b}{\\log_c a}$ và $\\log_a b = \\frac{1}{\\log_b a}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 13)",
+              "prompt": "Cho $\\log_a b = 2, \\log_a c = 4$. Tính $P = \\log_a(b^2 c^3)$.",
+              "solution": "$P = 2\\log_a b + 3\\log_a c = 2\\cdot 2 + 3\\cdot 4 = 16$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Viết sai $\\log_a(M + N) = \\log_a M + \\log_a N$ (phép nhân bên trong mới tách thành cộng bên ngoài!)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Giá trị của $\\log_2 8 + \\log_3 \\frac{1}{9}$ bằng:",
+          "options": [
+            "$1$",
+            "$5$",
+            "$-1$"
+          ],
+          "answerIndex": 0,
+          "explain": "$\\log_2 2^3 + \\log_3 3^{-2} = 3 + (-2) = 1$."
+        }
+      ]
+    },
+    {
+      "id": "l-47",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 16,
+      "chapter": "Chương VI • Hàm số mũ và hàm số lôgarit",
+      "title": "Bài 20. Hàm số mũ và hàm số lôgarit",
+      "sgkPages": "Trang 16 – 19",
+      "terms": [
+        "Hàm số mũ $y = a^x$",
+        "Hàm số lôgarit $y = \\log_a x$",
+        "Tính đối xứng qua $y = x$"
+      ],
+      "objectives": [
+        "Nhận dạng đồ thị, tập xác định, tiệm cận và chiều biến thiên theo cơ số $a > 1$ hay $0 < a < 1$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Bảng so sánh $y = a^x$ và $y = \\log_a x$",
+          "keyBoxes": [
+            "**Hàm mũ $y = a^x$:** TXĐ $\\mathbb{R}$, TGT $(0; +\\infty)$, đi qua $(0; 1)$, tiệm cận ngang $Ox$.",
+            "**Hàm lôgarit $y = \\log_a x$:** TXĐ $(0; +\\infty)$, TGT $\\mathbb{R}$, đi qua $(1; 0)$, tiệm cận đứng $Oy$.",
+            "**Tính đơn điệu:** Cả hai hàm **đồng biến** khi $a > 1$ và **nghịch biến** khi $0 < a < 1$; đồ thị hai hàm đối xứng nhau qua đường $y = x$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 18)",
+              "prompt": "Tìm tập xác định của hàm số $y = \\log_2(x - 3)$.",
+              "solution": "Điều kiện $x - 3 > 0 \\Leftrightarrow x > 3 \\Rightarrow D = (3; +\\infty)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên đổi chiều bất đẳng thức khi so sánh hai lũy thừa / lôgarit có cơ số $0 < a < 1$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Hàm số nào sau đây **nghịch biến** trên $\\mathbb{R}$?",
+          "options": [
+            "$y = 2^x$",
+            "$y = \\left(\\frac{1}{3}\\right)^x$",
+            "$y = \\log_{0,5} x$"
+          ],
+          "answerIndex": 1,
+          "explain": "$y = (1/3)^x$ có TXĐ $\\mathbb{R}$ và cơ số $0 < 1/3 < 1$ nên nghịch biến trên $\\mathbb{R}$."
+        }
+      ]
+    },
+    {
+      "id": "l-48",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 20,
+      "chapter": "Chương VI • Hàm số mũ và hàm số lôgarit",
+      "title": "Bài 21. Phương trình, bất phương trình mũ và lôgarit",
+      "sgkPages": "Trang 20 – 24",
+      "terms": [
+        "Phương trình $a^x = b$",
+        "Phương trình $\\log_a x = b$",
+        "Bất phương trình mũ và lôgarit"
+      ],
+      "objectives": [
+        "Giải phương trình, bất phương trình mũ & lôgarit cơ bản (đưa về cùng cơ số, lôgarit hóa)."
+      ],
+      "sections": [
+        {
+          "heading": "1. Nghiệm phương trình & bất phương trình cơ bản",
+          "keyBoxes": [
+            "$a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x)$. Nếu $a > 1$: $a^{f(x)} > a^{g(x)} \\Leftrightarrow f(x) > g(x)$; nếu $0 < a < 1$ thì **đổi chiều**.",
+            "$\\log_a f(x) = b \\Leftrightarrow f(x) = a^b$ (tự động thỏa $f(x) > 0$). Với BPT lôgarit luôn nhớ điều kiện $f(x) > 0$!"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 22)",
+              "prompt": "Giải bất phương trình $\\left(\\frac{1}{2}\\right)^{x-1} > \\frac{1}{8}$.",
+              "solution": "$\\left(\\frac{1}{2}\\right)^{x-1} > \\left(\\frac{1}{2}\\right)^3$. Vì cơ số $\\frac{1}{2} < 1$ nên đổi chiều: $x - 1 < 3 \\Leftrightarrow x < 4$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Giải $\\log_2(x - 1) < 3$ ra $x - 1 < 8 \\Rightarrow x < 9$ mà **quên điều kiện** $x - 1 > 0 \\Rightarrow 1 < x < 9$!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Tập nghiệm của bất phương trình $\\log_2(x - 1) \\le 2$ là:",
+          "options": [
+            "$(-\\infty; 5]$",
+            "$(1; 5]$",
+            "$[1; 5]$"
+          ],
+          "answerIndex": 1,
+          "explain": "Điều kiện $x > 1$ và $x - 1 \\le 2^2 = 4 \\Rightarrow 1 < x \\le 5$."
+        }
+      ]
+    },
+    {
+      "id": "l-49",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 27,
+      "chapter": "Chương VII • Quan hệ vuông góc trong không gian",
+      "title": "Bài 22. Hai đường thẳng vuông góc",
+      "sgkPages": "Trang 27 – 30",
+      "terms": [
+        "Góc giữa hai đường thẳng trong không gian",
+        "Hai đường thẳng vuông góc"
+      ],
+      "objectives": [
+        "Xác định góc giữa hai đường thẳng chéo nhau bằng cách tịnh tiến về cùng gốc và chứng minh $a \\perp b$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Góc giữa hai đường thẳng trong không gian",
+          "keyBoxes": [
+            "Góc $(a, b) = (a', b') \\in [0^\\circ; 90^\\circ]$, trong đó $a' \\parallel a$, $b' \\parallel b$ cùng đi qua một điểm $O$.",
+            "$a \\perp b \\Leftrightarrow (a, b) = 90^\\circ$ (hai đường vuông góc trong không gian có thể cắt nhau hoặc **chéo nhau**)."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 29)",
+              "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa $AC$ và $B'D'$.",
+              "solution": "Vì $B'D' \\parallel BD$ nên $(AC, B'D') = (AC, BD) = 90^\\circ$ (hai đường chéo hình vuông)."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Cho rằng trong không gian, hai đường cùng vuông góc với đường thứ ba thì song song với nhau (sai!)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Trong hình lập phương $ABCD.A'B'C'D'$, góc giữa hai đường thẳng $AB$ và $C'D'$ bằng:",
+          "options": [
+            "$0^\\circ$",
+            "$45^\\circ$",
+            "$90^\\circ$"
+          ],
+          "answerIndex": 0,
+          "explain": "$AB \\parallel CD \\parallel C'D'$ nên góc giữa chúng bằng $0^\\circ$."
+        }
+      ]
+    },
+    {
+      "id": "l-50",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 31,
+      "chapter": "Chương VII • Quan hệ vuông góc trong không gian",
+      "title": "Bài 23. Đường thẳng vuông góc với mặt phẳng",
+      "sgkPages": "Trang 31 – 37",
+      "terms": [
+        "$d \\perp (P)$",
+        "Định lí ba đường vuông góc",
+        "Mặt phẳng trung trực"
+      ],
+      "objectives": [
+        "Chứng minh đường thẳng vuông góc với mặt phẳng và suy ra đường vuông góc với mọi đường nằm trong mặt phẳng đó."
+      ],
+      "sections": [
+        {
+          "heading": "1. Điều kiện nhận biết & Định lí ba đường vuông góc",
+          "keyBoxes": [
+            "**Dấu hiệu:** Nếu đường thẳng $d$ vuông góc với **hai đường thẳng cắt nhau** $a, b$ nằm trong $(P)$ thì $d \\perp (P)$.",
+            "**Hệ quả:** Nếu $d \\perp (P)$ thì $d$ vuông góc với **mọi** đường thẳng nằm trong $(P)$.",
+            "**Định lí 3 đường vuông góc:** Với $a \\subset (P)$ và $b'$ là hình chiếu của $b$ lên $(P)$: $a \\perp b \\Leftrightarrow a \\perp b'$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 33)",
+              "prompt": "Cho chóp $S.ABCD$ đáy hình vuông và $SA \\perp (ABCD)$. Chứng minh $BC \\perp (SAB)$.",
+              "solution": "Ta có $BC \\perp AB$ (hình vuông) và $BC \\perp SA$ (vì $SA \\perp (ABCD)$). Do $AB, SA$ cắt nhau trong $(SAB)$ nên $BC \\perp (SAB)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên nêu hai đường $a, b$ cắt nhau khi chứng minh $d \\perp (P)$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho chóp $S.ABCD$ đáy hình vuông, $SA \\perp (ABCD)$. Đường thẳng $BD$ vuông góc với mặt phẳng nào?",
+          "options": [
+            "$(SAC)$",
+            "$(SAB)$",
+            "$(SBC)$"
+          ],
+          "answerIndex": 0,
+          "explain": "$BD \\perp AC$ và $BD \\perp SA \\Rightarrow BD \\perp (SAC)$."
+        }
+      ]
+    },
+    {
+      "id": "l-51",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 38,
+      "chapter": "Chương VII • Quan hệ vuông góc trong không gian",
+      "title": "Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "sgkPages": "Trang 38 – 43",
+      "terms": [
+        "Hình chiếu vuông góc",
+        "Góc giữa đường thẳng và mặt phẳng $(d, (P))$"
+      ],
+      "objectives": [
+        "Xác định đúng hình chiếu vuông góc và tính góc giữa đường thẳng với mặt phẳng."
+      ],
+      "sections": [
+        {
+          "heading": "1. Quy trình xác định góc $(d, (P))$",
+          "keyBoxes": [
+            "Góc giữa đường thẳng $d$ và $(P)$ là góc giữa $d$ và **hình chiếu vuông góc $d'$** của nó trên $(P)$ ($0^\\circ \\le \\varphi \\le 90^\\circ$).",
+            "**3 bước dựng góc $(SA, (P))$:** (1) Tìm giao điểm $A = d \\cap (P)$; (2) Hạ $SH \\perp (P)$ tìm hình chiếu $H$; (3) Góc cần tìm là $\\widehat{SAH}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 41)",
+              "prompt": "Cho chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a\\sqrt{2}$. Tính góc $(SC, (ABCD))$.",
+              "solution": "Hình chiếu của $SC$ lên $(ABCD)$ là $AC = a\\sqrt{2}$. Trong $\\triangle SAC$ vuông tại $A$: $\\tan\\widehat{SCA} = \\frac{SA}{AC} = 1 \\Rightarrow \\widehat{SCA} = 45^\\circ$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Chọn nhầm cạnh đáy $AB$ thay vì hình chiếu thực $AC$ khi tính góc của cạnh bên $SC$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $SA \\perp (ABCD)$ với $SA = a, AB = a\\sqrt{3}$. Góc giữa $SB$ và $(ABCD)$ bằng:",
+          "options": [
+            "$30^\\circ$",
+            "$45^\\circ$",
+            "$60^\\circ$"
+          ],
+          "answerIndex": 0,
+          "explain": "$\\tan\\widehat{SBA} = \\frac{SA}{AB} = \\frac{1}{\\sqrt{3}} \\Rightarrow 30^\\circ$."
+        }
+      ]
+    },
+    {
+      "id": "l-52",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 44,
+      "chapter": "Chương VII • Quan hệ vuông góc trong không gian",
+      "title": "Bài 25. Hai mặt phẳng vuông góc",
+      "sgkPages": "Trang 44 – 53",
+      "terms": [
+        "Góc nhị diện $[P, d, Q]$",
+        "Góc phẳng nhị diện",
+        "Hai mặt phẳng vuông góc",
+        "Hình lăng trụ đứng, hình chóp đều"
+      ],
+      "objectives": [
+        "Xác định góc phẳng nhị diện và chứng minh hai mặt phẳng vuông góc."
+      ],
+      "sections": [
+        {
+          "heading": "1. Góc nhị diện & Hai mặt phẳng vuông góc",
+          "keyBoxes": [
+            "**Góc phẳng nhị diện** $[P, d, Q]$ là $\\widehat{xOy} \\in [0^\\circ; 180^\\circ]$ với $Ox \\subset (P), Oy \\subset (Q)$ cùng vuông góc với cạnh $d$ tại $O$.",
+            "**Dấu hiệu $(P) \\perp (Q)$:** Nếu $(P)$ chứa một đường thẳng vuông góc với $(Q)$ thì $(P) \\perp (Q)$.",
+            "**Tính chất quan trọng:** Nếu $(P) \\perp (Q)$ theo giao tuyến $d$, đường thẳng $a \\subset (P)$ và $a \\perp d$ thì $a \\perp (Q)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 49)",
+              "prompt": "Cho chóp $S.ABCD$ đáy hình vuông, $SA \\perp (ABCD)$. Chứng minh $(SAC) \\perp (SBD)$.",
+              "solution": "Ta có $BD \\perp (SAC)$ và $BD \\subset (SBD)$ nên $(SBD) \\perp (SAC)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm khoảng giá trị của góc nhị diện ($[0^\\circ; 180^\\circ]$, có thể là góc tù) với góc giữa hai mặt phẳng ($[0^\\circ; 90^\\circ]$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $(P) \\perp (Q)$ theo giao tuyến $\\Delta$. Đường thẳng $a \\subset (P)$ vuông góc với $\\Delta$ thì:",
+          "options": [
+            "$a \\parallel (Q)$",
+            "$a \\perp (Q)$",
+            "$a \\subset (Q)$"
+          ],
+          "answerIndex": 1,
+          "explain": "Theo định lí về hai mặt phẳng vuông góc, $a \\perp (Q)$."
+        }
+      ]
+    },
+    {
+      "id": "l-53",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 54,
+      "chapter": "Chương VII • Quan hệ vuông góc trong không gian",
+      "title": "Bài 26. Khoảng cách",
+      "sgkPages": "Trang 54 – 60",
+      "terms": [
+        "Khoảng cách từ điểm đến mặt phẳng",
+        "Khoảng cách giữa hai đường thẳng chéo nhau",
+        "Đoạn vuông góc chung"
+      ],
+      "objectives": [
+        "Dựng và tính khoảng cách từ chân đường cao đến mặt bên (kĩ thuật 2 nét phụ) và đổi điểm tính khoảng cách."
+      ],
+      "sections": [
+        {
+          "heading": "1. Kĩ thuật 2 nét phụ tính $d(A, (SBD))$",
+          "keyBoxes": [
+            "Với $SA \\perp (ABCD)$, để dựng $d(A, (SBD))$:\n(1) Kẻ $AO \\perp BD$ tại $O$ (nét 1); (2) Kẻ $AH \\perp SO$ tại $H$ (nét 2) $\\Rightarrow AH \\perp (SBD)$.",
+            "**Công thức tam giác vuông:** $$\\frac{1}{AH^2} = \\frac{1}{SA^2} + \\frac{1}{AO^2}.$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 57)",
+              "prompt": "Cho $SA \\perp (ABCD)$, $SA = a$, $AO = a$. Tính $d(A, (SBD))$.",
+              "solution": "$\\frac{1}{AH^2} = \\frac{1}{a^2} + \\frac{1}{a^2} = \\frac{2}{a^2} \\Rightarrow AH = \\frac{a\\sqrt{2}}{2}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Hạ thẳng từ $A$ vào một cạnh bất kì của mặt bên mà không vuông góc với giao tuyến đáy trước."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho tứ diện $OABC$ có $OA, OB, OC$ đôi một vuông góc và bằng $a$. Khoảng cách $d(O, (ABC))$ bằng:",
+          "options": [
+            "$\\frac{a}{\\sqrt{3}}$",
+            "$\\frac{a}{3}$",
+            "$\\frac{a\\sqrt{2}}{2}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$\\frac{1}{d^2} = \\frac{1}{a^2} + \\frac{1}{a^2} + \\frac{1}{a^2} = \\frac{3}{a^2} \\Rightarrow d = \\frac{a}{\\sqrt{3}}$."
+        }
+      ]
+    },
+    {
+      "id": "l-54",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 61,
+      "chapter": "Chương VII • Quan hệ vuông góc trong không gian",
+      "title": "Bài 27. Thể tích",
+      "sgkPages": "Trang 61 – 63",
+      "terms": [
+        "Thể tích khối chóp",
+        "Thể tích khối lăng trụ",
+        "Thể tích khối chóp cụt đều"
+      ],
+      "objectives": [
+        "Tính thể tích khối chóp, khối lăng trụ và khối chóp cụt đều."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức thể tích các khối đa diện",
+          "keyBoxes": [
+            "**Khối chóp:** $V = \\frac{1}{3} S_{\\text{đáy}} \\cdot h$. **Khối lăng trụ:** $V = S_{\\text{đáy}} \\cdot h$.",
+            "**Khối chóp cụt đều:** $V = \\frac{1}{3} h\\left(S + \\sqrt{SS'} + S'\\right)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 62)",
+              "prompt": "Tính thể tích khối chóp $S.ABCD$ có đáy là hình vuông cạnh $3$, chiều cao $SA = 4$.",
+              "solution": "$S_{\\text{đáy}} = 3^2 = 9 \\Rightarrow V = \\frac{1}{3}\\cdot 9\\cdot 4 = 12$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên hệ số $\\frac{1}{3}$ trong thể tích khối chóp (hoặc thêm nhầm $\\frac{1}{3}$ vào thể tích khối lăng trụ!)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Khối chóp có diện tích đáy $B = 15$ và chiều cao $h = 6$ có thể tích bằng:",
+          "options": [
+            "$30$",
+            "$45$",
+            "$90$"
+          ],
+          "answerIndex": 0,
+          "explain": "$V = \\frac{1}{3}\\cdot 15\\cdot 6 = 30$."
+        }
+      ]
+    },
+    {
+      "id": "l-55",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 66,
+      "chapter": "Chương VIII • Các quy tắc tính xác suất",
+      "title": "Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập",
+      "sgkPages": "Trang 66 – 71",
+      "terms": [
+        "Biến cố hợp $A \\cup B$",
+        "Biến cố giao $AB$ ($A \\cap B$)",
+        "Biến cố xung khắc",
+        "Biến cố độc lập"
+      ],
+      "objectives": [
+        "Phân biệt rõ hai biến cố xung khắc ($A \\cap B = \\varnothing$) và hai biến cố độc lập."
+      ],
+      "sections": [
+        {
+          "heading": "1. Hợp, giao, xung khắc và độc lập",
+          "keyBoxes": [
+            "$A \\cup B$ xảy ra khi có **ít nhất một** trong hai biến cố $A, B$ xảy ra; $AB$ xảy ra khi **cả hai** cùng xảy ra.",
+            "**Xung khắc:** $A \\cap B = \\varnothing$ (không thể cùng xảy ra). **Độc lập:** Việc xảy ra hay không của $A$ không ảnh hưởng đến xác suất của $B$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 69)",
+              "prompt": "Hai người bắn độc lập vào bia. Gọi $A, B$ là biến cố người 1, người 2 bắn trúng. Diễn đạt biến cố $A \\cup B$ và $AB$.",
+              "solution": "- $A \\cup B$: \"Có ít nhất một người bắn trúng\".\n- $AB$: \"Cả hai người đều bắn trúng\"."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Đánh đồng hai biến cố xung khắc với hai biến cố độc lập (thực tế hai biến cố có xác suất dương mà xung khắc thì **không bao giờ** độc lập!)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Biến cố \"cả $A$ và $B$ đều xảy ra\" được kí hiệu là:",
+          "options": [
+            "$A \\cup B$",
+            "$A \\cap B$",
+            "$\\overline{A} \\cup \\overline{B}$"
+          ],
+          "answerIndex": 1,
+          "explain": "Biến cố giao $A \\cap B$ (hay $AB$) là cả hai cùng xảy ra."
+        }
+      ]
+    },
+    {
+      "id": "l-56",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 72,
+      "chapter": "Chương VIII • Các quy tắc tính xác suất",
+      "title": "Bài 29. Công thức cộng xác suất",
+      "sgkPages": "Trang 72 – 75",
+      "terms": [
+        "Công thức cộng cho biến cố xung khắc",
+        "Công thức cộng tổng quát"
+      ],
+      "objectives": [
+        "Vận dụng công thức cộng $P(A \\cup B) = P(A) + P(B) - P(AB)$ trong các bài toán xác suất."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức cộng xác suất",
+          "keyBoxes": [
+            "**Tổng quát:** $$P(A \\cup B) = P(A) + P(B) - P(A \\cap B).$$",
+            "**Trường hợp $A, B$ xung khắc** ($P(AB) = 0$): $P(A \\cup B) = P(A) + P(B)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 74)",
+              "prompt": "Cho $P(A) = 0,5$, $P(B) = 0,4$, $P(AB) = 0,2$. Tính $P(A \\cup B)$.",
+              "solution": "$P(A \\cup B) = 0,5 + 0,4 - 0,2 = 0,7$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên trừ phần giao $P(A \\cap B)$ khi hai biến cố không xung khắc, dẫn tới tính ra xác suất $> 1$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $P(A) = 0,6$, $P(B) = 0,5$, $P(A \\cup B) = 0,8$. Giá trị $P(AB)$ bằng:",
+          "options": [
+            "$0,3$",
+            "$0,2$",
+            "$0,1$"
+          ],
+          "answerIndex": 0,
+          "explain": "$P(AB) = 0,6 + 0,5 - 0,8 = 0,3$."
+        }
+      ]
+    },
+    {
+      "id": "l-57",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 76,
+      "chapter": "Chương VIII • Các quy tắc tính xác suất",
+      "title": "Bài 30. Công thức nhân xác suất cho hai biến cố độc lập",
+      "sgkPages": "Trang 76 – 78",
+      "terms": [
+        "Công thức nhân cho biến cố độc lập",
+        "Sơ đồ hình cây"
+      ],
+      "objectives": [
+        "Tính xác suất giao $P(AB) = P(A)\\cdot P(B)$ và kết hợp với biến cố đối cho hai phép thử độc lập."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức nhân xác suất",
+          "keyBoxes": [
+            "Nếu $A$ và $B$ **độc lập** thì: $$P(AB) = P(A) \\cdot P(B).$$",
+            "Khi đó các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$, $(\\overline{A}, \\overline{B})$ cũng độc lập."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 77)",
+              "prompt": "Xác suất bắn trúng của hai xạ thủ độc lập lần lượt là $0,8$ và $0,7$. Tính xác suất có ít nhất một người bắn trúng.",
+              "solution": "Xác suất cả hai đều trượt là $(1 - 0,8)(1 - 0,7) = 0,2\\cdot 0,3 = 0,06$.\nVậy xác suất ít nhất một người trúng là $1 - 0,06 = 0,94$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Áp dụng $P(AB) = P(A)P(B)$ cho hai biến cố phụ thuộc (ví dụ rút liên tiếp không hoàn lại)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $A, B$ độc lập với $P(A) = 0,4$, $P(B) = 0,5$. Tính $P(A \\cup B)$:",
+          "options": [
+            "$0,9$",
+            "$0,7$",
+            "$0,2$"
+          ],
+          "answerIndex": 1,
+          "explain": "$P(AB) = 0,4\\cdot 0,5 = 0,2 \\Rightarrow P(A \\cup B) = 0,4 + 0,5 - 0,2 = 0,7$."
+        }
+      ]
+    },
+    {
+      "id": "l-58",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 81,
+      "chapter": "Chương IX • Đạo hàm",
+      "title": "Bài 31. Định nghĩa và ý nghĩa của đạo hàm",
+      "sgkPages": "Trang 81 – 87",
+      "terms": [
+        "Đạo hàm tại điểm $x_0$",
+        "Ý nghĩa hình học (hệ số góc tiếp tuyến)",
+        "Ý nghĩa vật lí (vận tốc tức thời)"
+      ],
+      "objectives": [
+        "Hiểu định nghĩa đạo hàm bằng giới hạn và lập phương trình tiếp tuyến của đồ thị hàm số tại một điểm."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định nghĩa & Phương trình tiếp tuyến",
+          "keyBoxes": [
+            "**Định nghĩa:** $$f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{\\Delta x \\to 0} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x}.$$",
+            "**Phương trình tiếp tuyến** của đồ thị $y = f(x)$ tại điểm $M(x_0; f(x_0))$:\n$$y = f'(x_0)(x - x_0) + f(x_0).$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 85)",
+              "prompt": "Viết phương trình tiếp tuyến của $y = x^2$ tại điểm $M(2; 4)$.",
+              "solution": "$y' = 2x \\Rightarrow f'(2) = 4$. Tiếp tuyến: $y = 4(x - 2) + 4 = 4x - 4$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Thế nhầm tung độ $y_0$ vào vị trí $x_0$ trong công thức $f'(x_0)$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Hệ số góc tiếp tuyến của đồ thị $y = x^3$ tại điểm có hoành độ $x_0 = 2$ là:",
+          "options": [
+            "$6$",
+            "$8$",
+            "$12$"
+          ],
+          "answerIndex": 2,
+          "explain": "$y' = 3x^2 \\Rightarrow k = y'(2) = 3\\cdot 4 = 12$."
+        }
+      ]
+    },
+    {
+      "id": "l-59",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 88,
+      "chapter": "Chương IX • Đạo hàm",
+      "title": "Bài 32. Các quy tắc tính đạo hàm",
+      "sgkPages": "Trang 88 – 94",
+      "terms": [
+        "Bảng đạo hàm sơ cấp",
+        "Quy tắc tổng, tích, thương",
+        "Đạo hàm hàm hợp $f(u(x))$"
+      ],
+      "objectives": [
+        "Tính thành thạo đạo hàm của hàm đa thức, phân thức, căn thức, lượng giác, mũ và lôgarit."
+      ],
+      "sections": [
+        {
+          "heading": "1. Quy tắc & Bảng đạo hàm cơ bản",
+          "keyBoxes": [
+            "**Tích & Thương:** $(uv)' = u'v + uv'$; $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$.",
+            "**Hàm hợp:** $[f(u(x))]' = f'(u) \\cdot u'(x)$.",
+            "**Sơ cấp cần nhớ:** $(x^n)' = nx^{n-1}$; $(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}$; $(\\sin x)' = \\cos x$; $(\\cos x)' = -\\sin x$; $(e^x)' = e^x$; $(\\ln x)' = \\frac{1}{x}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 91)",
+              "prompt": "Tính đạo hàm của $y = \\sin(2x + 1)$ và $y = e^{3x}$.",
+              "solution": "- $y' = \\cos(2x+1)\\cdot(2x+1)' = 2\\cos(2x+1)$.\n- $y' = e^{3x}\\cdot(3x)' = 3e^{3x}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên nhân thêm $u'(x)$ khi lấy đạo hàm hàm hợp (ví dụ viết $(\\sin 2x)' = \\cos 2x$ thay vì $2\\cos 2x$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Đạo hàm của hàm số $y = \\cos(3x)$ là:",
+          "options": [
+            "$3\\sin(3x)$",
+            "$-3\\sin(3x)$",
+            "$-\\sin(3x)$"
+          ],
+          "answerIndex": 1,
+          "explain": "$(\\cos u)' = -u'\\sin u = -3\\sin(3x)$."
+        }
+      ]
+    },
+    {
+      "id": "l-60",
+      "grade": 11,
+      "volume": "Tập 2",
+      "textbookId": "sgk-11-2",
+      "sgkPageStart": 95,
+      "chapter": "Chương IX • Đạo hàm",
+      "title": "Bài 33. Đạo hàm cấp hai",
+      "sgkPages": "Trang 95 – 96",
+      "terms": [
+        "Đạo hàm cấp hai $y'' = (y')'$",
+        "Gia tốc tức thời $a(t) = s''(t)$"
+      ],
+      "objectives": [
+        "Tính đạo hàm cấp hai và giải bài toán chuyển động cơ học (quãng đường → vận tốc → gia tốc)."
+      ],
+      "sections": [
+        {
+          "heading": "1. Đạo hàm cấp hai & Ý nghĩa cơ học",
+          "keyBoxes": [
+            "**Định nghĩa:** $f''(x) = (f'(x))'$.",
+            "**Chuyển động thẳng $s = s(t)$:** Vận tốc tức thời $v(t) = s'(t)$; **gia tốc tức thời** $a(t) = v'(t) = s''(t)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 96)",
+              "prompt": "Một vật chuyển động với phương trình $s(t) = t^3 - 3t^2 + 9t$. Tính vận tốc và gia tốc tại $t = 2$ (s).",
+              "solution": "- $v(t) = s'(t) = 3t^2 - 6t + 9 \\Rightarrow v(2) = 9$ (m/s).\n- $a(t) = v'(t) = 6t - 6 \\Rightarrow a(2) = 6$ (m/s²)."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Tính đạo hàm một lần rồi dừng lại khi đề yêu cầu gia tốc $a(t)$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Đạo hàm cấp hai của hàm số $y = x^4 - 2x^2$ là:",
+          "options": [
+            "$4x^3 - 4x$",
+            "$12x^2 - 4$",
+            "$24x$"
+          ],
+          "answerIndex": 1,
+          "explain": "$y' = 4x^3 - 4x \\Rightarrow y'' = 12x^2 - 4$."
+        }
+      ]
+    }
+  ]
+}

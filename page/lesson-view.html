@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
@@ -58,12 +59,13 @@
       <section class="card lesson-card">
         <div class="flex flex-wrap gap-2">
           <button type="button" id="leftTabSummaryBtn" class="btn btn-primary btn-sm btn-pill">📝 Tóm tắt bài</button>
-          <button type="button" id="leftTabPdfBtn" class="btn btn-secondary btn-sm btn-pill">📖 Đọc SGK gốc</button>
+          <button type="button" id="leftTabPdfBtn" class="btn btn-secondary btn-sm btn-pill">📖 SGK Chắt lọc (LaTeX)</button>
         </div>
 
         <div id="leftPanelSummary" class="lesson-panel">
-          <div>
+          <div class="flex flex-wrap items-center gap-2">
             <span id="lessonTopicBadge" class="badge badge-primary">Chương 1 • Khảo sát hàm số</span>
+            <span id="lessonSgkPageBadge" class="badge badge-success">SGK KNTT: Trang 5 – 14</span>
           </div>
           <h1 id="lessonTitle" class="page-title lesson-title">Bài 2: Cực trị của hàm số bậc 3</h1>
 
@@ -84,21 +86,38 @@
 
           <div class="flex flex-wrap gap-3">
             <button type="button" id="markDoneBtn" class="btn btn-success">✓ Đánh dấu đã hoàn thành</button>
-            <a href="quiz-taking.html" class="btn btn-secondary">Làm bài tập bài này →</a>
+            <button type="button" id="openSgkJsonQuickBtn" class="btn btn-outline">📖 Đọc SGK chắt lọc</button>
+            <a href="quiz-taking.html?lessonId=l-61" id="lessonPracticeLink" class="btn btn-secondary">Làm bài tập bài này (15 câu) →</a>
           </div>
         </div>
 
         <div id="leftPanelPdf" class="lesson-panel is-hidden">
-          <div class="toolbar mb-3">
-            <div class="toolbar-group">
-              <label class="form-label m-0" for="sgkPageInput">Trang SGK:</label>
-              <input type="number" id="sgkPageInput" class="form-control" min="1" value="1">
-              <button type="button" id="sgkGoPageBtn" class="btn btn-primary btn-sm">Đi tới trang</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="sgkModeJsonBtn" class="btn btn-primary btn-sm">⚡ SGK JSON (Tải tức thì)</button>
+              <button type="button" id="sgkModeDriveBtn" class="btn btn-outline btn-sm">📄 Xem PDF gốc (Drive)</button>
             </div>
-            <a id="sgkNewTabLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở tab mới ↗</a>
+            <a id="sgkNewTabLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở PDF gốc ↗</a>
           </div>
-          <iframe id="sgkPdfFrame" title="SGK Toán THPT PDF" width="100%" height="360" src=""></iframe>
-          <p id="sgkPdfNotice" class="text-muted m-0"></p>
+
+          <div id="sgkJsonView" class="sgk-json-view">
+            <div class="mb-3">
+              <input type="search" id="sgkSearchInput" class="form-control" placeholder="Tìm nhanh định nghĩa, công thức, ví dụ trong bài học này..." aria-label="Tìm trong SGK bài học">
+            </div>
+            <div id="sgkJsonContainer" class="sgk-json-container"></div>
+          </div>
+
+          <div id="sgkDriveView" class="is-hidden">
+            <div class="toolbar mb-3">
+              <div class="toolbar-group">
+                <label class="form-label m-0" for="sgkPageInput">Trang SGK:</label>
+                <input type="number" id="sgkPageInput" class="form-control" min="1" value="1">
+                <button type="button" id="sgkGoPageBtn" class="btn btn-primary btn-sm">Đi tới trang</button>
+              </div>
+            </div>
+            <iframe id="sgkPdfFrame" title="SGK Toán THPT PDF" width="100%" height="420" src=""></iframe>
+            <p id="sgkPdfNotice" class="text-muted m-0 mt-2"></p>
+          </div>
         </div>
       </section>
 
@@ -135,6 +154,8 @@
   </main>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/math-viz.js"></script>

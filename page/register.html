@@ -29,7 +29,7 @@
             type="text"
             id="registerFullName"
             name="fullName"
-            placeholder="Nguyễn Minh Quân"
+            placeholder="Nguyễn Văn An"
             autocomplete="name"
             required
           >
@@ -49,7 +49,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="registerRole">Vai trò &amp; Khối lớp</label>
+          <label class="form-label" id="registerRoleLabel" for="registerRole">Vai trò &amp; Khối lớp</label>
           <div class="form-row-2">
             <select class="form-select" id="registerRole" name="role" aria-label="Vai trò">
               <option value="student" selected>Học sinh</option>
@@ -72,6 +72,20 @@
             id="registerPassword"
             name="password"
             placeholder="Tối thiểu 6 ký tự"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="registerConfirmPassword">Nhập lại mật khẩu</label>
+          <input
+            class="form-control"
+            type="password"
+            id="registerConfirmPassword"
+            name="confirmPassword"
+            placeholder="Nhập lại mật khẩu phía trên"
             autocomplete="new-password"
             minlength="6"
             required
