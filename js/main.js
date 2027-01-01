@@ -759,6 +759,141 @@
     syncModalBodyLock();
   }
 
+  var activeConfirmCallback = null;
+
+  function openConfirmModal(options) {
+    var opts = options || {};
+    var backdrop = document.getElementById('systemConfirmModal');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'systemConfirmModal';
+      backdrop.className = 'modal-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.setAttribute('aria-labelledby', 'systemConfirmTitle');
+      backdrop.innerHTML =
+        '<div class="modal">' +
+          '<div class="modal-header">' +
+            '<h2 class="card-title" id="systemConfirmTitle">Xác nhận thao tác</h2>' +
+            '<button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>' +
+          '</div>' +
+          '<p class="text-muted mb-4" id="systemConfirmMessage"></p>' +
+          '<div class="flex flex-wrap gap-3 justify-end">' +
+            '<button type="button" class="btn btn-outline js-close-modal">Hủy</button>' +
+            '<button type="button" class="btn btn-danger-solid" id="systemConfirmOkBtn">Xác nhận</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(backdrop);
+
+      var okBtnEl = backdrop.querySelector('#systemConfirmOkBtn');
+      if (okBtnEl) {
+        okBtnEl.addEventListener('click', function () {
+          var cb = activeConfirmCallback;
+          activeConfirmCallback = null;
+          closeModal(backdrop);
+          if (typeof cb === 'function') cb();
+        });
+      }
+    }
+
+    var titleEl = backdrop.querySelector('#systemConfirmTitle');
+    var msgEl = backdrop.querySelector('#systemConfirmMessage');
+    var okBtn = backdrop.querySelector('#systemConfirmOkBtn');
+    if (titleEl) titleEl.textContent = opts.title || 'Xác nhận thao tác';
+    if (msgEl) msgEl.textContent = opts.message || 'Bạn có chắc chắn muốn thực hiện thao tác này?';
+    if (okBtn) {
+      okBtn.textContent = opts.confirmText || 'Xác nhận';
+      okBtn.className = 'btn ' + (opts.confirmClass || 'btn-danger-solid');
+    }
+    activeConfirmCallback = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+    return openModal(backdrop);
+  }
+
+  /**
+   * Đánh giá mức độ hiểu bài của học sinh dựa trên kết quả làm đề luyện (Nhận biết / Thông hiểu / Vận dụng)
+   */
+  function evaluateMastery(input) {
+    var data = input || {};
+    var score = Number(data.score);
+    if (!Number.isFinite(score)) score = 0;
+
+    var ds = data.difficultyStats || null;
+    if (!ds && Array.isArray(data.answers) && data.answers.length > 0) {
+      var computed = {
+        nhan_biet: { correct: 0, total: 0 },
+        thong_hieu: { correct: 0, total: 0 },
+        van_dung: { correct: 0, total: 0 }
+      };
+      var hasDiff = false;
+      data.answers.forEach(function (ans) {
+        var d = ans && ans.difficulty;
+        if (d && computed[d]) {
+          hasDiff = true;
+          computed[d].total += 1;
+          if (ans.isCorrect) computed[d].correct += 1;
+        }
+      });
+      if (hasDiff) ds = computed;
+    }
+
+    var nb = ds && ds.nhan_biet ? ds.nhan_biet : null;
+    var th = ds && ds.thong_hieu ? ds.thong_hieu : null;
+    var vd = ds && ds.van_dung ? ds.van_dung : null;
+
+    var nbPct = nb && nb.total > 0 ? Math.round((nb.correct / nb.total) * 100) : Math.round(score * 10);
+    var thPct = th && th.total > 0 ? Math.round((th.correct / th.total) * 100) : Math.round(score * 10);
+    var vdPct = vd && vd.total > 0 ? Math.round((vd.correct / vd.total) * 100) : Math.round(score * 10);
+
+    var level = 'chua_hieu';
+    var label = 'Chưa hiểu bài — cần kèm cặp';
+    var shortLabel = 'Chưa hiểu bài';
+    var badgeClass = 'badge-danger';
+    var advice = '';
+
+    if (score >= 8.0 && nbPct >= 80 && thPct >= 80 && vdPct >= 60) {
+      level = 'thanh_thao';
+      label = 'Hiểu sâu / Thành thạo';
+      shortLabel = 'Thành thạo';
+      badgeClass = 'badge-success';
+      advice = nb && th && vd
+        ? 'Học sinh nắm rất chắc cả lý thuyết lẫn vận dụng (' + nb.correct + '/' + nb.total + ' Nhận biết, ' + th.correct + '/' + th.total + ' Thông hiểu, ' + vd.correct + '/' + vd.total + ' Vận dụng). Có thể chuyển sang bài tiếp theo.'
+        : 'Học sinh đạt điểm giỏi (' + score.toFixed(1) + '/10), nắm vững kiến thức trọng tâm của bài.';
+    } else if (score >= 6.5 && nbPct >= 60) {
+      level = 'hieu_kha';
+      label = 'Hiểu khá — cần luyện thêm Vận dụng';
+      shortLabel = 'Hiểu khá';
+      badgeClass = 'badge-primary';
+      advice = nb && th && vd
+        ? 'Nắm tốt kiến thức cơ bản và thông hiểu (' + nb.correct + '/' + nb.total + ' Nhận biết, ' + th.correct + '/' + th.total + ' Thông hiểu), nhưng còn lúng túng ở câu Vận dụng (' + vd.correct + '/' + vd.total + '). Nên luyện thêm các câu vận dụng.'
+        : 'Học sinh hiểu khá tốt nội dung bài (' + score.toFixed(1) + '/10), cần rèn thêm bài tập vận dụng.';
+    } else if (score >= 5.0 && nbPct >= 60) {
+      level = 'nam_co_ban';
+      label = 'Mới nắm cơ bản';
+      shortLabel = 'Nắm cơ bản';
+      badgeClass = 'badge-warning';
+      advice = nb && th && vd
+        ? 'Nhận biết được công thức cơ bản (' + nb.correct + '/' + nb.total + ' Nhận biết) nhưng còn yếu ở Thông hiểu (' + th.correct + '/' + th.total + ') và Vận dụng (' + vd.correct + '/' + vd.total + '). Cần ôn lại ví dụ mẫu và làm lại câu sai.'
+        : 'Học sinh mới nắm mức cơ bản (' + score.toFixed(1) + '/10), cần củng cố kỹ năng áp dụng công thức.';
+    } else {
+      advice = nb && th && vd
+        ? 'Chưa nắm vững kiến thức nền tảng của bài (' + nb.correct + '/' + nb.total + ' Nhận biết, ' + th.correct + '/' + th.total + ' Thông hiểu, ' + vd.correct + '/' + vd.total + ' Vận dụng). Giáo viên cần hướng dẫn ôn lại lý thuyết gốc và phòng lab trực quan.'
+        : 'Học sinh chưa đạt yêu cầu (' + score.toFixed(1) + '/10), cần giáo viên kèm cặp và ôn lại lý thuyết bài học.';
+    }
+
+    return {
+      level: level,
+      label: label,
+      shortLabel: shortLabel,
+      badgeClass: badgeClass,
+      advice: advice,
+      difficultyStats: ds,
+      nbPct: nbPct,
+      thPct: thPct,
+      vdPct: vdPct
+    };
+  }
+
   function logout(redirectUrl) {
     if (global.MathVizAPI && typeof global.MathVizAPI.clearSession === 'function') {
       global.MathVizAPI.clearSession();
@@ -810,7 +945,7 @@
     var nav = topbar.querySelector('.topbar-nav');
     var page = getCurrentPage();
 
-    // Đảm bảo có nút ☰ trên mobile cho trang topbar không dùng sidebar
+    // Đảm bảo có nút ☰ trên tablet/mobile (<=1023px) cho trang topbar không dùng sidebar
     if (nav && !document.querySelector('.sidebar') && !topbar.querySelector('.topbar-menu-btn')) {
       var menuBtn = document.createElement('button');
       menuBtn.type = 'button';
@@ -818,9 +953,26 @@
       menuBtn.setAttribute('aria-label', 'Mở menu điều hướng');
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.textContent = '☰';
-      menuBtn.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
+
+      function setTopbarMenuOpen(open) {
+        nav.classList.toggle('is-open', open);
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.textContent = open ? '✕' : '☰';
+        menuBtn.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setTopbarMenuOpen(!nav.classList.contains('is-open'));
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth < 1024) setTopbarMenuOpen(false);
+        });
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024 && nav.classList.contains('is-open')) {
+          setTopbarMenuOpen(false);
+        }
       });
       var inner = topbar.querySelector('.topbar-inner');
       if (inner) {
@@ -850,8 +1002,8 @@
         actions.innerHTML =
           '<a href="' + escapeHtml(roleHome(session.role)) + '" class="btn btn-secondary btn-sm">Vào ' + escapeHtml(roleLabel(session.role)) + '</a>' +
           '<a href="profile.html" class="user-pill user-pill--compact">' +
-            '<span class="badge badge-primary user-pill-avatar">' + escapeHtml(getInitials(session.fullName)) + '</span>' +
-            '<span class="user-pill-name">' + escapeHtml(session.fullName) + '</span>' +
+            '<span class="badge badge-primary user-pill-avatar">' + escapeHtml(getInitials(session.fullName || session.name)) + '</span>' +
+            '<span class="user-pill-name">' + escapeHtml(session.fullName || session.name || 'Người dùng') + '</span>' +
           '</a>' +
           '<a href="login.html" class="btn btn-outline btn-sm js-logout-link">Đăng xuất</a>';
       } else {
@@ -865,7 +1017,7 @@
     // Các trang Học sinh: giữ nguyên timer/count badges, chỉ đồng bộ user-pill & đăng xuất
     if (session) {
       var pill = actions.querySelector('.user-pill');
-      var displayName = session.fullName || 'Người dùng';
+      var displayName = session.fullName || session.name || 'Người dùng';
       var shortMeta = session.role === 'student' && session.grade
         ? displayName + ' (Lớp ' + session.grade + ')'
         : displayName;
@@ -900,7 +1052,7 @@
         header.appendChild(userMeta);
       }
       userMeta.innerHTML =
-        '<span class="sidebar-user-name">' + escapeHtml(session.fullName || 'Người dùng') + '</span>' +
+        '<span class="sidebar-user-name">' + escapeHtml(session.fullName || session.name || 'Người dùng') + '</span>' +
         '<span>' + escapeHtml(session.email || roleLabel(session.role)) + '</span>';
     }
 
@@ -941,6 +1093,8 @@
         overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
       }
       toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.textContent = open ? '✕' : '☰';
+      toggleBtn.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
       document.body.classList.toggle('sidebar-open', open);
     }
 
@@ -1029,6 +1183,8 @@
     setStateView: setStateView,
     openModal: openModal,
     closeModal: closeModal,
+    openConfirmModal: openConfirmModal,
+    evaluateMastery: evaluateMastery,
     roleHome: roleHome,
     roleLabel: roleLabel,
     getCurrentPage: getCurrentPage,

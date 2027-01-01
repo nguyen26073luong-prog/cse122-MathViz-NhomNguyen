@@ -64,6 +64,23 @@
           </button>
         </header>
 
+        <section class="list-panel" aria-label="Bộ lọc thống kê theo lớp và đề thi">
+          <div class="filter-bar">
+            <select id="stats-class-filter" class="form-select" aria-label="Lọc theo lớp học">
+              <option value="all">Tất cả các lớp</option>
+            </select>
+            <select id="stats-grade-filter" class="form-select" aria-label="Lọc theo khối lớp">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+            <select id="stats-exam-filter" class="form-select" aria-label="Lọc theo đề thi">
+              <option value="all">Tất cả đề luyện &amp; thi thử</option>
+            </select>
+          </div>
+        </section>
+
         <section class="kpi-grid kpi-grid--4" aria-label="Chỉ số tổng quan lớp học">
           <article class="kpi-card">
             <span id="kpi-stats-avg" class="kpi-value kpi-value--primary">0</span>
@@ -95,7 +112,7 @@
               class="stats-svg"
               viewBox="0 0 610 160"
               role="img"
-              aria-labelledby="score-dist-heading"
+              aria-label="Biểu đồ phổ điểm kiểm tra thang điểm 0 đến 10"
             ></svg>
             <figcaption class="sr-only">
               Biểu đồ cột SVG thể hiện phân bố điểm số thực tế của học sinh từ bảng attempts.
@@ -106,14 +123,36 @@
         <section class="list-panel" aria-labelledby="weak-students-heading">
           <div class="card-header">
             <h2 id="weak-students-heading" class="card-title">
-              Danh sách học sinh theo kết quả trung bình
+              Đánh giá mức độ hiểu bài theo từng học sinh
             </h2>
-            <select id="stats-filter-select" class="form-select" aria-label="Lọc học sinh">
+            <select id="stats-filter-select" class="form-select" aria-label="Lọc học sinh theo mức độ hiểu bài">
               <option value="all">Tất cả học sinh</option>
-              <option value="weak">Chỉ học sinh yếu (&lt; 5.0)</option>
+              <option value="weak">Chưa hiểu bài (&lt; 5.0 cần kèm)</option>
+              <option value="basic">Mới nắm cơ bản (5.0 – &lt; 6.5)</option>
+              <option value="good">Hiểu khá / Thành thạo (≥ 6.5)</option>
             </select>
           </div>
           <div id="stats-student-rows" class="list-rows"></div>
+        </section>
+
+        <section class="list-panel" aria-labelledby="missing-students-heading">
+          <div class="card-header">
+            <h2 id="missing-students-heading" class="card-title">
+              Học sinh chưa nộp bài (theo bộ lọc lớp / đề đang chọn)
+            </h2>
+            <span id="stats-missing-count" class="badge badge-warning">0 HS chưa làm</span>
+          </div>
+          <div id="stats-missing-rows" class="list-rows"></div>
+        </section>
+
+        <section class="list-panel" aria-labelledby="lesson-mastery-heading">
+          <div class="card-header">
+            <h2 id="lesson-mastery-heading" class="card-title">
+              Tổng hợp mức độ hiểu bài theo từng bài học
+            </h2>
+            <span id="stats-lesson-count" class="badge badge-primary">0 bài đã có bài nộp</span>
+          </div>
+          <div id="stats-lesson-mastery-rows" class="list-rows"></div>
         </section>
 
         <section

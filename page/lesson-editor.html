@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Soạn bài giảng &amp; Cấu hình Đồ thị tương tác — MathViz THPT</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
   </head>
@@ -58,6 +59,14 @@
           <div class="page-header-actions">
             <button
               type="button"
+              class="btn btn-secondary"
+              id="btn-open-pdf-lesson"
+              aria-controls="lesson-editor-modal"
+            >
+              📄 Sinh bài từ PDF
+            </button>
+            <button
+              type="button"
               class="btn btn-outline"
               data-open-topic-modal
               aria-controls="topic-propose-modal"
@@ -95,6 +104,7 @@
             <h2 id="lesson-list-heading" class="card-title">
               Danh sách bài giảng (GDPT 2018)
             </h2>
+            <span id="lesson-count-badge" class="badge badge-primary">0 bài</span>
           </div>
 
           <div class="filter-bar" role="search" aria-label="Lọc bài giảng">
@@ -119,6 +129,7 @@
           </div>
 
           <div id="lesson-list-rows" class="list-rows"></div>
+          <div id="lesson-pagination" class="pagination-bar is-hidden"></div>
         </section>
 
         <section
@@ -137,9 +148,14 @@
             <p class="state-desc">
               Không tìm thấy bài giảng nào theo bộ lọc hiện tại. Hãy xóa bộ lọc hoặc tạo bài mới.
             </p>
-            <button type="button" class="btn btn-primary btn-sm" data-open-lesson-modal>
-              + Tạo bài giảng mới
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline btn-sm" id="lesson-empty-reset-btn">
+                Xóa bộ lọc
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-lesson-modal>
+                + Tạo bài giảng mới
+              </button>
+            </div>
           </article>
           <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
             <h2 class="state-title">Không thể tải danh sách bài giảng</h2>
@@ -157,6 +173,7 @@
       id="lesson-editor-modal"
       role="dialog"
       aria-modal="true"
+      aria-hidden="true"
       aria-labelledby="lesson-form-heading"
     >
       <div class="modal modal--wide">
@@ -169,6 +186,13 @@
 
         <form id="lesson-editor-form" class="form-stack" novalidate>
           <input type="hidden" id="lesson-id" />
+
+          <div class="teacher-pdf-dropzone" id="lesson-pdf-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file PDF giáo án để tự động sinh bài giảng">
+            <input type="file" id="lesson-pdf-input" accept="application/pdf,.pdf" class="is-hidden" />
+            <div class="teacher-pdf-dropzone__title">📄 Nhập nhanh từ file PDF giáo án / SGK → Tự động sinh bài giảng</div>
+            <div class="teacher-pdf-dropzone__sub">Kéo thả file <code>.pdf</code> vào đây hoặc <strong>bấm để chọn từ máy</strong> (hệ thống tự tách tiêu đề, kiến thức, ví dụ, bẫy &amp; đính kèm PDF gốc)</div>
+            <div id="lesson-pdf-status" class="teacher-pdf-status is-hidden"></div>
+          </div>
 
           <div class="form-row-2">
             <div class="form-group">
@@ -256,6 +280,7 @@
       id="topic-propose-modal"
       role="dialog"
       aria-modal="true"
+      aria-hidden="true"
       aria-labelledby="topic-propose-heading"
     >
       <div class="modal">
@@ -311,8 +336,12 @@
       </div>
     </div>
 
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="../js/api.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/teacher-pdf.js"></script>
     <script src="../js/pages-manage.js"></script>
   </body>
 </html>

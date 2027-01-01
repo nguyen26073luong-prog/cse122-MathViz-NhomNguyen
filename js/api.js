@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  const DB_STORAGE_KEY = "mathviz_db_v5";
+  const DB_STORAGE_KEY = "mathviz_db_v11";
   const MODE_STORAGE_KEY = "mathviz_api_mode";
   const SESSION_STORAGE_KEY = "mathviz_session";
   const CONFIG_STORAGE_KEY = "mathviz_system_config";
@@ -122,15 +122,29 @@
         normalized[col] = [];
       }
     });
+    normalized.questions = normalized.questions.map((q) => {
+      if (!q || typeof q !== "object") return q;
+      const ans = String(q.correctAnswer || q.answer || "").trim().toUpperCase();
+      if (ans) {
+        q.correctAnswer = ans;
+        q.answer = ans;
+      }
+      return q;
+    });
+    normalized.users = normalized.users.map((u) => {
+      if (!u || typeof u !== "object") return u;
+      if (!u.fullName && u.name) u.fullName = u.name;
+      return u;
+    });
     return normalized;
   }
 
   function getDbJsonPaths() {
     const path = (global.location && global.location.pathname) || "";
     if (path.includes("/page/")) {
-      return ["../db.json", "/db.json", "./db.json"];
+      return ["../data/db.json", "/data/db.json", "./data/db.json"];
     }
-    return ["./db.json", "/db.json", "../db.json"];
+    return ["./data/db.json", "/data/db.json", "../data/db.json"];
   }
 
   async function fetchSeedFromJson() {
@@ -147,7 +161,7 @@
       } catch (e) {
       }
     }
-    throw new Error("Không thể tải dữ liệu khởi tạo từ db.json.");
+    throw new Error("Không thể tải dữ liệu khởi tạo từ data/db.json.");
   }
 
   let initPromise = null;
@@ -226,6 +240,9 @@
   function sanitizeUser(user) {
     if (!user) return null;
     const safe = clone(user);
+    if (!safe.fullName && safe.name) {
+      safe.fullName = safe.name;
+    }
     delete safe.password;
     return safe;
   }
@@ -280,11 +297,28 @@
     async create(col, item) {
       assertCollection(col);
       const now = new Date().toISOString();
+      const input = clone(item) || {};
+      const statusVal = input.status || DEFAULT_ACTIVE_STATUS[col] || "active";
+      const archivedStatuses = ["disabled", "cancelled", "closed", "archived"];
+      const isDeletedFlag = input.isDeleted !== undefined ? Boolean(input.isDeleted) : archivedStatuses.includes(statusVal);
+
+      if (col === "users") {
+        const normalizedEmail = String(input.email || "").trim().toLowerCase();
+        if (!normalizedEmail) {
+          throw new Error("Email không được để trống.");
+        }
+        const existingUsers = await this.getAll("users", { includeDeleted: true });
+        if (existingUsers.some((u) => String(u.email || "").trim().toLowerCase() === normalizedEmail)) {
+          throw new Error("Email này đã tồn tại trong hệ thống.");
+        }
+        input.email = normalizedEmail;
+      }
+
       if (getMode() === "json-server") {
         const payload = {
-          ...clone(item),
-          status: (item && item.status) || DEFAULT_ACTIVE_STATUS[col] || "active",
-          isDeleted: Boolean(item && item.isDeleted),
+          ...input,
+          status: statusVal,
+          isDeleted: isDeletedFlag,
           createdAt: now,
           updatedAt: now,
         };
@@ -292,32 +326,73 @@
           method: "POST",
           body: JSON.stringify(payload),
         });
-        return clone(created);
+        return col === "users" ? sanitizeUser(created) : clone(created);
       }
       await delay(SIMULATED_DELAY_MS);
       const db = await ensureLocalDB();
       const record = {
-        ...clone(item),
-        id: (item && item.id) || generateId(col, db[col]),
-        status: (item && item.status) || DEFAULT_ACTIVE_STATUS[col] || "active",
-        isDeleted: false,
+        ...input,
+        id: input.id || generateId(col, db[col]),
+        status: statusVal,
+        isDeleted: isDeletedFlag,
         createdAt: now,
         updatedAt: now,
-        deletedAt: null,
+        deletedAt: isDeletedFlag ? now : null,
       };
       db[col].unshift(record);
       writeLocalDB(db);
-      return clone(record);
+      return col === "users" ? sanitizeUser(record) : clone(record);
     },
 
     async update(col, id, patch) {
       assertCollection(col);
       const now = new Date().toISOString();
+      const nextPatch = clone(patch) || {};
+      const archivedStatuses = ["disabled", "cancelled", "closed", "archived"];
+      const activeStatuses = ["active", "published", "draft", "pending", "graded", "pending_review"];
+
+      if (nextPatch.status !== undefined && nextPatch.isDeleted === undefined) {
+        if (archivedStatuses.includes(nextPatch.status)) {
+          nextPatch.isDeleted = true;
+          nextPatch.deletedAt = now;
+        } else if (activeStatuses.includes(nextPatch.status)) {
+          nextPatch.isDeleted = false;
+          nextPatch.deletedAt = null;
+        }
+      }
+
+      if (col === "users") {
+        if (nextPatch.email !== undefined) {
+          const normalizedEmail = String(nextPatch.email || "").trim().toLowerCase();
+          if (!normalizedEmail) {
+            throw new Error("Email không được để trống.");
+          }
+          const existingUsers = await this.getAll("users", { includeDeleted: true });
+          const dup = existingUsers.some(
+            (u) => String(u.id) !== String(id) && String(u.email || "").trim().toLowerCase() === normalizedEmail
+          );
+          if (dup) {
+            throw new Error("Email này đã được sử dụng bởi tài khoản khác.");
+          }
+          nextPatch.email = normalizedEmail;
+        }
+        if (!nextPatch.password) {
+          delete nextPatch.password;
+        }
+      }
+
       if (getMode() === "json-server") {
         const updated = await serverRequest("/" + col + "/" + encodeURIComponent(id), {
           method: "PATCH",
-          body: JSON.stringify({ ...clone(patch), updatedAt: now }),
+          body: JSON.stringify({ ...nextPatch, updatedAt: now }),
         });
+        if (col === "users") {
+          const session = this.getSession();
+          if (session && String(session.id) === String(updated.id)) {
+            this.setSession(updated);
+          }
+          return sanitizeUser(updated);
+        }
         return clone(updated);
       }
       await delay(SIMULATED_DELAY_MS);
@@ -329,13 +404,20 @@
       const current = db[col][idx];
       const next = {
         ...current,
-        ...clone(patch),
+        ...nextPatch,
         id: current.id,
         createdAt: current.createdAt,
         updatedAt: now,
       };
       db[col][idx] = next;
       writeLocalDB(db);
+      if (col === "users") {
+        const session = this.getSession();
+        if (session && String(session.id) === String(next.id)) {
+          this.setSession(next);
+        }
+        return sanitizeUser(next);
+      }
       return clone(next);
     },
 
@@ -346,6 +428,7 @@
       const isRestoring =
         archivedStatus === "active" ||
         archivedStatus === "published" ||
+        archivedStatus === "draft" ||
         archivedStatus === "graded" ||
         archivedStatus === "pending_review";
       const patch = {
@@ -379,7 +462,9 @@
     getConfig() {
       const defaults = {
         siteName: "MathViz THPT",
+        academicYear: "2026–2027",
         allowSelfRegister: true,
+        allowTeacherSelfRegister: true,
         requireTeacherApproval: true,
         defaultExamDuration: 90,
         maintenanceMode: false,
@@ -393,7 +478,7 @@
       }
     },
 
-    saveConfig(patch) {
+    async saveConfig(patch) {
       const next = { ...this.getConfig(), ...(patch || {}) };
       try {
         global.localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(next));
@@ -407,6 +492,10 @@
       const password = String(data.password || "");
       const fullName = String(data.fullName || data.name || "").trim();
       const role = data.role === "teacher" ? "teacher" : "student";
+      const cfg = this.getConfig();
+      if (role === "teacher" && cfg.allowTeacherSelfRegister === false) {
+        throw new Error("Quản trị viên hiện đang tạm tắt tính năng tự đăng ký tài khoản Giáo viên.");
+      }
       if (!fullName || !email || password.length < 6) {
         throw new Error("Vui lòng nhập đầy đủ họ tên, email và mật khẩu (>= 6 ký tự).");
       }
@@ -469,7 +558,11 @@
       try {
         const raw = global.localStorage.getItem(SESSION_STORAGE_KEY);
         if (!raw) return null;
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        if (parsed && !parsed.fullName && parsed.name) {
+          parsed.fullName = parsed.name;
+        }
+        return parsed;
       } catch (e) {
         return null;
       }

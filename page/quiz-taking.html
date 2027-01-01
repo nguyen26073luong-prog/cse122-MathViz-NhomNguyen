@@ -23,7 +23,6 @@
         <a href="formula-sheet.html" class="topbar-link">Công thức</a>
       </nav>
       <div class="topbar-actions">
-        <span id="timerBadge" class="badge badge-warning badge-timer">15:00</span>
         <a href="profile.html" class="user-pill user-pill--compact">
           <span class="badge badge-primary user-pill-avatar">MQ</span>
           <span class="user-pill-name">Minh Quân</span>
@@ -34,24 +33,28 @@
 
   <main class="container page-main">
     <div class="page-header mb-4">
-      <div>
-        <h1 class="page-title">Đề luyện nhanh: Đạo hàm &amp; Cực trị (5 câu)</h1>
-        <p class="page-subtitle">Chọn đáp án, nộp bài để chấm tức thì và xem lời giải chi tiết cho câu sai</p>
+      <div class="flex flex-wrap gap-2 items-center">
+        <a href="lesson-view.html" id="quizBackToLessonBtn" class="btn btn-outline btn-sm">← Xem lại bài giảng</a>
+        <span id="quizAnsweredBadge" class="badge badge-secondary">Đã chọn: 0 / 15</span>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <button type="button" id="retryWrongBtn" class="btn btn-secondary btn-sm is-hidden">Làm lại câu sai</button>
-        <button type="button" id="submitQuizBtn" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
+        <button type="button" id="submitQuizBtn" class="btn btn-primary">Nộp bài</button>
       </div>
     </div>
 
     <div id="resultBanner" class="card card--info is-hidden mb-4">
-      <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
         <div>
-          <h2 class="card-title" id="scoreText">Kết quả: 0/5 câu đúng</h2>
-          <p class="text-muted">Xem lại lời giải bên dưới hoặc bấm "Làm lại câu sai".</p>
+          <h2 class="card-title" id="scoreText">Kết quả: 0/15 câu đúng</h2>
+          <p class="text-muted m-0" id="quizMasterySummary">Xem lại lời giải bên dưới hoặc bấm "Làm lại câu sai".</p>
         </div>
-        <a href="my-progress.html" class="btn btn-primary btn-sm">Xem bảng tiến độ</a>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span id="quizMasteryBadge" class="badge badge-primary">Đánh giá mức độ hiểu bài</span>
+          <a href="my-progress.html" class="btn btn-primary btn-sm">Xem bảng tiến độ</a>
+        </div>
       </div>
+      <div id="quizMasteryBreakdown" class="mastery-bars"></div>
     </div>
 
     <div id="quizContainer" class="form-stack"></div>
@@ -75,6 +78,20 @@
       </article>
     </section>
   </main>
+
+  <div class="modal-backdrop" id="quizConfirmModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="quizConfirmTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="quizConfirmTitle">Xác nhận nộp đề luyện</h2>
+        <button type="button" class="btn btn-outline btn-sm js-close-modal">Đóng</button>
+      </div>
+      <p class="text-muted mb-4" id="quizConfirmMessage">Bạn vẫn còn câu hỏi chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay không?</p>
+      <div class="flex flex-wrap gap-3 justify-end">
+        <button type="button" class="btn btn-outline js-close-modal">Quay lại làm tiếp</button>
+        <button type="button" class="btn btn-primary" id="quizConfirmSubmitBtn">Vẫn nộp bài</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
   <script src="../js/api.js"></script>

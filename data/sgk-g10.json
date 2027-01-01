@@ -1,0 +1,1615 @@
+{
+  "grade": 10,
+  "curriculum": "GDPT 2018 – Kết nối tri thức với cuộc sống",
+  "lessons": [
+    {
+      "id": "l-01",
+      "grade": 10,
+      "chapter": "Chương I • Mệnh đề và tập hợp",
+      "title": "Bài 1. Mệnh đề",
+      "sgkPages": "Trang 5 – 11",
+      "terms": [
+        "Mệnh đề",
+        "Mệnh đề phủ định",
+        "Mệnh đề kéo theo, mệnh đề đảo",
+        "Mệnh đề tương đương",
+        "Điều kiện cần, điều kiện đủ, điều kiện cần và đủ",
+        "Các kí hiệu: $\\forall, \\exists$"
+      ],
+      "objectives": [
+        "Thiết lập và phát biểu mệnh đề phủ định, mệnh đề đảo, mệnh đề kéo theo, mệnh đề tương đương.",
+        "Thiết lập và phát biểu các mệnh đề có chứa kí hiệu $\\forall, \\exists$.",
+        "Xác định tính đúng sai của một mệnh đề trong những trường hợp đơn giản."
+      ],
+      "sections": [
+        {
+          "heading": "1. Mệnh đề, mệnh đề chứa biến",
+          "keyBoxes": [
+            "Mỗi mệnh đề phải **hoặc đúng hoặc sai**. Một mệnh đề không thể vừa đúng vừa sai.",
+            "**Lưu ý:** Những câu nghi vấn, câu cảm thán, câu cầu khiến **không phải** là mệnh đề. Mệnh đề liên quan đến toán học gọi là *mệnh đề toán học*.",
+            "**Mệnh đề chứa biến:** Là câu khẳng định chứa biến (ví dụ: \"$n$ chia hết cho $2$\") — bản thân nó chưa có tính đúng sai, nhưng khi thay biến bằng một giá trị cụ thể thì ta nhận được một mệnh đề."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 6)",
+              "prompt": "Trong các câu sau, câu nào là mệnh đề? Câu nào không phải là mệnh đề?\na) Phương trình $3x^2 - 5x + 2 = 0$ có nghiệm nguyên;\nb) $5 < 7 - 3$;\nc) Có bao nhiêu dấu hiệu nhận biết hai tam giác đồng dạng?\nd) Đấy là cách xử lí khôn ngoan!",
+              "solution": "- Câu **a)** đúng (có nghiệm nguyên $x = 1$) và câu **b)** sai ($5 < 4$ sai) $\\Rightarrow$ **a) và b) là các mệnh đề** (mệnh đề toán học).\n- Câu **c)** là câu hỏi, câu **d)** là câu cảm thán, không xác định được tính đúng sai $\\Rightarrow$ **c) và d) không phải là mệnh đề**."
+            }
+          ]
+        },
+        {
+          "heading": "2. Mệnh đề phủ định",
+          "keyBoxes": [
+            "Để phủ định một mệnh đề $P$, ta thêm (hoặc bớt) từ \"không\" hoặc \"không phải\" vào trước vị ngữ của mệnh đề $P$. Kí hiệu là $\\overline{P}$.",
+            "Mệnh đề $P$ và mệnh đề $\\overline{P}$ là hai phát biểu trái ngược nhau. Nếu $P$ đúng thì $\\overline{P}$ sai; nếu $P$ sai thì $\\overline{P}$ đúng."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2 (SGK trang 7)",
+              "prompt": "Phát biểu mệnh đề phủ định của:\n- $P$: \"17 là số chính phương\";\n- $Q$: \"Hình hộp chữ nhật không phải là hình lăng trụ đứng tứ giác\".",
+              "solution": "- $\\overline{P}$: \"17 **không phải** là số chính phương\" (Đúng).\n- $\\overline{Q}$: \"Hình hộp chữ nhật **là** hình lăng trụ đứng tứ giác\" (Đúng)."
+            }
+          ]
+        },
+        {
+          "heading": "3. Mệnh đề kéo theo, mệnh đề đảo",
+          "keyBoxes": [
+            "Mệnh đề \"Nếu $P$ thì $Q$\" được gọi là **mệnh đề kéo theo**, kí hiệu là $P \\Rightarrow Q$.",
+            "Mệnh đề $P \\Rightarrow Q$ **chỉ sai khi $P$ đúng và $Q$ sai**.",
+            "Với định lí dạng $P \\Rightarrow Q$: $P$ là **giả thiết** (**điều kiện đủ** để có $Q$); $Q$ là **kết luận** (**điều kiện cần** để có $P$).",
+            "Mệnh đề $Q \\Rightarrow P$ gọi là **mệnh đề đảo** của $P \\Rightarrow Q$. Mệnh đề đảo của một mệnh đề đúng không nhất thiết là đúng."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 4 (SGK trang 9)",
+              "prompt": "Phát biểu mệnh đề đảo của mệnh đề: \"Nếu tam giác $ABC$ là tam giác đều thì tam giác $ABC$ là tam giác cân\" và xét tính đúng sai.",
+              "solution": "Mệnh đề đảo: \"Nếu tam giác $ABC$ là tam giác cân thì tam giác $ABC$ là tam giác đều\".\nMệnh đề đảo này **sai** (vì tam giác cân có thể không đều)."
+            }
+          ]
+        },
+        {
+          "heading": "4. Mệnh đề tương đương",
+          "keyBoxes": [
+            "Mệnh đề \"$P$ nếu và chỉ nếu $Q$\" gọi là **mệnh đề tương đương**, kí hiệu $P \\Leftrightarrow Q$.",
+            "Nếu cả $P \\Rightarrow Q$ và $Q \\Rightarrow P$ đều đúng thì $P \\Leftrightarrow Q$ đúng. Khi đó ta nói \"$P$ là **điều kiện cần và đủ** để có $Q$\" hoặc \"$P$ khi và chỉ khi $Q$\"."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 5 (SGK trang 9)",
+              "prompt": "Cho $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác $ABCD$ là hình chữ nhật có hai đường chéo vuông góc với nhau\". Phát biểu và xét tính đúng sai của $P \\Leftrightarrow Q$.",
+              "solution": "$P \\Leftrightarrow Q$: \"Tứ giác $ABCD$ là hình vuông **khi và chỉ khi** tứ giác $ABCD$ là hình chữ nhật có hai đường chéo vuông góc với nhau\". Mệnh đề này **đúng** vì cả hai chiều đều đúng."
+            }
+          ]
+        },
+        {
+          "heading": "5. Mệnh đề có chứa kí hiệu ∀, ∃",
+          "keyBoxes": [
+            "Kí hiệu $\\forall$ đọc là **\"với mọi\"**; kí hiệu $\\exists$ đọc là **\"tồn tại\"** (hoặc \"có một\").",
+            "Phủ định của \"$\\forall x \\in X, P(x)$\" là \"$\\exists x \\in X, \\overline{P(x)}$\".",
+            "Phủ định của \"$\\exists x \\in X, P(x)$\" là \"$\\forall x \\in X, \\overline{P(x)}$\"."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 6 (SGK trang 10)",
+              "prompt": "Viết mệnh đề phủ định của $P$: \"$\\exists x \\in \\mathbb{R}, x^2 + 1 = 0$\" và xác định tính đúng sai.",
+              "solution": "Mệnh đề phủ định là $\\overline{P}$: \"$\\forall x \\in \\mathbb{R}, x^2 + 1 \\neq 0$\".\nVì $x^2 + 1 \\ge 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên $\\overline{P}$ là mệnh đề **đúng**."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm lẫn giữa điều kiện cần và điều kiện đủ: nhớ câu thần chú \"$P \\Rightarrow Q$: $P$ đủ, $Q$ cần\".",
+        "Quên đổi dấu so sánh khi phủ định: phủ định của $>$ là $\\le$ (không phải $<$); phủ định của $\\forall$ là $\\exists$ và ngược lại."
+      ],
+      "quickCheck": [
+        {
+          "question": "Câu \"13 là số nguyên tố\" thuộc loại nào? (Luyện tập 1 – SGK trang 6)",
+          "options": [
+            "Không là mệnh đề",
+            "Mệnh đề đúng",
+            "Mệnh đề sai"
+          ],
+          "answerIndex": 1,
+          "explain": "13 chỉ chia hết cho 1 và 13 nên đây là mệnh đề đúng."
+        },
+        {
+          "question": "Câu \"Bạn đã làm bài tập chưa?\" thuộc loại nào? (Luyện tập 1 – SGK trang 6)",
+          "options": [
+            "Không là mệnh đề",
+            "Mệnh đề đúng",
+            "Mệnh đề sai"
+          ],
+          "answerIndex": 0,
+          "explain": "Đây là câu hỏi (nghi vấn), không xác định được tính đúng sai nên không phải mệnh đề."
+        },
+        {
+          "question": "Mệnh đề phủ định của $P$: \"$\\forall x \\in \\mathbb{R}, x^2 + 2 > 0$\" là gì?",
+          "options": [
+            "$\\exists x \\in \\mathbb{R}, x^2 + 2 < 0$",
+            "$\\exists x \\in \\mathbb{R}, x^2 + 2 \\le 0$",
+            "$\\forall x \\in \\mathbb{R}, x^2 + 2 \\le 0$"
+          ],
+          "answerIndex": 1,
+          "explain": "Đổi $\\forall$ thành $\\exists$ và đổi $>$ thành $\\le$."
+        }
+      ],
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 5
+    },
+    {
+      "id": "l-02",
+      "grade": 10,
+      "chapter": "Chương I • Mệnh đề và tập hợp",
+      "title": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+      "sgkPages": "Trang 12 – 19",
+      "terms": [
+        "Tập hợp, phần tử, tập hợp rỗng ($\\varnothing$)",
+        "Tập hợp con ($A \\subset B$), hai tập hợp bằng nhau ($A = B$)",
+        "Giao ($A \\cap B$), Hợp ($A \\cup B$), Hiệu ($A \\setminus B$), Phần bù ($C_E A$)"
+      ],
+      "objectives": [
+        "Sử dụng đúng các kí hiệu $\\in, \\notin, \\subset, \\varnothing$ và mô tả tập hợp bằng hai cách.",
+        "Thực hiện thành thạo các phép toán giao, hợp, hiệu, phần bù trên các tập con của $\\mathbb{R}$ (khoảng, đoạn, nửa khoảng)."
+      ],
+      "sections": [
+        {
+          "heading": "1. Các phép toán trên tập hợp",
+          "keyBoxes": [
+            "**Giao của hai tập hợp:** $A \\cap B = \\{x \\mid x \\in A \\text{ và } x \\in B\\}$.",
+            "**Hợp của hai tập hợp:** $A \\cup B = \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\}$.",
+            "**Hiệu của $A$ và $B$:** $A \\setminus B = \\{x \\mid x \\in A \\text{ và } x \\notin B\\}$.",
+            "**Phần bù:** Nếu $A \\subset E$ thì $C_E A = E \\setminus A$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ áp dụng trên trục số",
+              "prompt": "Cho hai tập hợp $A = (-3; 5]$ và $B = [1; 7)$. Tìm $A \\cap B$, $A \\cup B$ và $A \\setminus B$.",
+              "solution": "- $A \\cap B = [1; 5]$\n- $A \\cup B = (-3; 7)$\n- $A \\setminus B = (-3; 1)$"
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Khi tính hiệu $A \\setminus B$ trên trục số, chú ý đổi ngoặc ở đầu mút thuộc $B$: nếu $1 \\in B$ thì $1 \\notin A \\setminus B$ nên dùng ngoặc tròn `)`."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $A = (-3; 5]$ và $B = [1; 7)$. Tập hợp $A \\cap B$ bằng:",
+          "options": [
+            "$(1; 5)$",
+            "$[1; 5]$",
+            "$(-3; 1)$"
+          ],
+          "answerIndex": 1,
+          "explain": "Phần chung của hai tập hợp lấy từ $1$ (có ngoặc vuông ở $B$ và thuộc $A$) đến $5$ (có ngoặc vuông ở $A$ và thuộc $B$)."
+        }
+      ],
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 12
+    },
+    {
+      "id": "l-03",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 22,
+      "chapter": "Chương II • Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "title": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+      "sgkPages": "Trang 22 – 25",
+      "terms": [
+        "Bất phương trình bậc nhất hai ẩn",
+        "Nghiệm của bất phương trình",
+        "Miền nghiệm",
+        "Đường thẳng bờ $d$"
+      ],
+      "objectives": [
+        "Nhận biết bất phương trình bậc nhất hai ẩn và kiểm tra một cặp số $(x_0; y_0)$ có phải là nghiệm hay không.",
+        "Biểu diễn được miền nghiệm của bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ $Oxy$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Khái niệm bất phương trình bậc nhất hai ẩn",
+          "keyBoxes": [
+            "**Định nghĩa:** Bất phương trình bậc nhất hai ẩn $x, y$ có dạng tổng quát là $ax + by \\le c$ (hoặc $ax + by < c$, $ax + by \\ge c$, $ax + by > c$), trong đó $a, b, c \\in \\mathbb{R}$ và $a, b$ không đồng thời bằng $0$.",
+            "Cặp số $(x_0; y_0)$ là một **nghiệm** của $ax + by \\le c$ nếu $ax_0 + by_0 \\le c$ là mệnh đề đúng."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 23)",
+              "prompt": "Kiểm tra xem các cặp số $(1; 2)$ và $(3; 0)$ có phải là nghiệm của bất phương trình $2x + y < 5$ hay không?",
+              "solution": "- Với $(1; 2)$: $2\\cdot 1 + 2 = 4 < 5$ (đúng) $\\Rightarrow (1; 2)$ **là nghiệm**.\n- Với $(3; 0)$: $2\\cdot 3 + 0 = 6 < 5$ (sai) $\\Rightarrow (3; 0)$ **không phải là nghiệm**."
+            }
+          ]
+        },
+        {
+          "heading": "2. Biểu diễn miền nghiệm trên mặt phẳng Oxy",
+          "keyBoxes": [
+            "**Quy tắc 3 bước:** (1) Vẽ đường thẳng bờ $d: ax + by = c$; (2) Chọn điểm thử $M(x_0; y_0) \\notin d$ (thường chọn gốc $O(0;0)$ nếu $c \\ne 0$); (3) Thay tọa độ $M$ vào bất phương trình để giữ nửa mặt phẳng chứa nghiệm và gạch bỏ phần còn lại.",
+            "Với dấu $\\le, \\ge$ thì **lấy cả đường thẳng bờ $d$** (vẽ nét liền); với dấu $<, >$ thì **không lấy bờ $d$** (vẽ nét đứt)."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2 (SGK trang 24)",
+              "prompt": "Biểu diễn miền nghiệm của bất phương trình $x + 2y \\ge 4$.",
+              "solution": "- Vẽ bờ $d: x + 2y = 4$ đi qua $A(4; 0)$ và $B(0; 2)$ (nét liền).\n- Thử $O(0;0)$: $0 + 2\\cdot 0 = 0 \\ge 4$ (sai) $\\Rightarrow$ miền nghiệm là nửa mặt phẳng bờ $d$ **không chứa $O$**, kể cả bờ $d$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Chọn điểm thử $O(0;0)$ khi đường thẳng $d$ đi qua gốc tọa độ ($c = 0$) — khi đó phải chọn điểm khác như $(1; 0)$ hoặc $(0; 1)$.",
+        "Nhầm giữa phần bị gạch bỏ và phần miền nghiệm khi đọc đề."
+      ],
+      "quickCheck": [
+        {
+          "question": "Điểm nào sau đây thuộc miền nghiệm của bất phương trình $3x - y > 2$?",
+          "options": [
+            "$(0; 0)$",
+            "$(1; 1)$",
+            "$(2; 1)$"
+          ],
+          "answerIndex": 2,
+          "explain": "Thay $(2; 1)$: $3\\cdot 2 - 1 = 5 > 2$ (đúng)."
+        },
+        {
+          "question": "Đường thẳng bờ $d: 2x + y = 6$ có thuộc miền nghiệm của $2x + y < 6$ không?",
+          "options": [
+            "Có, vì dấu $<$ chứa bờ",
+            "Không, vì bất đẳng thức nghiêm ngặt ($<$)",
+            "Tùy theo điểm thử"
+          ],
+          "answerIndex": 1,
+          "explain": "Dấu $<$ hoặc $>$ không bao gồm dấu bằng nên không kể đường thẳng bờ $d$."
+        }
+      ]
+    },
+    {
+      "id": "l-04",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 26,
+      "chapter": "Chương II • Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "title": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+      "sgkPages": "Trang 26 – 30",
+      "terms": [
+        "Hệ bất phương trình bậc nhất hai ẩn",
+        "Miền nghiệm của hệ",
+        "Đa giác lồi",
+        "Bài toán quy hoạch tuyến tính"
+      ],
+      "objectives": [
+        "Biểu diễn được miền nghiệm của hệ bất phương trình bậc nhất hai ẩn (giao các nửa mặt phẳng).",
+        "Tìm giá trị lớn nhất, nhỏ nhất của biểu thức $F(x; y) = ax + by$ trên một miền đa giác."
+      ],
+      "sections": [
+        {
+          "heading": "1. Miền nghiệm của hệ bất phương trình",
+          "keyBoxes": [
+            "Miền nghiệm của hệ là **giao các miền nghiệm** của từng bất phương trình trong hệ.",
+            "Khi biểu diễn, ta gạch bỏ miền không thỏa mãn của từng bất phương trình; phần **không bị gạch** chính là miền nghiệm của hệ."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 27)",
+              "prompt": "Xác định miền nghiệm của hệ $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 4 \\end{cases}$.",
+              "solution": "Miền nghiệm là **miền tam giác $OAB$** (kể cả các cạnh) với $O(0;0)$, $A(4;0)$ và $B(0;4)$."
+            }
+          ]
+        },
+        {
+          "heading": "2. Ứng dụng tìm GTLN, GTNN của $F(x; y) = ax + by$",
+          "keyBoxes": [
+            "**Định lí cơ bản:** Nếu miền nghiệm là một miền đa giác $A_1A_2\\dots A_n$ thì biểu thức $F(x; y) = ax + by$ đạt giá trị lớn nhất (hoặc nhỏ nhất) tại **một trong các đỉnh** của đa giác đó.",
+            "**Quy trình giải bài toán tối ưu:** Lập hệ bất phương trình ràng buộc $\\rightarrow$ Tìm tọa độ các đỉnh đa giác $\\rightarrow$ Tính $F(x; y)$ tại từng đỉnh rồi so sánh."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2 (SGK trang 28)",
+              "prompt": "Tìm giá trị lớn nhất của $F(x; y) = 2x + 3y$ trên miền tam giác có các đỉnh $O(0;0)$, $A(4;0)$, $B(0;4)$.",
+              "solution": "Tính tại 3 đỉnh: $F(0;0) = 0$, $F(4;0) = 8$, $F(0;4) = 12$.\nVậy $\\max F = 12$ tại $(x; y) = (0; 4)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên điều kiện thực tế $x \\ge 0, y \\ge 0$ khi lập hệ bất phương trình cho bài toán kinh tế/sản xuất.",
+        "Tính nhầm tọa độ giao điểm của hai đường thẳng bờ tạo thành đỉnh đa giác."
+      ],
+      "quickCheck": [
+        {
+          "question": "Trên miền tam giác có đỉnh $O(0;0)$, $A(3;0)$, $B(0;2)$, giá trị lớn nhất của $F(x;y) = 5x + 4y$ là:",
+          "options": [
+            "$8$",
+            "$15$",
+            "$23$"
+          ],
+          "answerIndex": 1,
+          "explain": "$F(0;0)=0$, $F(3;0)=15$, $F(0;2)=8 \\Rightarrow \\max F = 15$."
+        },
+        {
+          "question": "Cặp số $(1; 2)$ là nghiệm của hệ $\\begin{cases} x + y \\le 4 \\\\ x - y \\ge 0 \\end{cases}$ hay không?",
+          "options": [
+            "Có",
+            "Không",
+            "Chỉ thỏa mãn phương trình thứ hai"
+          ],
+          "answerIndex": 1,
+          "explain": "Thay $(1;2)$ vào $x - y \\ge 0$ được $-1 \\ge 0$ (sai), nên không phải nghiệm của hệ."
+        }
+      ]
+    },
+    {
+      "id": "l-05",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 33,
+      "chapter": "Chương III • Hệ thức lượng trong tam giác",
+      "title": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+      "sgkPages": "Trang 33 – 37",
+      "terms": [
+        "Nửa đường tròn đơn vị",
+        "Giá trị lượng giác $\\sin\\alpha, \\cos\\alpha, \\tan\\alpha, \\cot\\alpha$",
+        "Hai góc bù nhau",
+        "Hai góc phụ nhau"
+      ],
+      "objectives": [
+        "Tính được giá trị lượng giác của các góc đặc biệt và góc tù từ $0^\\circ$ đến $180^\\circ$.",
+        "Vận dụng quan hệ hai góc bù nhau và các hệ thức lượng giác cơ bản."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định nghĩa trên nửa đường tròn đơn vị",
+          "keyBoxes": [
+            "Với mỗi góc $\\alpha \\in [0^\\circ; 180^\\circ]$, điểm $M(x_0; y_0)$ trên nửa đường tròn đơn vị sao cho $\\widehat{xOM} = \\alpha$ xác định:\n$$\\sin\\alpha = y_0, \\quad \\cos\\alpha = x_0, \\quad \\tan\\alpha = \\frac{y_0}{x_0}\\ (\\alpha \\ne 90^\\circ), \\quad \\cot\\alpha = \\frac{x_0}{y_0}\\ (0^\\circ < \\alpha < 180^\\circ).$$",
+            "**Dấu ở góc tù ($90^\\circ < \\alpha < 180^\\circ$):** $\\sin\\alpha > 0$, còn $\\cos\\alpha < 0, \\tan\\alpha < 0, \\cot\\alpha < 0$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 35)",
+              "prompt": "Tính $\\sin 120^\\circ$, $\\cos 120^\\circ$, $\\tan 135^\\circ$.",
+              "solution": "Dùng quan hệ bù nhau ($120^\\circ = 180^\\circ - 60^\\circ$, $135^\\circ = 180^\\circ - 45^\\circ$):\n- $\\sin 120^\\circ = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$\n- $\\cos 120^\\circ = -\\cos 60^\\circ = -\\frac{1}{2}$\n- $\\tan 135^\\circ = -\\tan 45^\\circ = -1$."
+            }
+          ]
+        },
+        {
+          "heading": "2. Quan hệ hai góc bù nhau & Hệ thức cơ bản",
+          "keyBoxes": [
+            "**Hai góc bù nhau ($180^\\circ - \\alpha$):** $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$; $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$; $\\tan(180^\\circ - \\alpha) = -\\tan\\alpha$; $\\cot(180^\\circ - \\alpha) = -\\cot\\alpha$.",
+            "**Hệ thức cơ bản:** $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\tan\\alpha\\cdot\\cot\\alpha = 1$; $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2 (SGK trang 36)",
+              "prompt": "Cho $\\sin\\alpha = \\frac{3}{5}$ với $90^\\circ < \\alpha < 180^\\circ$. Tính $\\cos\\alpha$.",
+              "solution": "Ta có $\\cos^2\\alpha = 1 - \\sin^2\\alpha = 1 - \\frac{9}{25} = \\frac{16}{25}$.\nVì $90^\\circ < \\alpha < 180^\\circ$ nên $\\cos\\alpha < 0 \\Rightarrow \\cos\\alpha = -\\frac{4}{5}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên lấy dấu âm cho $\\cos\\alpha$ khi $\\alpha$ là góc tù ($90^\\circ < \\alpha < 180^\\circ$).",
+        "Nhầm $\\tan 90^\\circ = 0$ (thực tế $\\tan 90^\\circ$ không xác định, còn $\\cot 90^\\circ = 0$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Giá trị của $\\cos 150^\\circ$ bằng:",
+          "options": [
+            "$\\frac{\\sqrt{3}}{2}$",
+            "$-\\frac{\\sqrt{3}}{2}$",
+            "$-\\frac{1}{2}$"
+          ],
+          "answerIndex": 1,
+          "explain": "$\\cos 150^\\circ = -\\cos 30^\\circ = -\\frac{\\sqrt{3}}{2}$."
+        },
+        {
+          "question": "Trong khoảng $90^\\circ < \\alpha < 180^\\circ$, giá trị lượng giác nào luôn **dương**?",
+          "options": [
+            "$\\cos\\alpha$",
+            "$\\tan\\alpha$",
+            "$\\sin\\alpha$"
+          ],
+          "answerIndex": 2,
+          "explain": "Trên nửa đường tròn đơn vị, tung độ $y_0 = \\sin\\alpha > 0$ với mọi $0^\\circ < \\alpha < 180^\\circ$."
+        }
+      ]
+    },
+    {
+      "id": "l-06",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 38,
+      "chapter": "Chương III • Hệ thức lượng trong tam giác",
+      "title": "Bài 6. Hệ thức lượng trong tam giác",
+      "sgkPages": "Trang 38 – 44",
+      "terms": [
+        "Định lí côsin",
+        "Định lí sin",
+        "Bán kính đường tròn ngoại tiếp $R$",
+        "Công thức Heron",
+        "Giải tam giác"
+      ],
+      "objectives": [
+        "Vận dụng định lí côsin, định lí sin và các công thức diện tích để giải tam giác.",
+        "Ứng dụng giải các bài toán đo đạc chiều cao, khoảng cách thực tế."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định lí Côsin và Định lí Sin",
+          "keyBoxes": [
+            "**Định lí côsin:** $a^2 = b^2 + c^2 - 2bc\\cos A \\Rightarrow \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$.",
+            "**Định lí sin:** $$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$ (với $R$ là bán kính đường tròn ngoại tiếp $\\triangle ABC$)."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 39)",
+              "prompt": "Cho $\\triangle ABC$ có $b = 8$, $c = 5$, $\\widehat{A} = 60^\\circ$. Tính cạnh $a$ và bán kính ngoại tiếp $R$.",
+              "solution": "- $a^2 = 8^2 + 5^2 - 2\\cdot 8\\cdot 5\\cdot\\cos 60^\\circ = 64 + 25 - 40 = 49 \\Rightarrow a = 7$.\n- $R = \\frac{a}{2\\sin A} = \\frac{7}{2\\cdot\\frac{\\sqrt{3}}{2}} = \\frac{7\\sqrt{3}}{3}$."
+            }
+          ]
+        },
+        {
+          "heading": "2. Các công thức tính diện tích tam giác",
+          "keyBoxes": [
+            "**5 công thức diện tích $S$:**\n$$S = \\frac{1}{2}a h_a = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$$ với nửa chu vi $p = \\frac{a+b+c}{2}$ và $r$ là bán kính đường tròn nội tiếp."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2 (SGK trang 41)",
+              "prompt": "Tính diện tích tam giác có ba cạnh $a = 13, b = 14, c = 15$.",
+              "solution": "Nửa chu vi $p = \\frac{13+14+15}{2} = 21$.\nTheo công thức Heron: $S = \\sqrt{21(21-13)(21-14)(21-15)} = \\sqrt{21\\cdot 8\\cdot 7\\cdot 6} = 84$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm hệ số $2$ trong công thức $R = \\frac{a}{2\\sin A}$ (viết thành $\\frac{a}{\\sin A}$).",
+        "Trong công thức Heron dùng chu vi $a+b+c$ thay vì nửa chu vi $p = \\frac{a+b+c}{2}$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Tam giác $ABC$ có $AB = 6$, $AC = 8$, $\\widehat{A} = 30^\\circ$. Diện tích tam giác $ABC$ bằng:",
+          "options": [
+            "$12$",
+            "$24$",
+            "$12\\sqrt{3}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$S = \\frac{1}{2}\\cdot 6\\cdot 8\\cdot\\sin 30^\\circ = 24\\cdot\\frac{1}{2} = 12$."
+        },
+        {
+          "question": "Cho $\\triangle ABC$ có $a = 6$, $\\widehat{A} = 30^\\circ$. Bán kính đường tròn ngoại tiếp $R$ bằng:",
+          "options": [
+            "$3$",
+            "$6$",
+            "$12$"
+          ],
+          "answerIndex": 1,
+          "explain": "$2R = \\frac{a}{\\sin A} = \\frac{6}{0,5} = 12 \\Rightarrow R = 6$."
+        }
+      ]
+    },
+    {
+      "id": "l-07",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 46,
+      "chapter": "Chương IV • Vectơ",
+      "title": "Bài 7. Các khái niệm mở đầu",
+      "sgkPages": "Trang 46 – 50",
+      "terms": [
+        "Vectơ",
+        "Giá và độ dài của vectơ",
+        "Hai vectơ cùng phương, cùng hướng",
+        "Hai vectơ bằng nhau",
+        "Vectơ-không $\\vec{0}$"
+      ],
+      "objectives": [
+        "Phân biệt được hai vectơ cùng phương, cùng hướng, ngược hướng và bằng nhau.",
+        "Nhận biết tính chất của vectơ-không và ứng dụng mô tả các đại lượng vật lí có hướng."
+      ],
+      "sections": [
+        {
+          "heading": "1. Khái niệm vectơ, giá và độ dài",
+          "keyBoxes": [
+            "**Vectơ** là một đoạn thẳng có hướng, kí hiệu $\\overrightarrow{AB}$ (điểm đầu $A$, điểm cuối $B$).",
+            "**Giá** của $\\overrightarrow{AB}$ là đường thẳng đi qua $A, B$. **Độ dài** kí hiệu $|\\overrightarrow{AB}| = AB$.",
+            "**Vectơ-không $\\vec{0}$:** có điểm đầu trùng điểm cuối ($\\overrightarrow{AA}$), độ dài bằng $0$, cùng phương và cùng hướng với mọi vectơ."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 48)",
+              "prompt": "Cho hình vuông $ABCD$ cạnh $a$. Tính độ dài $|\\overrightarrow{AB}|$ và $|\\overrightarrow{AC}|$.",
+              "solution": "$|\\overrightarrow{AB}| = AB = a$; $|\\overrightarrow{AC}| = AC = a\\sqrt{2}$."
+            }
+          ]
+        },
+        {
+          "heading": "2. Hai vectơ cùng phương, cùng hướng, bằng nhau",
+          "keyBoxes": [
+            "Hai vectơ **cùng phương** nếu giá của chúng song song hoặc trùng nhau (khi đó chúng cùng hướng hoặc ngược hướng).",
+            "Hai vectơ **bằng nhau** ($\\vec{a} = \\vec{b}$) khi và chỉ khi chúng **cùng hướng và cùng độ dài**."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2 (SGK trang 49)",
+              "prompt": "Cho hình bình hành $ABCD$. Chỉ ra các cặp vectơ bằng nhau từ các cạnh của hình bình hành.",
+              "solution": "Ta có $\\overrightarrow{AB} = \\overrightarrow{DC}$ và $\\overrightarrow{AD} = \\overrightarrow{BC}$ (cùng hướng và cùng độ dài)."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm hai vectơ cùng độ dài là bằng nhau (chúng còn phải cùng hướng, ví dụ $\\overrightarrow{AB} \\ne \\overrightarrow{CD}$ trong hình bình hành $ABCD$, đúng phải là $\\overrightarrow{AB} = \\overrightarrow{DC}$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho hình bình hành $ABCD$. Khẳng định nào sau đây **đúng**?",
+          "options": [
+            "$\\overrightarrow{AB} = \\overrightarrow{CD}$",
+            "$\\overrightarrow{AB} = \\overrightarrow{DC}$",
+            "$\\overrightarrow{AC} = \\overrightarrow{BD}$"
+          ],
+          "answerIndex": 1,
+          "explain": "$\\overrightarrow{AB}$ và $\\overrightarrow{DC}$ cùng hướng và có độ dài bằng nhau."
+        }
+      ]
+    },
+    {
+      "id": "l-08",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 51,
+      "chapter": "Chương IV • Vectơ",
+      "title": "Bài 8. Tổng và hiệu của hai vectơ",
+      "sgkPages": "Trang 51 – 54",
+      "terms": [
+        "Tổng hai vectơ",
+        "Quy tắc ba điểm",
+        "Quy tắc hình bình hành",
+        "Vectơ đối",
+        "Hiệu hai vectơ"
+      ],
+      "objectives": [
+        "Thực hiện phép cộng, trừ vectơ theo quy tắc ba điểm, quy tắc hình bình hành và quy tắc hiệu.",
+        "Vận dụng hệ thức trung điểm và trọng tâm tam giác."
+      ],
+      "sections": [
+        {
+          "heading": "1. Phép cộng vectơ & các quy tắc",
+          "keyBoxes": [
+            "**Quy tắc ba điểm:** Với ba điểm $A, B, C$ bất kì, $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.",
+            "**Quy tắc hình bình hành:** Nếu $ABCD$ là hình bình hành thì $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.",
+            "**Trung điểm & Trọng tâm:** $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$; $G$ là trọng tâm $\\triangle ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 52)",
+              "prompt": "Cho hình vuông $ABCD$ cạnh $a$. Tính $|\\overrightarrow{AB} + \\overrightarrow{AD}|$.",
+              "solution": "Theo quy tắc hình bình hành, $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.\nSuy ra $|\\overrightarrow{AB} + \\overrightarrow{AD}| = AC = a\\sqrt{2}$."
+            }
+          ]
+        },
+        {
+          "heading": "2. Vectơ đối và hiệu của hai vectơ",
+          "keyBoxes": [
+            "**Vectơ đối** của $\\vec{a}$ là $-\\vec{a}$ (ngược hướng và cùng độ dài với $\\vec{a}$); $-\\overrightarrow{AB} = \\overrightarrow{BA}$.",
+            "**Quy tắc hiệu (chèn điểm đầu):** Với mọi $O, A, B$: $\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2 (SGK trang 54)",
+              "prompt": "Rút gọn biểu thức $\\vec{u} = \\overrightarrow{AB} - \\overrightarrow{AC} + \\overrightarrow{BC}$.",
+              "solution": "Ta có $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$. Vậy $\\vec{u} = \\overrightarrow{CB} + \\overrightarrow{BC} = \\vec{0}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm thứ tự điểm trong quy tắc hiệu: $\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$ (lấy điểm cuối sau trừ điểm cuối trước: sau $\\rightarrow$ trước)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Với ba điểm $M, N, P$ bất kì, hiệu $\\overrightarrow{MN} - \\overrightarrow{MP}$ bằng:",
+          "options": [
+            "$\\overrightarrow{NP}$",
+            "$\\overrightarrow{PN}$",
+            "$\\overrightarrow{MP}$"
+          ],
+          "answerIndex": 1,
+          "explain": "$\\overrightarrow{MN} - \\overrightarrow{MP} = \\overrightarrow{MN} + \\overrightarrow{PM} = \\overrightarrow{PN}$."
+        }
+      ]
+    },
+    {
+      "id": "l-09",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 55,
+      "chapter": "Chương IV • Vectơ",
+      "title": "Bài 9. Tích của một vectơ với một số",
+      "sgkPages": "Trang 55 – 59",
+      "terms": [
+        "Tích $k\\vec{a}$",
+        "Điều kiện cùng phương",
+        "Ba điểm thẳng hàng",
+        "Phân tích vectơ"
+      ],
+      "objectives": [
+        "Xác định được hướng và độ dài của vectơ $k\\vec{a}$.",
+        "Chứng minh ba điểm thẳng hàng và phân tích một vectơ theo hai vectơ không cùng phương."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định nghĩa và tính chất của $k\\vec{a}$",
+          "keyBoxes": [
+            "Cho $k \\ne 0, \\vec{a} \\ne \\vec{0}$: vectơ $k\\vec{a}$ có độ dài $|k\\vec{a}| = |k|\\cdot|\\vec{a}|$; **cùng hướng** với $\\vec{a}$ nếu $k > 0$, **ngược hướng** với $\\vec{a}$ nếu $k < 0$.",
+            "**Hệ thức trung điểm & trọng tâm mở rộng:** Với điểm $M$ bất kì:\n$$\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}, \\qquad \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}.$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 57)",
+              "prompt": "Cho $\\triangle ABC$ có $M$ là trung điểm $BC$, $G$ là trọng tâm. Biểu diễn $\\overrightarrow{AG}$ theo $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$.",
+              "solution": "Ta có $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}$ và $\\overrightarrow{AG} = \\frac{2}{3}\\overrightarrow{AM} = \\frac{1}{3}(\\overrightarrow{AB} + \\overrightarrow{AC})$."
+            }
+          ]
+        },
+        {
+          "heading": "2. Điều kiện thẳng hàng",
+          "keyBoxes": [
+            "Hai vectơ $\\vec{a}, \\vec{b}$ ($\\vec{b} \\ne \\vec{0}$) **cùng phương** $\\Leftrightarrow \\exists k \\in \\mathbb{R}: \\vec{a} = k\\vec{b}$.",
+            "Ba điểm phân biệt $A, B, C$ **thẳng hàng** $\\Leftrightarrow \\exists k \\ne 0: \\overrightarrow{AB} = k\\overrightarrow{AC}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 2",
+              "prompt": "Cho $|\\vec{a}| = 4$. Tính độ dài vectơ $-3\\vec{a}$.",
+              "solution": "$|-3\\vec{a}| = |-3|\\cdot|\\vec{a}| = 3\\cdot 4 = 12$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Viết $|k\\vec{a}| = k|\\vec{a}|$ mà quên dấu trị tuyệt đối $|k|$ khi $k < 0$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Nếu $G$ là trọng tâm $\\triangle ABC$ thì với điểm $O$ bất kì, $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC}$ bằng:",
+          "options": [
+            "$\\overrightarrow{OG}$",
+            "$2\\overrightarrow{OG}$",
+            "$3\\overrightarrow{OG}$"
+          ],
+          "answerIndex": 2,
+          "explain": "Theo tính chất trọng tâm: $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} = 3\\overrightarrow{OG}$."
+        }
+      ]
+    },
+    {
+      "id": "l-10",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 60,
+      "chapter": "Chương IV • Vectơ",
+      "title": "Bài 10. Vectơ trong mặt phẳng tọa độ",
+      "sgkPages": "Trang 60 – 65",
+      "terms": [
+        "Hệ trục tọa độ $Oxy$",
+        "Vectơ đơn vị $\\vec{i}, \\vec{j}$",
+        "Tọa độ vectơ",
+        "Tọa độ trung điểm và trọng tâm"
+      ],
+      "objectives": [
+        "Xác định tọa độ của vectơ, điểm, trung điểm đoạn thẳng và trọng tâm tam giác.",
+        "Tính được tọa độ tổng, hiệu, tích với một số và kiểm tra hai vectơ cùng phương bằng tọa độ."
+      ],
+      "sections": [
+        {
+          "heading": "1. Tọa độ của vectơ và điểm",
+          "keyBoxes": [
+            "$\\vec{u} = (x; y) \\Leftrightarrow \\vec{u} = x\\vec{i} + y\\vec{j}$. Với $A(x_A; y_A), B(x_B; y_B)$:\n$$\\overrightarrow{AB} = (x_B - x_A;\\ y_B - y_A), \\quad AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}.$$",
+            "**Trung điểm $I$ của $AB$:** $I\\left(\\frac{x_A+x_B}{2};\\ \\frac{y_A+y_B}{2}\\right)$. **Trọng tâm $G$ của $\\triangle ABC$:** $G\\left(\\frac{x_A+x_B+x_C}{3};\\ \\frac{y_A+y_B+y_C}{3}\\right)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 63)",
+              "prompt": "Cho $A(1; -2)$ và $B(5; 1)$. Tìm tọa độ $\\overrightarrow{AB}$, độ dài $AB$ và trung điểm $I$ của $AB$.",
+              "solution": "- $\\overrightarrow{AB} = (5-1; 1-(-2)) = (4; 3)$.\n- $AB = \\sqrt{4^2 + 3^2} = 5$.\n- $I\\left(\\frac{1+5}{2}; \\frac{-2+1}{2}\\right) = (3; -0,5)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Tính nhầm $\\overrightarrow{AB} = (x_A - x_B; y_A - y_B)$ (đúng là lấy **tọa độ điểm cuối trừ điểm đầu**)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $A(2; -1)$ và $B(-4; 5)$. Tọa độ trung điểm $I$ của $AB$ là:",
+          "options": [
+            "$(-1; 2)$",
+            "$(-6; 6)$",
+            "$(3; -3)$"
+          ],
+          "answerIndex": 0,
+          "explain": "$x_I = \\frac{2 + (-4)}{2} = -1$, $y_I = \\frac{-1 + 5}{2} = 2$."
+        }
+      ]
+    },
+    {
+      "id": "l-11",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 66,
+      "chapter": "Chương IV • Vectơ",
+      "title": "Bài 11. Tích vô hướng của hai vectơ",
+      "sgkPages": "Trang 66 – 71",
+      "terms": [
+        "Góc giữa hai vectơ",
+        "Tích vô hướng $\\vec{u}\\cdot\\vec{v}$",
+        "Điều kiện vuông góc",
+        "Biểu thức tọa độ tích vô hướng"
+      ],
+      "objectives": [
+        "Tính tích vô hướng theo định nghĩa hình học và theo tọa độ.",
+        "Tính góc giữa hai vectơ và kiểm tra tính vuông góc của hai đường thẳng/vectơ."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định nghĩa và biểu thức tọa độ",
+          "keyBoxes": [
+            "**Định nghĩa:** $\\vec{u}\\cdot\\vec{v} = |\\vec{u}|\\cdot|\\vec{v}|\\cdot\\cos(\\vec{u}, \\vec{v})$.",
+            "**Biểu thức tọa độ:** Với $\\vec{u}=(x_1;y_1), \\vec{v}=(x_2;y_2)$:\n$$\\vec{u}\\cdot\\vec{v} = x_1x_2 + y_1y_2, \\qquad \\cos(\\vec{u}, \\vec{v}) = \\frac{x_1x_2 + y_1y_2}{\\sqrt{x_1^2+y_1^2}\\cdot\\sqrt{x_2^2+y_2^2}}.$$",
+            "**Điều kiện vuông góc:** $\\vec{u} \\perp \\vec{v} \\Leftrightarrow \\vec{u}\\cdot\\vec{v} = 0 \\Leftrightarrow x_1x_2 + y_1y_2 = 0$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 68)",
+              "prompt": "Cho $\\vec{u} = (2; -1)$ và $\\vec{v} = (3; m)$. Tìm $m$ để $\\vec{u} \\perp \\vec{v}$.",
+              "solution": "$\\vec{u} \\perp \\vec{v} \\Leftrightarrow 2\\cdot 3 + (-1)\\cdot m = 0 \\Leftrightarrow 6 - m = 0 \\Leftrightarrow m = 6$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Khi tính góc $(\\overrightarrow{AB}, \\overrightarrow{BC})$ trong $\\triangle ABC$, hai vectơ chưa chung gốc nên $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 180^\\circ - \\widehat{B}$ (không phải $\\widehat{B}$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $\\vec{a} = (1; 3)$ và $\\vec{b} = (2; -1)$. Tích vô hướng $\\vec{a}\\cdot\\vec{b}$ bằng:",
+          "options": [
+            "$-1$",
+            "$5$",
+            "$1$"
+          ],
+          "answerIndex": 0,
+          "explain": "$\\vec{a}\\cdot\\vec{b} = 1\\cdot 2 + 3\\cdot(-1) = 2 - 3 = -1$."
+        }
+      ]
+    },
+    {
+      "id": "l-12",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 73,
+      "chapter": "Chương V • Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "title": "Bài 12. Số gần đúng và sai số",
+      "sgkPages": "Trang 73 – 77",
+      "terms": [
+        "Số gần đúng",
+        "Sai số tuyệt đối $\\Delta_a$",
+        "Độ chính xác $d$",
+        "Sai số tương đối $\\delta_a$",
+        "Số quy tròn"
+      ],
+      "objectives": [
+        "Phân biệt sai số tuyệt đối, độ chính xác và sai số tương đối để đánh giá chất lượng phép đo.",
+        "Quy tròn số gần đúng theo độ chính xác $d$ cho trước."
+      ],
+      "sections": [
+        {
+          "heading": "1. Sai số tuyệt đối, sai số tương đối & quy tròn",
+          "keyBoxes": [
+            "**Sai số tuyệt đối:** $\\Delta_a = |\\overline{a} - a| \\le d$ (viết $\\overline{a} = a \\pm d$).",
+            "**Sai số tương đối:** $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$ (càng nhỏ thì phép đo càng chính xác).",
+            "**Quy tắc quy tròn theo độ chính xác $d$:** Nếu hàng lớn nhất của $d$ là hàng $10^k$, ta quy tròn số $a$ đến **hàng lớn hơn kế tiếp** $10^{k+1}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 76)",
+              "prompt": "Viết số quy tròn của số gần đúng $a = 2025678$ với độ chính xác $d = 700$.",
+              "solution": "Độ chính xác $d = 700$ có hàng lớn nhất là **hàng trăm** $\\Rightarrow$ quy tròn $a$ đến **hàng nghìn**: chữ số hàng trăm là $6 \\ge 5$ nên số quy tròn là $2026000$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quy tròn đến đúng hàng của $d$ thay vì hàng lớn hơn kế tiếp (ví dụ $d = 0,02$ ở hàng phần trăm thì phải quy tròn đến hàng phần mười)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Số quy tròn của $a = 15,384$ với độ chính xác $d = 0,03$ là:",
+          "options": [
+            "$15,38$",
+            "$15,4$",
+            "$15$"
+          ],
+          "answerIndex": 1,
+          "explain": "$d = 0,03$ ở hàng phần trăm nên quy tròn $a$ đến hàng phần mười: $15,4$."
+        }
+      ]
+    },
+    {
+      "id": "l-13",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 78,
+      "chapter": "Chương V • Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "title": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+      "sgkPages": "Trang 78 – 83",
+      "terms": [
+        "Số trung bình $\\bar{x}$",
+        "Trung vị $M_e$",
+        "Tứ phân vị $Q_1, Q_2, Q_3$",
+        "Mốt $M_o$"
+      ],
+      "objectives": [
+        "Tính và giải thích ý nghĩa của số trung bình, trung vị, tứ phân vị và mốt.",
+        "Chọn số đặc trưng đại diện phù hợp khi mẫu có giá trị bất thường (ngoại lệ)."
+      ],
+      "sections": [
+        {
+          "heading": "1. Số trung bình, trung vị, tứ phân vị và mốt",
+          "keyBoxes": [
+            "**Số trung bình:** $\\bar{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$ (nhạy cảm với giá trị ngoại lệ).",
+            "**Trung vị $M_e$ ($= Q_2$):** Sắp xếp mẫu tăng dần; nếu $n$ lẻ là số ở giữa, nếu $n$ chẵn là trung bình cộng hai số ở giữa.",
+            "**Tứ phân vị:** $Q_1$ là trung vị nửa dữ liệu bên trái $Q_2$; $Q_3$ là trung vị nửa dữ liệu bên phải $Q_2$.",
+            "**Mốt $M_o$:** Giá trị có tần số xuất hiện lớn nhất trong mẫu."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 81)",
+              "prompt": "Tìm trung vị và tứ phân vị của mẫu số liệu: $2; 5; 6; 8; 9; 11; 15$.",
+              "solution": "Mẫu đã tăng dần ($n = 7$):\n- $Q_2 = M_e = 8$.\n- Nửa trái: $2; 5; 6 \\Rightarrow Q_1 = 5$.\n- Nửa phải: $9; 11; 15 \\Rightarrow Q_3 = 11$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên sắp xếp mẫu số liệu theo thứ tự không giảm trước khi tìm trung vị và tứ phân vị!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Trung vị của mẫu số liệu $4; 9; 2; 7; 10; 6$ là:",
+          "options": [
+            "$6$",
+            "$6,5$",
+            "$7$"
+          ],
+          "answerIndex": 1,
+          "explain": "Sắp xếp: $2; 4; 6; 7; 9; 10$. Với $n=6$, $M_e = \\frac{6+7}{2} = 6,5$."
+        }
+      ]
+    },
+    {
+      "id": "l-14",
+      "grade": 10,
+      "volume": "Tập 1",
+      "textbookId": "sgk-10-1",
+      "sgkPageStart": 84,
+      "chapter": "Chương V • Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "title": "Bài 14. Các số đặc trưng đo độ phân tán",
+      "sgkPages": "Trang 84 – 90",
+      "terms": [
+        "Khoảng biến thiên $R$",
+        "Khoảng tứ phân vị $\\Delta_Q$",
+        "Phương sai $s^2$",
+        "Độ lệch chuẩn $s$",
+        "Giá trị ngoại lệ"
+      ],
+      "objectives": [
+        "Tính khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn.",
+        "Phát hiện giá trị ngoại lệ bằng quy tắc $1,5\\Delta_Q$ và so sánh mức độ phân tán giữa hai mẫu."
+      ],
+      "sections": [
+        {
+          "heading": "1. Các thước đo độ phân tán & quy tắc ngoại lệ",
+          "keyBoxes": [
+            "**Khoảng biến thiên:** $R = x_{\\max} - x_{\\min}$. **Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$.",
+            "**Phương sai & Độ lệch chuẩn:** $$s^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2, \\qquad s = \\sqrt{s^2}.$$",
+            "**Giá trị ngoại lệ:** $x$ là giá trị bất thường nếu $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK trang 87)",
+              "prompt": "Một mẫu có $Q_1 = 10$, $Q_3 = 18$. Hỏi giá trị $32$ có phải là ngoại lệ không?",
+              "solution": "$\\Delta_Q = 18 - 10 = 8$. Ngưỡng trên: $Q_3 + 1,5\\Delta_Q = 18 + 12 = 30$.\nVì $32 > 30$ nên $32$ **là giá trị ngoại lệ**."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm giữa phương sai $s^2$ và độ lệch chuẩn $s$ (độ lệch chuẩn có cùng đơn vị với dữ liệu gốc, còn phương sai là bình phương đơn vị)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Mẫu số liệu có $Q_1 = 20, Q_3 = 30$. Khoảng tứ phân vị $\\Delta_Q$ bằng:",
+          "options": [
+            "$10$",
+            "$25$",
+            "$15$"
+          ],
+          "answerIndex": 0,
+          "explain": "$\\Delta_Q = Q_3 - Q_1 = 30 - 20 = 10$."
+        }
+      ]
+    },
+    {
+      "id": "l-15",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 4,
+      "chapter": "Chương VI • Hàm số, đồ thị và ứng dụng",
+      "title": "Bài 15. Hàm số",
+      "sgkPages": "Trang 4 – 10",
+      "terms": [
+        "Hàm số $y = f(x)$",
+        "Tập xác định $D$",
+        "Tập giá trị",
+        "Hàm số đồng biến, nghịch biến"
+      ],
+      "objectives": [
+        "Tìm tập xác định của hàm số cho bởi công thức (phân thức, căn thức).",
+        "Nhận biết tính đồng biến, nghịch biến của hàm số từ đồ thị hoặc bảng biến thiên."
+      ],
+      "sections": [
+        {
+          "heading": "1. Tập xác định & Sự biến thiên của hàm số",
+          "keyBoxes": [
+            "**Điều kiện xác định thường gặp:** $\\frac{A(x)}{B(x)}$ xác định khi $B(x) \\ne 0$; $\\sqrt{A(x)}$ xác định khi $A(x) \\ge 0$; $\\frac{1}{\\sqrt{A(x)}}$ xác định khi $A(x) > 0$.",
+            "**Hàm số đồng biến** trên $(a; b)$ nếu $x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$ (đồ thị đi lên từ trái sang phải); **nghịch biến** nếu $x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$ (đồ thị đi xuống)."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 6)",
+              "prompt": "Tìm tập xác định của hàm số $y = \\frac{\\sqrt{x - 1}}{x - 3}$.",
+              "solution": "Điều kiện: $\\begin{cases} x - 1 \\ge 0 \\\\ x - 3 \\ne 0 \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge 1 \\\\ x \\ne 3 \\end{cases}$.\nVậy $D = [1; +\\infty) \\setminus \\{3\\}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên loại điểm làm mẫu bằng $0$ khi căn thức nằm ở mẫu ($A(x) > 0$, không phải $A(x) \\ge 0$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Tập xác định của hàm số $y = \\sqrt{4 - 2x}$ là:",
+          "options": [
+            "$(-\\infty; 2]$",
+            "$[2; +\\infty)$",
+            "$(-\\infty; 2)$"
+          ],
+          "answerIndex": 0,
+          "explain": "Điều kiện $4 - 2x \\ge 0 \\Leftrightarrow x \\le 2 \\Rightarrow D = (-\\infty; 2]$."
+        }
+      ]
+    },
+    {
+      "id": "l-16",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 11,
+      "chapter": "Chương VI • Hàm số, đồ thị và ứng dụng",
+      "title": "Bài 16. Hàm số bậc hai",
+      "sgkPages": "Trang 11 – 18",
+      "terms": [
+        "Hàm số bậc hai $y = ax^2 + bx + c$",
+        "Đồ thị parabol",
+        "Đỉnh $I$",
+        "Trục đối xứng"
+      ],
+      "objectives": [
+        "Xác định đỉnh, trục đối xứng, khoảng đồng biến/nghịch biến và vẽ đồ thị parabol.",
+        "Giải các bài toán tối ưu thực tiễn (chiều cao bóng ném, doanh thu cực đại) bằng hàm số bậc hai."
+      ],
+      "sections": [
+        {
+          "heading": "1. Đồ thị và sự biến thiên của parabol",
+          "keyBoxes": [
+            "Đồ thị hàm số $y = ax^2 + bx + c\\ (a \\ne 0)$ là parabol có **đỉnh** $I\\left(-\\frac{b}{2a};\\ -\\frac{\\Delta}{4a}\\right)$ và **trục đối xứng** $x = -\\frac{b}{2a}$.",
+            "Với $a > 0$: bề lõm quay lên, nghịch biến trên $\\left(-\\infty; -\\frac{b}{2a}\\right)$, đồng biến trên $\\left(-\\frac{b}{2a}; +\\infty\\right)$, đạt GTNN tại đỉnh.\nVới $a < 0$: bề lõm quay xuống, đạt GTLN tại đỉnh."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 14)",
+              "prompt": "Tìm tọa độ đỉnh và trục đối xứng của parabol $y = x^2 - 4x + 3$.",
+              "solution": "Hoành độ đỉnh $x_I = -\\frac{-4}{2\\cdot 1} = 2$; tung độ $y_I = 2^2 - 4\\cdot 2 + 3 = -1$.\nVậy đỉnh $I(2; -1)$, trục đối xứng $x = 2$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên dấu trừ trong công thức hoành độ đỉnh $x_I = -\\frac{b}{2a}$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Parabol $y = -2x^2 + 8x - 5$ có trục đối xứng là đường thẳng:",
+          "options": [
+            "$x = -2$",
+            "$x = 2$",
+            "$x = 4$"
+          ],
+          "answerIndex": 1,
+          "explain": "$x = -\\frac{8}{2(-2)} = 2$."
+        }
+      ]
+    },
+    {
+      "id": "l-17",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 19,
+      "chapter": "Chương VI • Hàm số, đồ thị và ứng dụng",
+      "title": "Bài 17. Dấu của tam thức bậc hai",
+      "sgkPages": "Trang 19 – 24",
+      "terms": [
+        "Tam thức bậc hai",
+        "Biệt thức $\\Delta = b^2 - 4ac$",
+        "Bất phương trình bậc hai một ẩn"
+      ],
+      "objectives": [
+        "Xét dấu tam thức bậc hai và giải thành thạo bất phương trình bậc hai một ẩn.",
+        "Tìm điều kiện tham số $m$ để tam thức luôn dương hoặc luôn âm trên $\\mathbb{R}$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định lí về dấu của tam thức bậc hai",
+          "keyBoxes": [
+            "Cho $f(x) = ax^2 + bx + c\\ (a \\ne 0)$ và $\\Delta = b^2 - 4ac$:\n- Nếu $\\Delta < 0$: $f(x)$ **luôn cùng dấu với $a$** với mọi $x \\in \\mathbb{R}$.\n- Nếu $\\Delta = 0$: $f(x)$ cùng dấu với $a$ với mọi $x \\ne -\\frac{b}{2a}$.\n- Nếu $\\Delta > 0$ ($x_1 < x_2$): **trong trái, ngoài cùng** (trong khoảng $(x_1; x_2)$ trái dấu với $a$, ngoài khoảng cùng dấu với $a$).",
+            "**Hệ quả quan trọng:** $ax^2 + bx + c > 0\\ \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta < 0 \\end{cases}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 22)",
+              "prompt": "Giải bất phương trình $x^2 - 5x + 6 \\le 0$.",
+              "solution": "Tam thức có hai nghiệm $x_1 = 2, x_2 = 3$ và $a = 1 > 0$.\nÁp dụng \"trong trái, ngoài cùng\", $f(x) \\le 0 \\Leftrightarrow x \\in [2; 3]$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Khi bài toán chứa tham số $m$ ở hệ số $a$, quên xét riêng trường hợp $a = 0$ trước khi dùng điều kiện $\\Delta$!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Tập nghiệm của bất phương trình $x^2 - 4x + 3 > 0$ là:",
+          "options": [
+            "$(1; 3)$",
+            "$(-\\infty; 1) \\cup (3; +\\infty)$",
+            "$[1; 3]$"
+          ],
+          "answerIndex": 1,
+          "explain": "$a = 1 > 0$ nên tam thức dương ở ngoài khoảng hai nghiệm $1$ và $3$."
+        }
+      ]
+    },
+    {
+      "id": "l-18",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 25,
+      "chapter": "Chương VI • Hàm số, đồ thị và ứng dụng",
+      "title": "Bài 18. Phương trình quy về phương trình bậc hai",
+      "sgkPages": "Trang 25 – 27",
+      "terms": [
+        "Phương trình chứa căn thức",
+        "Bình phương hai vế",
+        "Nghiệm ngoại lai"
+      ],
+      "objectives": [
+        "Giải được hai dạng phương trình $\\sqrt{ax^2+bx+c} = \\sqrt{dx^2+ex+f}$ và $\\sqrt{ax^2+bx+c} = dx + e$.",
+        "Biết cách thử lại nghiệm để loại nghiệm ngoại lai."
+      ],
+      "sections": [
+        {
+          "heading": "1. Hai dạng phương trình chứa căn cơ bản",
+          "keyBoxes": [
+            "**Dạng 1:** $\\sqrt{f(x)} = \\sqrt{g(x)}$: bình phương hai vế $f(x) = g(x)$, giải tìm nghiệm rồi **thay lại kiểm tra** $f(x) \\ge 0$ (hoặc $g(x) \\ge 0$).",
+            "**Dạng 2:** $\\sqrt{f(x)} = g(x) \\Leftrightarrow \\begin{cases} g(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 26)",
+              "prompt": "Giải phương trình $\\sqrt{2x^2 - 3x - 5} = x - 1$.",
+              "solution": "Bình phương hai vế: $2x^2 - 3x - 5 = x^2 - 2x + 1 \\Leftrightarrow x^2 - x - 6 = 0 \\Leftrightarrow x = 3$ hoặc $x = -2$.\nThử điều kiện $x - 1 \\ge 0 \\Leftrightarrow x \\ge 1$: nhận $x = 3$, loại $x = -2$ (nghiệm ngoại lai)."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên đặt điều kiện vế phải $g(x) \\ge 0$ hoặc quên thử lại nghiệm vào phương trình gốc dẫn đến nhận nghiệm ngoại lai."
+      ],
+      "quickCheck": [
+        {
+          "question": "Phương trình $\\sqrt{x^2 + 3x + 2} = x - 2$ có bao nhiêu nghiệm?",
+          "options": [
+            "$0$ nghiệm",
+            "$1$ nghiệm",
+            "$2$ nghiệm"
+          ],
+          "answerIndex": 0,
+          "explain": "Bình phương: $x^2+3x+2 = x^2-4x+4 \\Rightarrow 7x = 2 \\Rightarrow x = \\frac{2}{7}$, không thỏa $x - 2 \\ge 0$ nên vô nghiệm."
+        }
+      ]
+    },
+    {
+      "id": "l-19",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 30,
+      "chapter": "Chương VII • Phương pháp tọa độ trong mặt phẳng",
+      "title": "Bài 19. Phương trình đường thẳng",
+      "sgkPages": "Trang 30 – 35",
+      "terms": [
+        "Vectơ pháp tuyến $\\vec{n}$",
+        "Vectơ chỉ phương $\\vec{u}$",
+        "Phương trình tổng quát",
+        "Phương trình tham số"
+      ],
+      "objectives": [
+        "Lập được phương trình tổng quát và phương trình tham số của đường thẳng.",
+        "Chuyển đổi linh hoạt giữa vectơ pháp tuyến và vectơ chỉ phương."
+      ],
+      "sections": [
+        {
+          "heading": "1. Phương trình tổng quát và phương trình tham số",
+          "keyBoxes": [
+            "**Phương trình tổng quát:** Đi qua $M_0(x_0; y_0)$ và có VTPT $\\vec{n} = (a; b)$:\n$$a(x - x_0) + b(y - y_0) = 0 \\iff ax + by + c = 0.$$",
+            "**Phương trình tham số:** Đi qua $M_0(x_0; y_0)$ và có VTCP $\\vec{u} = (u_1; u_2)$:\n$$\\begin{cases} x = x_0 + u_1 t \\\\ y = y_0 + u_2 t \\end{cases} \\quad (t \\in \\mathbb{R}).$$",
+            "**Liên hệ $\\vec{n}$ và $\\vec{u}$:** Nếu $\\vec{n} = (a; b)$ là VTPT thì $\\vec{u} = (-b; a)$ hoặc $(b; -a)$ là VTCP."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 32)",
+              "prompt": "Viết phương trình tổng quát của đường thẳng đi qua $A(1; 2)$ và nhận $\\vec{n} = (3; -4)$ làm VTPT.",
+              "solution": "$3(x - 1) - 4(y - 2) = 0 \\Leftrightarrow 3x - 4y + 5 = 0$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Lấy nhầm vectơ chỉ phương lắp trực tiếp vào công thức phương trình tổng quát $a(x-x_0)+b(y-y_0)=0$ mà không đổi sang VTPT."
+      ],
+      "quickCheck": [
+        {
+          "question": "Đường thẳng $d: 2x - 5y + 7 = 0$ có một vectơ chỉ phương là:",
+          "options": [
+            "$(2; -5)$",
+            "$(5; 2)$",
+            "$(5; -2)$"
+          ],
+          "answerIndex": 1,
+          "explain": "VTPT là $\\vec{n} = (2; -5)$ nên VTCP là $\\vec{u} = (5; 2)$ (vì $\\vec{n}\\cdot\\vec{u} = 0$)."
+        }
+      ]
+    },
+    {
+      "id": "l-20",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 36,
+      "chapter": "Chương VII • Phương pháp tọa độ trong mặt phẳng",
+      "title": "Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "sgkPages": "Trang 36 – 42",
+      "terms": [
+        "Vị trí tương đối (cắt, song song, trùng)",
+        "Góc giữa hai đường thẳng",
+        "Khoảng cách từ điểm đến đường thẳng"
+      ],
+      "objectives": [
+        "Xét vị trí tương đối và tính góc giữa hai đường thẳng trong mặt phẳng tọa độ.",
+        "Tính khoảng cách từ một điểm đến một đường thẳng."
+      ],
+      "sections": [
+        {
+          "heading": "1. Góc và khoảng cách trong mặt phẳng Oxy",
+          "keyBoxes": [
+            "**Góc giữa hai đường thẳng $\\Delta_1, \\Delta_2$** có VTPT $\\vec{n}_1 = (a_1; b_1)$, $\\vec{n}_2 = (a_2; b_2)$:\n$$\\cos(\\Delta_1, \\Delta_2) = \\frac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2 + b_1^2}\\cdot\\sqrt{a_2^2 + b_2^2}} \\in [0; 1].$$",
+            "**Khoảng cách từ $M(x_0; y_0)$ đến $\\Delta: ax + by + c = 0$:**\n$$d(M, \\Delta) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}.$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 40)",
+              "prompt": "Tính khoảng cách từ $M(1; -2)$ đến đường thẳng $\\Delta: 3x - 4y + 4 = 0$.",
+              "solution": "$d(M, \\Delta) = \\frac{|3\\cdot 1 - 4(-2) + 4|}{\\sqrt{3^2 + (-4)^2}} = \\frac{|3 + 8 + 4|}{5} = \\frac{15}{5} = 3$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên dấu giá trị tuyệt đối trên tử số khi tính góc giữa hai đường thẳng (góc giữa hai đường thẳng luôn nằm trong $[0^\\circ; 90^\\circ]$ nên $\\cos \\ge 0$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Khoảng cách từ gốc tọa độ $O(0;0)$ đến đường thẳng $d: 6x + 8y - 20 = 0$ bằng:",
+          "options": [
+            "$2$",
+            "$20$",
+            "$10$"
+          ],
+          "answerIndex": 0,
+          "explain": "$d(O, d) = \\frac{|-20|}{\\sqrt{6^2 + 8^2}} = \\frac{20}{10} = 2$."
+        }
+      ]
+    },
+    {
+      "id": "l-21",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 43,
+      "chapter": "Chương VII • Phương pháp tọa độ trong mặt phẳng",
+      "title": "Bài 21. Đường tròn trong mặt phẳng tọa độ",
+      "sgkPages": "Trang 43 – 47",
+      "terms": [
+        "Phương trình đường tròn",
+        "Tâm $I(a; b)$, bán kính $R$",
+        "Phương trình tiếp tuyến tại điểm $M_0$"
+      ],
+      "objectives": [
+        "Xác định tâm, bán kính từ phương trình đường tròn ở cả dạng chính tắc và dạng khai triển.",
+        "Viết phương trình tiếp tuyến của đường tròn tại một điểm thuộc đường tròn."
+      ],
+      "sections": [
+        {
+          "heading": "1. Phương trình đường tròn và tiếp tuyến",
+          "keyBoxes": [
+            "**Dạng chính tắc:** $(x - a)^2 + (y - b)^2 = R^2$ có tâm $I(a; b)$, bán kính $R$.",
+            "**Dạng khai triển:** $x^2 + y^2 - 2ax - 2by + c = 0$ là đường tròn khi $a^2 + b^2 - c > 0$, tâm $I(a; b)$ và $R = \\sqrt{a^2 + b^2 - c}$.",
+            "**Tiếp tuyến tại $M_0(x_0; y_0) \\in (C)$:** $(x_0 - a)(x - x_0) + (y_0 - b)(y - y_0) = 0$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 45)",
+              "prompt": "Tìm tâm và bán kính đường tròn $(C): x^2 + y^2 - 6x + 4y - 3 = 0$.",
+              "solution": "Ta có $a = 3, b = -2, c = -3 \\Rightarrow I(3; -2)$ và $R = \\sqrt{3^2 + (-2)^2 - (-3)} = \\sqrt{16} = 4$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên chia cho $-2$ khi tìm tâm $I(a; b)$ từ dạng khai triển $x^2 + y^2 - 2ax - 2by + c = 0$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Đường tròn $(x + 2)^2 + (y - 5)^2 = 9$ có tâm $I$ và bán kính $R$ là:",
+          "options": [
+            "$I(-2; 5), R = 3$",
+            "$I(2; -5), R = 3$",
+            "$I(-2; 5), R = 9$"
+          ],
+          "answerIndex": 0,
+          "explain": "So sánh với $(x-a)^2 + (y-b)^2 = R^2$ được $a = -2, b = 5, R = \\sqrt{9} = 3$."
+        }
+      ]
+    },
+    {
+      "id": "l-22",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 48,
+      "chapter": "Chương VII • Phương pháp tọa độ trong mặt phẳng",
+      "title": "Bài 22. Ba đường conic",
+      "sgkPages": "Trang 48 – 57",
+      "terms": [
+        "Elip",
+        "Hypebol",
+        "Parabol",
+        "Tiêu điểm, tiêu cự",
+        "Đường chuẩn"
+      ],
+      "objectives": [
+        "Nhận biết phương trình chính tắc của Elip, Hypebol, Parabol và tìm tiêu điểm, tiêu cự, bán trục."
+      ],
+      "sections": [
+        {
+          "heading": "1. Phương trình chính tắc của ba đường conic",
+          "keyBoxes": [
+            "**Elip:** $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\ (a > b > 0)$, tiêu cự $2c$ với $c^2 = a^2 - b^2$; định nghĩa $MF_1 + MF_2 = 2a$.",
+            "**Hypebol:** $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1\\ (a, b > 0)$, tiêu cự $2c$ với $c^2 = a^2 + b^2$; định nghĩa $|MF_1 - MF_2| = 2a$.",
+            "**Parabol:** $y^2 = 2px\\ (p > 0)$, tiêu điểm $F\\left(\\frac{p}{2}; 0\\right)$, đường chuẩn $\\Delta: x = -\\frac{p}{2}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 50)",
+              "prompt": "Tìm tiêu cự của elip $(E): \\frac{x^2}{25} + \\frac{y^2}{9} = 1$.",
+              "solution": "Ta có $a^2 = 25, b^2 = 9 \\Rightarrow c = \\sqrt{25 - 9} = 4$. Vậy tiêu cự $2c = 8$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm hệ thức $c^2$: với **Elip** là $c^2 = a^2 - b^2$ (vì $a > c$), còn với **Hypebol** là $c^2 = a^2 + b^2$ (vì $c > a$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Parabol $y^2 = 8x$ có tiêu điểm $F$ là:",
+          "options": [
+            "$F(2; 0)$",
+            "$F(4; 0)$",
+            "$F(8; 0)$"
+          ],
+          "answerIndex": 0,
+          "explain": "$2p = 8 \\Rightarrow p = 4 \\Rightarrow F\\left(\\frac{p}{2}; 0\\right) = (2; 0)$."
+        }
+      ]
+    },
+    {
+      "id": "l-23",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 60,
+      "chapter": "Chương VIII • Đại số tổ hợp",
+      "title": "Bài 23. Quy tắc đếm",
+      "sgkPages": "Trang 60 – 65",
+      "terms": [
+        "Quy tắc cộng",
+        "Quy tắc nhân",
+        "Sơ đồ hình cây"
+      ],
+      "objectives": [
+        "Phân biệt chính xác khi nào dùng quy tắc cộng (chia trường hợp rời nhau) và khi nào dùng quy tắc nhân (nhiều công đoạn liên tiếp)."
+      ],
+      "sections": [
+        {
+          "heading": "1. Quy tắc cộng và Quy tắc nhân",
+          "keyBoxes": [
+            "**Quy tắc cộng:** Công việc hoàn thành bởi **một trong hai phương án** loại trừ nhau (phương án 1 có $m$ cách, phương án 2 có $n$ cách) $\\Rightarrow$ có $m + n$ cách.",
+            "**Quy tắc nhân:** Công việc gồm **hai công đoạn liên tiếp** (công đoạn 1 có $m$ cách, ứng với mỗi cách công đoạn 2 có $n$ cách) $\\Rightarrow$ có $m \\cdot n$ cách."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 62)",
+              "prompt": "Một thực đơn có 4 món chính và 3 món tráng miệng. Có bao nhiêu cách chọn một suất ăn gồm 1 món chính và 1 món tráng miệng?",
+              "solution": "Chọn món chính (4 cách), tiếp theo chọn món tráng miệng (3 cách). Theo quy tắc nhân có $4 \\cdot 3 = 12$ cách."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm cộng với nhân: cứ tách theo \"hoặc\" (từng trường hợp đã xong việc) thì **cộng**, theo \"và\" (từng bước liên tiếp mới xong việc) thì **nhân**."
+      ],
+      "quickCheck": [
+        {
+          "question": "Từ các chữ số $\\{1, 2, 3, 4, 5\\}$ lập được bao nhiêu số có 2 chữ số khác nhau?",
+          "options": [
+            "$9$",
+            "$20$",
+            "$25$"
+          ],
+          "answerIndex": 1,
+          "explain": "Chữ số hàng chục có 5 cách, hàng đơn vị (khác chục) có 4 cách $\\Rightarrow 5 \\cdot 4 = 20$ số."
+        }
+      ]
+    },
+    {
+      "id": "l-24",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 66,
+      "chapter": "Chương VIII • Đại số tổ hợp",
+      "title": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp",
+      "sgkPages": "Trang 66 – 71",
+      "terms": [
+        "Hoán vị $P_n$",
+        "Chỉnh hợp $A_n^k$",
+        "Tổ hợp $C_n^k$",
+        "Tính thứ tự"
+      ],
+      "objectives": [
+        "Phân biệt và tính thành thạo $P_n$, $A_n^k$, $C_n^k$ trong các bài toán chọn người, lập số, hình học."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức và dấu hiệu nhận biết $P_n, A_n^k, C_n^k$",
+          "keyBoxes": [
+            "**Hoán vị** (sắp xếp hết $n$ phần tử): $P_n = n!$.",
+            "**Chỉnh hợp** (chọn $k$ từ $n$ và **có phân biệt thứ tự**): $A_n^k = \\frac{n!}{(n - k)!}$.",
+            "**Tổ hợp** (chọn $k$ từ $n$ và **không phân biệt thứ tự**): $C_n^k = \\frac{n!}{k!(n - k)!}$.",
+            "**Tính chất hay dùng:** $C_n^k = C_n^{n-k}$ và $C_n^k + C_n^{k+1} = C_{n+1}^{k+1}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 69)",
+              "prompt": "Một lớp có 10 học sinh. Có bao nhiêu cách chọn (a) 3 bạn làm lớp trưởng, lớp phó, bí thư; (b) 3 bạn đi trực nhật?",
+              "solution": "- (a) Có phân biệt chức vụ (có thứ tự): $A_{10}^3 = 10\\cdot 9\\cdot 8 = 720$ cách.\n- (b) Không phân biệt thứ tự: $C_{10}^3 = \\frac{10\\cdot 9\\cdot 8}{6} = 120$ cách."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Dùng nhầm $A_n^k$ khi đề chỉ hỏi chọn tập con/nhóm (như chọn 3 điểm tạo tam giác, chọn 2 viên bi cùng lúc phải dùng $C_n^k$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Số cách chọn 2 học sinh từ 8 học sinh đi dự hội thảo (vai trò như nhau) là:",
+          "options": [
+            "$C_8^2 = 28$",
+            "$A_8^2 = 56$",
+            "$P_8 = 8!$"
+          ],
+          "answerIndex": 0,
+          "explain": "Vai trò như nhau nên không kể thứ tự: $C_8^2 = \\frac{8\\cdot 7}{2} = 28$."
+        }
+      ]
+    },
+    {
+      "id": "l-25",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 72,
+      "chapter": "Chương VIII • Đại số tổ hợp",
+      "title": "Bài 25. Nhị thức Newton",
+      "sgkPages": "Trang 72 – 75",
+      "terms": [
+        "Khai triển nhị thức Newton",
+        "Tam giác Pascal",
+        "Số hạng tổng quát"
+      ],
+      "objectives": [
+        "Khai triển được $(a+b)^n$ với $n=4, 5$ và tìm hệ số của số hạng chứa $x^k$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức nhị thức Newton & Tam giác Pascal",
+          "keyBoxes": [
+            "**Công thức khai triển:** $$(a + b)^n = \\sum_{k=0}^{n} C_n^k a^{n-k} b^k$$ (có $n + 1$ số hạng; hệ số đối xứng theo tam giác Pascal).",
+            "**Với $n = 4$:** $(a+b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$.\n**Với $n = 5$:** $(a+b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 74)",
+              "prompt": "Tìm hệ số của $x^3$ trong khai triển $(x - 2)^5$.",
+              "solution": "Số hạng tổng quát: $C_5^k x^{5-k}(-2)^k$. Cần $5 - k = 3 \\Rightarrow k = 2$.\nHệ số là $C_5^2(-2)^2 = 10 \\cdot 4 = 40$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên mang theo dấu trừ $(-2)^k$ khi khai triển $(a - b)^n$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Hệ số của $x^2$ trong khai triển $(x + 3)^4$ là:",
+          "options": [
+            "$6$",
+            "$54$",
+            "$18$"
+          ],
+          "answerIndex": 1,
+          "explain": "Số hạng chứa $x^2$ là $C_4^2 x^2 \\cdot 3^2 = 6 \\cdot 9 x^2 = 54x^2$."
+        }
+      ]
+    },
+    {
+      "id": "l-26",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 77,
+      "chapter": "Chương IX • Tính xác suất theo định nghĩa cổ điển",
+      "title": "Bài 26. Biến cố và định nghĩa cổ điển của xác suất",
+      "sgkPages": "Trang 77 – 82",
+      "terms": [
+        "Phép thử ngẫu nhiên",
+        "Không gian mẫu $\\Omega$",
+        "Biến cố $A$, biến cố đối $\\overline{A}$",
+        "Xác suất cổ điển $P(A)$"
+      ],
+      "objectives": [
+        "Mô tả không gian mẫu $\\Omega$, biến cố thuận lợi và tính xác suất cổ điển $P(A) = \\frac{n(A)}{n(\\Omega)}$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Không gian mẫu, biến cố và công thức cổ điển",
+          "keyBoxes": [
+            "**Định nghĩa cổ điển** (khi các kết quả đồng khả năng): $$P(A) = \\frac{n(A)}{n(\\Omega)}, \\qquad 0 \\le P(A) \\le 1.$$",
+            "**Biến cố đối:** $\\overline{A} = \\Omega \\setminus A$ và $P(\\overline{A}) = 1 - P(A)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 80)",
+              "prompt": "Gieo 2 con xúc xắc cân đối. Tính xác suất để tổng số chấm bằng 7.",
+              "solution": "$n(\\Omega) = 6\\cdot 6 = 36$. Các cặp có tổng 7: $(1;6),(2;5),(3;4),(4;3),(5;2),(6;1) \\Rightarrow n(A) = 6$.\nVậy $P(A) = \\frac{6}{36} = \\frac{1}{6}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Áp dụng công thức $n(A)/n(\\Omega)$ khi các kết quả trong $\\Omega$ không đồng khả năng (ví dụ gieo 2 xúc xắc mà xem $(1;2)$ và $(2;1)$ là một)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Tung 2 đồng xu cân đối. Xác suất xuất hiện ít nhất 1 mặt sấp là:",
+          "options": [
+            "$\\frac{1}{4}$",
+            "$\\frac{1}{2}$",
+            "$\\frac{3}{4}$"
+          ],
+          "answerIndex": 2,
+          "explain": "$\\Omega = \\{SS, SN, NS, NN\\}$, biến cố đối là $\\{NN\\}$ có xác suất $\\frac{1}{4} \\Rightarrow P = 1 - \\frac{1}{4} = \\frac{3}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "l-27",
+      "grade": 10,
+      "volume": "Tập 2",
+      "textbookId": "sgk-10-2",
+      "sgkPageStart": 83,
+      "chapter": "Chương IX • Tính xác suất theo định nghĩa cổ điển",
+      "title": "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển",
+      "sgkPages": "Trang 83 – 87",
+      "terms": [
+        "Tổ hợp trong tính xác suất",
+        "Phương pháp biến cố đối",
+        "Tần suất thực nghiệm"
+      ],
+      "objectives": [
+        "Kết hợp quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp và biến cố đối để tính xác suất.",
+        "Hiểu mối liên hệ giữa tần suất thực nghiệm (khi số phép thử $N$ lớn) và xác suất lí thuyết."
+      ],
+      "sections": [
+        {
+          "heading": "1. Chiến lược tính xác suất bằng tổ hợp & biến cố đối",
+          "keyBoxes": [
+            "Khi chọn đồng thời $k$ vật từ $n$ vật: $n(\\Omega) = C_n^k$.",
+            "**Mẹo \"ít nhất 1\":** Khi đề yêu cầu tính xác suất có \"ít nhất 1...\", hãy tính xác suất của **biến cố đối** (\"không có... nào\") rồi lấy $1 - P(\\overline{A})$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 85)",
+              "prompt": "Một hộp có 5 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên 3 bi. Tính xác suất lấy được ít nhất 1 bi đỏ.",
+              "solution": "$n(\\Omega) = C_9^3 = 84$. Biến cố đối $\\overline{A}$: \"cả 3 bi đều xanh\" $\\Rightarrow n(\\overline{A}) = C_4^3 = 4$.\nVậy $P(A) = 1 - \\frac{4}{84} = \\frac{20}{21}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Đếm $n(\\Omega)$ có thứ tự (dùng $A_n^k$) nhưng lại đếm $n(A)$ không thứ tự (dùng $C_n^k$) — tử và mẫu phải cùng một cách đếm!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Hộp có 6 bi trắng, 4 bi đen. Chọn ngẫu nhiên 2 bi. Xác suất để 2 bi cùng màu là:",
+          "options": [
+            "$\\frac{7}{15}$",
+            "$\\frac{8}{15}$",
+            "$\\frac{1}{3}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$n(\\Omega) = C_{10}^2 = 45$; $n(A) = C_6^2 + C_4^2 = 15 + 6 = 21 \\Rightarrow P(A) = \\frac{21}{45} = \\frac{7}{15}$."
+        }
+      ]
+    }
+  ]
+}

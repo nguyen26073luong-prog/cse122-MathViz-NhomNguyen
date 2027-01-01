@@ -83,7 +83,7 @@
               <option value="Giải tích">Giải tích</option>
               <option value="Đại số">Đại số</option>
               <option value="Hình học">Hình học</option>
-              <option value="Xác suất - Thống kê">Xác suất - Thống kê</option>
+              <option value="Xác suất &amp; Thống kê">Xác suất &amp; Thống kê</option>
             </select>
             <select id="topicStatusFilter" class="form-select" aria-label="Lọc theo trạng thái">
               <option value="all">Tất cả trạng thái</option>
@@ -114,7 +114,10 @@
         <article class="state-card state-card--empty" aria-label="Trạng thái danh sách rỗng">
           <h2 class="state-title">Chưa có chuyên đề nào phù hợp</h2>
           <p class="state-desc">Hãy thêm chuyên đề mới hoặc xóa bộ lọc khối lớp / phân môn.</p>
-          <button type="button" class="btn btn-primary btn-sm" id="topicEmptyAddBtn">+ Thêm chuyên đề</button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline btn-sm" id="topicEmptyResetBtn">Xóa bộ lọc</button>
+            <button type="button" class="btn btn-primary btn-sm" id="topicEmptyAddBtn">+ Thêm chuyên đề</button>
+          </div>
         </article>
         <article class="state-card state-card--error" role="alert" aria-label="Trạng thái báo lỗi">
           <h2 class="state-title">Không thể tải danh mục chuyên đề</h2>
@@ -152,7 +155,7 @@
               <option value="Giải tích">Giải tích</option>
               <option value="Đại số">Đại số</option>
               <option value="Hình học">Hình học</option>
-              <option value="Xác suất - Thống kê">Xác suất - Thống kê</option>
+              <option value="Xác suất &amp; Thống kê">Xác suất &amp; Thống kê</option>
             </select>
           </div>
         </div>
