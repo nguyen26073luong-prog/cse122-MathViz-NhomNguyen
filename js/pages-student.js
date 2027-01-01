@@ -2192,18 +2192,7 @@
     const openSgkJsonQuickBtn = document.getElementById("openSgkJsonQuickBtn");
     const lessonPracticeLink = document.getElementById("lessonPracticeLink");
 
-    const sgkModeJsonBtn = document.getElementById("sgkModeJsonBtn");
-    const sgkModeDriveBtn = document.getElementById("sgkModeDriveBtn");
-    const sgkJsonView = document.getElementById("sgkJsonView");
-    const sgkDriveView = document.getElementById("sgkDriveView");
-    const sgkSearchInput = document.getElementById("sgkSearchInput");
     const sgkJsonContainer = document.getElementById("sgkJsonContainer");
-
-    const sgkPageInput = document.getElementById("sgkPageInput");
-    const sgkGoPageBtn = document.getElementById("sgkGoPageBtn");
-    const sgkNewTabLink = document.getElementById("sgkNewTabLink");
-    const sgkPdfFrame = document.getElementById("sgkPdfFrame");
-    const sgkPdfNotice = document.getElementById("sgkPdfNotice");
 
     const explorerSelect = document.getElementById("labExplorerSelect");
     const resetBtn = document.getElementById("labResetBtn");
@@ -2218,15 +2207,10 @@
 
     const api = getApi();
     let dbLessons = [];
-    let dbTextbooks = [];
     if (api) {
       try {
-        const [resLessons, resTextbooks] = await Promise.all([
-          api.getAll("lessons", { includeDeleted: true }),
-          api.getAll("textbooks"),
-        ]);
+        const resLessons = await api.getAll("lessons", { includeDeleted: true });
         if (Array.isArray(resLessons)) dbLessons = resLessons;
-        if (Array.isArray(resTextbooks)) dbTextbooks = resTextbooks;
       } catch {}
     }
 
@@ -2420,11 +2404,7 @@
       });
     };
 
-    let sgkViewMode = "json";
     let currentSgkLesson = null;
-    let currentMatchedLesson = null;
-    let currentActiveTool = null;
-    let driveIframeLoadedForId = null;
     const sgkGradeCache = {};
 
     const renderKatexMath = (el) => {
@@ -2469,7 +2449,7 @@
     const renderSgkJsonContent = (sgkLesson, query = "") => {
       if (!sgkJsonContainer) return;
       if (!sgkLesson) {
-        sgkJsonContainer.innerHTML = `<p class="text-muted m-0">Đang cập nhật nội dung SGK chắt lọc cho bài học này. Bạn có thể mở tab <strong>"Xem PDF gốc (Drive)"</strong> để xem trang sách gốc.</p>`;
+        sgkJsonContainer.innerHTML = `<p class="text-muted m-0">Đang cập nhật nội dung kiến thức cho bài học này.</p>`;
         return;
       }
 
@@ -2573,52 +2553,7 @@
       renderKatexMath(sgkJsonContainer);
     };
 
-    const loadDrivePdfLazy = async (matchedLesson, tool) => {
-      if (!sgkPdfFrame || !sgkPdfNotice || !tool) return;
-      const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
-      const tbById = matchedLesson?.textbookId
-        ? dbTextbooks.find((tb) => String(tb.id) === String(matchedLesson.textbookId))
-        : null;
-      const fallbackTb = tbById || dbTextbooks.find((tb) => Number(tb.grade) === gradeNum) || dbTextbooks[0] || null;
-      const baseUrl = matchedLesson?.pdfUrl || matchedLesson?.sgkPdfPath || fallbackTb?.pdfPath || "";
-      const page = matchedLesson?.sgkPage || currentSgkLesson?.sgkPageStart || 1;
-      if (sgkPageInput) sgkPageInput.value = page;
-
-      const isDrive = isDrivePreviewUrl(baseUrl);
-      const openUrl = isDrive ? (matchedLesson?.pdfViewUrl || fallbackTb?.pdfViewUrl || toDriveViewUrl(baseUrl)) : `${encodeURI(baseUrl)}#page=${page}`;
-      if (sgkNewTabLink) {
-        if (baseUrl) {
-          sgkNewTabLink.href = openUrl;
-          sgkNewTabLink.classList.remove("is-hidden");
-        } else {
-          sgkNewTabLink.href = "#";
-          sgkNewTabLink.classList.add("is-hidden");
-        }
-      }
-
-      if (sgkViewMode !== "drive") return;
-      const targetKey = `${matchedLesson?.id || tool.id}:${baseUrl}:${page}`;
-      if (driveIframeLoadedForId === targetKey) return;
-
-      const available = baseUrl ? await checkPdfAvailable(baseUrl) : false;
-      if (available) {
-        const iframeUrl = isDrive ? baseUrl : `${encodeURI(baseUrl)}#page=${page}`;
-        sgkPdfFrame.src = iframeUrl;
-        sgkPdfFrame.classList.remove("is-hidden");
-        sgkPdfNotice.textContent = isDrive
-          ? `Đang mở SGK (${fallbackTb?.title || tool.grade}) từ Google Drive — nội dung bài bắt đầu ở trang ${page}.`
-          : `Đang mở SGK (${tool.grade}) trang ${page}.`;
-        driveIframeLoadedForId = targetKey;
-      } else {
-        sgkPdfFrame.src = "about:blank";
-        sgkPdfFrame.classList.add("is-hidden");
-        sgkPdfNotice.textContent = `Tệp SGK gốc (${tool.grade}, trang ${page}) chưa khả dụng trực tiếp. Bạn hãy dùng tab "SGK JSON (Tải tức thì)" để đọc đầy đủ kiến thức & công thức LaTeX.`;
-      }
-    };
-
     const updatePdfPanel = async (matchedLesson, tool) => {
-      currentMatchedLesson = matchedLesson;
-      currentActiveTool = tool;
       const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
       const targetLid = matchedLesson ? String(matchedLesson.id) : String(tool.lessonId || tool.id);
       const gradeMap = await loadSgkGradeData(gradeNum);
@@ -2631,30 +2566,9 @@
           lessonSgkPageBadge.classList.add("is-hidden");
         }
       }
-      if (sgkSearchInput) sgkSearchInput.value = "";
       renderSgkJsonContent(currentSgkLesson, "");
-      await loadDrivePdfLazy(matchedLesson, tool);
     };
 
-    const setSgkViewMode = (mode) => {
-      sgkViewMode = mode;
-      const isJson = mode === "json";
-      sgkJsonView?.classList.toggle("is-hidden", !isJson);
-      sgkDriveView?.classList.toggle("is-hidden", isJson);
-      sgkModeJsonBtn?.classList.toggle("btn-primary", isJson);
-      sgkModeJsonBtn?.classList.toggle("btn-outline", !isJson);
-      sgkModeDriveBtn?.classList.toggle("btn-primary", !isJson);
-      sgkModeDriveBtn?.classList.toggle("btn-outline", isJson);
-      if (!isJson && currentActiveTool) {
-        loadDrivePdfLazy(currentMatchedLesson, currentActiveTool);
-      }
-    };
-
-    sgkModeJsonBtn?.addEventListener("click", () => setSgkViewMode("json"));
-    sgkModeDriveBtn?.addEventListener("click", () => setSgkViewMode("drive"));
-    sgkSearchInput?.addEventListener("input", () => {
-      renderSgkJsonContent(currentSgkLesson, sgkSearchInput.value);
-    });
     sgkJsonContainer?.addEventListener("click", (e) => {
       const solBtn = e.target.closest(".js-toggle-sgk-sol");
       if (solBtn) {
@@ -2778,21 +2692,7 @@
     });
     openSgkJsonQuickBtn?.addEventListener("click", () => {
       switchLeftTab("pdf");
-      setSgkViewMode("json");
       if (sgkJsonContainer) renderKatexMath(sgkJsonContainer);
-    });
-
-    sgkGoPageBtn?.addEventListener("click", () => {
-      const p = Math.max(1, parseInt(sgkPageInput?.value || "1", 10));
-      const base = (sgkPdfFrame?.src || "").split("#")[0];
-      if (!base) return;
-      if (isDrivePreviewUrl(base)) {
-        showToast(`Trình xem Google Drive không hỗ trợ nhảy trang tự động — hãy cuộn tới trang ${p} trong khung PDF hoặc bấm "Mở tab mới ↗".`, "info");
-        return;
-      }
-      const full = `${base}#page=${p}`;
-      sgkPdfFrame.src = full;
-      if (sgkNewTabLink) sgkNewTabLink.href = full;
     });
 
     gradeFilter?.addEventListener("change", () => {
