@@ -971,13 +971,8 @@
 
   /* ==================== 5. mock-exam.html ==================== */
   async function initMockExamPage() {
-    const omrGrid = document.getElementById("omrGrid");
-    if (!omrGrid) return;
-
-    const modePdfBtn = document.getElementById("modePdfBtn");
-    const modeMcqBtn = document.getElementById("modeMcqBtn");
     const pdfPanel = document.getElementById("pdfExamPanel");
-    const mcqPanel = document.getElementById("mcqExamPanel");
+    if (!pdfPanel) return;
 
     const pdfGradeFilter = document.getElementById("pdfExamGradeFilter");
     const pdfTermFilter = document.getElementById("pdfExamTermFilter");
@@ -993,8 +988,6 @@
     const pdfAnswerSheet = document.getElementById("pdfAnswerSheet");
     const submitPdfExamBtn = document.getElementById("submitPdfExamBtn");
 
-    const mcqPagination = document.getElementById("mcqPagination");
-    const mcqQuestionsList = document.getElementById("mcqQuestionsList");
     const timerEl = document.getElementById("examTimer");
     const answeredEl = document.getElementById("answeredCount");
     const submitBtn = document.getElementById("submitExamBtn");
@@ -1002,46 +995,22 @@
     const scoreTitle = document.getElementById("examScoreTitle");
     const scoreMeta = document.getElementById("examScoreMeta");
     const scoreBreakdown = document.getElementById("examScoreBreakdown");
-    const mockPageTitle = document.getElementById("mockPageTitle");
-    const mockPageSubtitle = document.getElementById("mockPageSubtitle");
     const mockConfirmTitle = document.getElementById("mockConfirmTitle");
     const mockConfirmMessage = document.getElementById("mockConfirmMessage");
     const mockConfirmSubmitBtn = document.getElementById("mockConfirmSubmitBtn");
 
-    let pendingConfirmMode = null;
     let pdfResultState = null;
-    let mcqResultState = null;
 
     const api = getApi();
     let pdfExams = buildSamplePdfExams();
-    let mcqBank = [];
 
     if (api) {
       try {
-        const [dbPdfs, dbQs] = await Promise.all([
-          api.getAll("pdfExams"),
-          api.getAll("questions"),
-        ]);
+        const dbPdfs = await api.getAll("pdfExams");
         if (Array.isArray(dbPdfs) && dbPdfs.length > 0) pdfExams = dbPdfs;
-        if (Array.isArray(dbQs) && dbQs.length > 0) mcqBank = dbQs;
       } catch {}
     }
-    if (mcqBank.length === 0) mcqBank = FALLBACK_QUESTIONS;
 
-    const total = 50;
-    const examQuestions = Array.from({ length: total }, (_, idx) => {
-      const base = mcqBank[idx % mcqBank.length];
-      return {
-        num: idx + 1,
-        id: base.id || `q-${idx + 1}`,
-        content: base.content,
-        options: Array.isArray(base.options) && base.options.length === 4 ? base.options : ["0", "1", "2", "3"],
-        correctAnswer: getQuestionCorrectAnswer(base) || "A",
-        dangBai: base.dangBai || "tong_hop",
-      };
-    });
-
-    let activeMode = "pdf";
     let currentPdfExam = pdfExams[0];
     let currentPdfAvailable = false;
     let pdfSubmitted = false;
@@ -1115,12 +1084,12 @@
 
     const syncSubmitBtnDisabled = () => {
       if (submitBtn) {
-        submitBtn.disabled = activeMode === "pdf" ? pdfSubmitted : submitted;
+        submitBtn.disabled = pdfSubmitted;
       }
     };
 
     const renderResultBox = () => {
-      const state = activeMode === "pdf" ? pdfResultState : mcqResultState;
+      const state = pdfResultState;
       if (!resultBox) return;
       if (!state) {
         resultBox.classList.add("is-hidden");
@@ -1252,13 +1221,8 @@
 
     const updateAnsweredCount = () => {
       if (!answeredEl) return;
-      if (activeMode === "pdf") {
-        const meta = getPdfExamMeta(currentPdfExam);
-        answeredEl.textContent = `Đã trả lời: ${countPdfAnswered()} / ${meta.totalItems}`;
-      } else {
-        const count = answers.filter(Boolean).length;
-        answeredEl.textContent = `Đã tô: ${count} / ${total}`;
-      }
+      const meta = getPdfExamMeta(currentPdfExam);
+      answeredEl.textContent = `Đã trả lời: ${countPdfAnswered()} / ${meta.totalItems}`;
     };
 
     const updateMockPdfViewer = async () => {
@@ -1295,7 +1259,7 @@
               Cấu trúc: <strong>${meta.p1Count} TN</strong> + <strong>${meta.p2Count} Đúng/Sai</strong> + <strong>${meta.p3Count} Trả lời ngắn</strong>.
             </p>
             <p class="text-muted m-0">
-              <em>Tệp PDF gốc chưa khả dụng ngoại tuyến. Bạn vẫn có thể điền phiếu trả lời bên cạnh để chấm điểm tự động, hoặc chuyển sang tab <strong>"Đề trắc nghiệm 50 câu"</strong>.</em>
+              <em>Tệp PDF gốc chưa khả dụng ngoại tuyến. Bạn vẫn có thể điền phiếu trả lời bên cạnh để chấm điểm tự động.</em>
             </p>
           `;
         }
@@ -1304,35 +1268,6 @@
         }
       }
     };
-
-    const switchMode = (mode) => {
-      activeMode = mode;
-      const isPdf = mode === "pdf";
-      pdfPanel?.classList.toggle("is-hidden", !isPdf);
-      mcqPanel?.classList.toggle("is-hidden", isPdf);
-      modePdfBtn?.classList.toggle("btn-primary", isPdf);
-      modePdfBtn?.classList.toggle("btn-outline", !isPdf);
-      modePdfBtn?.classList.remove("btn-secondary");
-      modeMcqBtn?.classList.toggle("btn-primary", !isPdf);
-      modeMcqBtn?.classList.toggle("btn-outline", isPdf);
-      modeMcqBtn?.classList.remove("btn-secondary");
-      if (mockPageTitle) {
-        mockPageTitle.textContent = isPdf
-          ? "Kho 60 đề thi thử PDF chuẩn Bộ GD&ĐT"
-          : "Phòng thi thử THPT Quốc gia — 50 câu / 90 phút";
-      }
-      if (mockPageSubtitle) {
-        mockPageSubtitle.textContent = isPdf
-          ? "Xem đề PDF trực tuyến và điền phiếu trả lời tự động sinh đúng theo cấu trúc từng đề (TN / Đúng-Sai / Trả lời ngắn). Chấm điểm tự động chuẩn Bộ GD&ĐT 2025."
-          : "Tô đáp án trên phiếu OMR tương ứng. Hệ thống sẽ cảnh báo nếu còn câu bỏ trống.";
-      }
-      renderResultBox();
-      updateAnsweredCount();
-      syncSubmitBtnDisabled();
-    };
-
-    modePdfBtn?.addEventListener("click", () => switchMode("pdf"));
-    modeMcqBtn?.addEventListener("click", () => switchMode("mcq"));
 
     const renderPdfSelect = () => {
       const g = pdfGradeFilter?.value || "all";
@@ -1401,7 +1336,6 @@
       const answeredPdf = countPdfAnswered();
       const missingPdf = meta.totalItems - answeredPdf;
       if (!force && missingPdf > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("mockConfirmModal")) {
-        pendingConfirmMode = "pdf";
         if (mockConfirmTitle) mockConfirmTitle.textContent = "Xác nhận nộp phiếu trả lời PDF";
         if (mockConfirmMessage) {
           mockConfirmMessage.textContent = `Bạn mới điền ${answeredPdf}/${meta.totalItems} mục (còn ${missingPdf} mục bỏ trống). Bạn có chắc chắn muốn nộp bài PDF ngay bây giờ không?`;
@@ -1599,201 +1533,26 @@
 
     submitPdfExamBtn?.addEventListener("click", () => submitPdfExam(false));
 
-    const perPage = 10;
-    let currentPage = 1;
-    const answers = new Array(total).fill(null);
     let remainingSec = 90 * 60;
-    let submitted = false;
-
-    const renderMcqPage = () => {
-      if (!mcqQuestionsList || !mcqPagination) return;
-      const LETTERS = ["A", "B", "C", "D"];
-      const start = (currentPage - 1) * perPage;
-      const end = Math.min(total, start + perPage);
-      mcqQuestionsList.innerHTML = Array.from({ length: end - start }, (_, idx) => {
-        const qIdx = start + idx;
-        const q = examQuestions[qIdx];
-        const qNum = q.num;
-        return `
-          <div id="mcq_q_${qNum}" class="list-row list-row--stack">
-            <div><strong>Câu ${qNum}:</strong> ${escapeHtml(q.content)}</div>
-            <div class="form-row-2 mt-2 w-full">
-              ${q.options
-                .map((opt, optIdx) => {
-                  const letter = LETTERS[optIdx] || "A";
-                  const optStr = String(opt == null ? "" : opt).trim();
-                  const display = /^[A-D]\.\s*/i.test(optStr) ? optStr : `${letter}. ${optStr}`;
-                  return `<label class="quiz-option-row"><input type="radio" name="mcq_q_${qNum}" value="${letter}" ${answers[qIdx] === letter ? "checked" : ""} ${submitted ? "disabled" : ""}><span>${escapeHtml(display)}</span></label>`;
-                })
-                .join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const totalPages = Math.ceil(total / perPage);
-      mcqPagination.innerHTML = Array.from({ length: totalPages }, (_, i) => {
-        const p = i + 1;
-        return `<button type="button" class="btn btn-sm ${p === currentPage ? "btn-primary" : "btn-outline"}" data-mcq-page="${p}">Trang ${p}</button>`;
-      }).join("");
-    };
-
-    mcqPagination?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-mcq-page]");
-      if (!btn) return;
-      currentPage = Number(btn.getAttribute("data-mcq-page"));
-      renderMcqPage();
-    });
-
-    mcqQuestionsList?.addEventListener("change", (e) => {
-      const input = e.target.closest('input[type="radio"]');
-      if (!input || submitted) return;
-      const qIdx = Number(input.name.replace("mcq_q_", "")) - 1;
-      answers[qIdx] = input.value;
-      const omrRadio = omrGrid.querySelector(`input[name="omr_${qIdx + 1}"][value="${input.value}"]`);
-      if (omrRadio) omrRadio.checked = true;
-      updateAnsweredCount();
-    });
-
-    omrGrid.innerHTML = Array.from({ length: total }, (_, idx) => {
-      const qNum = idx + 1;
-      return `
-        <div class="list-row list-row--stack" data-omr-jump="${qNum}">
-          <strong>Câu ${qNum}</strong>
-          <div class="flex gap-2">
-            ${["A", "B", "C", "D"]
-              .map((opt) => `<label class="check-label"><input type="radio" name="omr_${qNum}" value="${opt}"> ${opt}</label>`)
-              .join("")}
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    omrGrid.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-omr-jump]");
-      if (!card) return;
-      const qNum = Number(card.getAttribute("data-omr-jump"));
-      const targetPage = Math.ceil(qNum / perPage);
-      if (targetPage !== currentPage) {
-        currentPage = targetPage;
-        renderMcqPage();
-      }
-      document.getElementById(`mcq_q_${qNum}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
-    omrGrid.addEventListener("change", (e) => {
-      const input = e.target.closest('input[type="radio"]');
-      if (!input || submitted) return;
-      const qIdx = Number(input.name.replace("omr_", "")) - 1;
-      answers[qIdx] = input.value;
-      renderMcqPage();
-      updateAnsweredCount();
-    });
-
     const timerId = setInterval(() => {
-      if (submitted || remainingSec <= 0) {
+      if (pdfSubmitted || remainingSec <= 0) {
         clearInterval(timerId);
-        if (!submitted && remainingSec <= 0) submitExam(true);
+        if (!pdfSubmitted && remainingSec <= 0) submitPdfExam(true);
         return;
       }
       remainingSec -= 1;
       if (timerEl) timerEl.textContent = formatTimer(remainingSec);
     }, 1000);
 
-    async function submitExam(force = false) {
-      if (submitted) return;
-      const answeredCount = answers.filter(Boolean).length;
-      const missingCount = total - answeredCount;
-      if (!force && missingCount > 0 && window.MathVizUI && typeof window.MathVizUI.openModal === "function" && document.getElementById("mockConfirmModal")) {
-        pendingConfirmMode = "mcq";
-        if (mockConfirmTitle) mockConfirmTitle.textContent = "Cảnh báo còn câu bỏ trống";
-        if (mockConfirmMessage) {
-          mockConfirmMessage.textContent = `Bạn mới tô ${answeredCount}/${total} câu (còn ${missingCount} câu bỏ trống). Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không?`;
-        }
-        window.MathVizUI.openModal("mockConfirmModal");
-        return;
-      }
-
-      submitted = true;
-      clearInterval(timerId);
-      omrGrid.querySelectorAll('input[type="radio"]').forEach((inp) => {
-        inp.disabled = true;
-      });
-      syncSubmitBtnDisabled();
-
-      let correct = 0;
-      const correctByDang = {};
-      const answerDetails = [];
-      for (let i = 0; i < total; i++) {
-        const q = examQuestions[i];
-        const ok = answers[i] === q.correctAnswer;
-        answerDetails.push({
-          questionId: q.id,
-          label: `Câu ${q.num}`,
-          selected: answers[i] || "(Bỏ trống)",
-          correct: q.correctAnswer,
-          isCorrect: ok,
-        });
-        if (ok) {
-          correct += 1;
-          correctByDang[q.dangBai] = (correctByDang[q.dangBai] || 0) + 1;
-        }
-      }
-
-      const score = Math.round(((correct / total) * 10) * 10) / 10;
-      mcqResultState = {
-        title: `Điểm quy đổi THPT: ${score.toFixed(1)} / 10.0`,
-        meta: `Đề thi thử THPT Quốc gia (50 câu) • Số câu đúng: ${correct}/${total} • Đã tô: ${answeredCount}/${total}`,
-      };
-      renderResultBox();
-
-      if (api) {
-        try {
-          const user = getCurrentUser();
-          await api.create("attempts", {
-            studentId: user?.id || "u-01",
-            examId: "mock-50",
-            examTitle: "Đề thi thử THPT Quốc gia (50 câu)",
-            examType: "mock_mcq",
-            score,
-            autoScore: score,
-            correctCount: correct,
-            totalQuestions: total,
-            correctByDang,
-            answers: answerDetails,
-            teacherFeedback: "",
-            submittedAt: new Date().toISOString(),
-            status: "graded",
-          });
-        } catch {}
-      }
-      renderMcqPage();
-      showToast(`Đã nộp bài! Điểm của bạn: ${score.toFixed(1)}/10`, "success");
-    }
-
     mockConfirmSubmitBtn?.addEventListener("click", () => {
       if (window.MathVizUI && typeof window.MathVizUI.closeModal === "function") {
         window.MathVizUI.closeModal("mockConfirmModal");
       }
-      const modeToSubmit = pendingConfirmMode;
-      pendingConfirmMode = null;
-      if (modeToSubmit === "pdf") {
-        submitPdfExam(true);
-      } else if (modeToSubmit === "mcq") {
-        submitExam(true);
-      }
+      submitPdfExam(true);
     });
 
-    submitBtn?.addEventListener("click", () => {
-      if (activeMode === "pdf") {
-        submitPdfExam(false);
-      } else {
-        submitExam(false);
-      }
-    });
+    submitBtn?.addEventListener("click", () => submitPdfExam(false));
     renderPdfSelect();
-    renderMcqPage();
-    switchMode("pdf");
   }
 
   /* ==================== 6. my-progress.html ==================== */

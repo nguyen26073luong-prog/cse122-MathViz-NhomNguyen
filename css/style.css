@@ -2598,33 +2598,40 @@ body.modal-open .toast-container {
   }
 }
 
-/* ==================== Lesson Toolbar (Single Row) ==================== */
-.lesson-toolbar {
+/* ==================== Lesson & Mock Toolbars (Single Row) ==================== */
+.lesson-toolbar,
+.mock-toolbar {
   flex-wrap: nowrap;
 }
 
-.lesson-toolbar-filters {
+.lesson-toolbar-filters,
+.mock-toolbar-filters {
   flex: 1 1 auto;
   flex-wrap: nowrap;
   min-width: 0;
 }
 
-.lesson-toolbar-filters .form-select {
+.lesson-toolbar-filters .form-select,
+.mock-toolbar-filters .form-select {
   min-width: 0;
   max-width: 100%;
   text-overflow: ellipsis;
 }
 
-.lesson-toolbar-filters #lessonGradeFilter {
+.lesson-toolbar-filters #lessonGradeFilter,
+.mock-toolbar-filters #pdfExamGradeFilter,
+.mock-toolbar-filters #pdfExamTermFilter {
   flex: 0 0 auto;
 }
 
 .lesson-toolbar-filters #lessonChapterSelect,
-.lesson-toolbar-filters #lessonSelect {
+.lesson-toolbar-filters #lessonSelect,
+.mock-toolbar-filters #pdfExamSelect {
   flex: 1 1 0;
 }
 
-.lesson-toolbar-nav {
+.lesson-toolbar-nav,
+.mock-toolbar-actions {
   flex: 0 0 auto;
   flex-wrap: nowrap;
   white-space: nowrap;
@@ -2632,7 +2639,9 @@ body.modal-open .toast-container {
 
 @media (max-width: 768px) {
   .lesson-toolbar,
-  .lesson-toolbar-filters {
+  .lesson-toolbar-filters,
+  .mock-toolbar,
+  .mock-toolbar-filters {
     flex-wrap: wrap;
   }
 }
