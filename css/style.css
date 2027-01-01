@@ -1625,31 +1625,6 @@ button {
   border-radius: var(--radius-md);
 }
 
-.demo-accounts-box {
-  width: 100%;
-  background-color: var(--color-bg);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.demo-accounts-title {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.demo-account-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 .topbar-menu-btn {
   display: none;
 }
