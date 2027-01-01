@@ -1,0 +1,899 @@
+{
+  "grade": 12,
+  "curriculum": "GDPT 2018 – Kết nối tri thức với cuộc sống",
+  "lessons": [
+    {
+      "id": "l-61",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 5,
+      "chapter": "Chương I • Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "title": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+      "sgkPages": "Trang 5 – 14",
+      "terms": [
+        "Khoảng đồng biến, nghịch biến",
+        "Điểm cực đại, điểm cực tiểu",
+        "Giá trị cực đại, cực tiểu",
+        "Bảng biến thiên"
+      ],
+      "objectives": [
+        "Xét tính đơn điệu và tìm cực trị của hàm số bằng bảng xét dấu đạo hàm $f'(x)$.",
+        "Phân biệt rõ điểm cực trị của hàm số ($x_0$), giá trị cực trị ($y_0$) và điểm cực trị của đồ thị ($M(x_0; y_0)$)."
+      ],
+      "sections": [
+        {
+          "heading": "1. Dấu hiệu đơn điệu và cực trị qua $f'(x)$",
+          "keyBoxes": [
+            "**Đơn điệu:** Nếu $f'(x) > 0$ trên $K$ thì $f$ đồng biến trên $K$; nếu $f'(x) < 0$ trên $K$ thì $f$ nghịch biến trên $K$.",
+            "**Cực trị:** $x_0$ là điểm cực trị nếu $f'(x)$ **đổi dấu** khi đi qua $x_0$: đổi từ $+$ sang $-$ là **cực đại**; đổi từ $-$ sang $+$ là **cực tiểu**.",
+            "**Lưu ý hàm bậc 3:** $y = ax^3+bx^2+cx+d$ có 2 điểm cực trị khi $y' = 0$ có 2 nghiệm phân biệt ($\\Delta' = b^2 - 3ac > 0$); điểm uốn $x_u = -\\frac{b}{3a}$ là trung điểm hai điểm cực trị."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 10)",
+              "prompt": "Tìm các khoảng đơn điệu và cực trị của hàm số $y = x^3 - 3x + 2$.",
+              "solution": "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$.\n- Đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$; nghịch biến trên $(-1; 1)$.\n- Đạt cực đại tại $x = -1$ ($y_{\\text{CĐ}} = 4$), cực tiểu tại $x = 1$ ($y_{\\text{CT}} = 0$)."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Dùng dấu hợp $\\cup$ nối hai khoảng đồng biến rời nhau (ví dụ viết đồng biến trên $(-\\infty;-1) \\cup (1;+\\infty)$ là **sai**, phải dùng chữ \"và\").",
+        "Nghiệm kép của $f'(x) = 0$ không làm $f'$ đổi dấu nên **không phải** điểm cực trị."
+      ],
+      "quickCheck": [
+        {
+          "question": "Hàm số $y = x^3 - 3x^2 + 1$ đạt cực tiểu tại điểm nào?",
+          "options": [
+            "$x = 0$",
+            "$x = 2$",
+            "$x = -2$"
+          ],
+          "answerIndex": 1,
+          "explain": "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0, x = 2$; $y'$ đổi từ $-$ sang $+$ qua $x = 2$."
+        }
+      ]
+    },
+    {
+      "id": "l-62",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 15,
+      "chapter": "Chương I • Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "title": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "sgkPages": "Trang 15 – 19",
+      "terms": [
+        "Giá trị lớn nhất $M = \\max_D f(x)$",
+        "Giá trị nhỏ nhất $m = \\min_D f(x)$",
+        "Quy tắc tìm GTLN–GTNN trên đoạn $[a; b]$"
+      ],
+      "objectives": [
+        "Tìm chính xác GTLN và GTNN của hàm số liên tục trên đoạn $[a; b]$ và trên khoảng mở."
+      ],
+      "sections": [
+        {
+          "heading": "1. Quy trình 3 bước trên đoạn $[a; b]$",
+          "keyBoxes": [
+            "**Bước 1:** Tìm các điểm $x_1, x_2, \\dots \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc không xác định.\n**Bước 2:** Tính $f(a), f(b), f(x_1), f(x_2), \\dots$\n**Bước 3:** Số lớn nhất là $\\max_{[a;b]} f$, số nhỏ nhất là $\\min_{[a;b]} f$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 17)",
+              "prompt": "Tìm GTLN và GTNN của $f(x) = x^3 - 3x + 1$ trên đoạn $[0; 2]$.",
+              "solution": "$f'(x) = 3x^2 - 3 = 0 \\Rightarrow x = 1 \\in (0; 2)$ (loại $x = -1$).\nTính: $f(0) = 1$, $f(1) = -1$, $f(2) = 3$.\nVậy $\\max_{[0;2]} f = 3$ tại $x=2$, $\\min_{[0;2]} f = -1$ tại $x=1$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên loại nghiệm của $f'(x) = 0$ nằm ngoài đoạn $[a; b]$ trước khi tính giá trị."
+      ],
+      "quickCheck": [
+        {
+          "question": "Giá trị nhỏ nhất của $f(x) = x^3 - 3x + 5$ trên đoạn $[0; 2]$ là:",
+          "options": [
+            "$3$",
+            "$5$",
+            "$7$"
+          ],
+          "answerIndex": 0,
+          "explain": "$f(0)=5, f(1)=3, f(2)=7 \\Rightarrow \\min = 3$."
+        }
+      ]
+    },
+    {
+      "id": "l-63",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 20,
+      "chapter": "Chương I • Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "title": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+      "sgkPages": "Trang 20 – 25",
+      "terms": [
+        "Tiệm cận ngang (TCN)",
+        "Tiệm cận đứng (TCĐ)",
+        "Tiệm cận xiên (TCX)"
+      ],
+      "objectives": [
+        "Xác định đúng phương trình đường tiệm cận ngang, tiệm cận đứng và tiệm cận xiên của đồ thị hàm số."
+      ],
+      "sections": [
+        {
+          "heading": "1. Ba loại đường tiệm cận",
+          "keyBoxes": [
+            "**TCN $y = y_0$:** $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.",
+            "**TCĐ $x = x_0$:** Một trong các giới hạn một bên $\\lim_{x \\to x_0^\\pm} f(x) = \\pm\\infty$.",
+            "**TCX $y = ax + b$ ($a \\ne 0$):** $\\lim_{x \\to \\pm\\infty}[f(x) - (ax + b)] = 0$, với $a = \\lim \\frac{f(x)}{x}$ và $b = \\lim [f(x) - ax]$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 23)",
+              "prompt": "Tìm các tiệm cận của đồ thị hàm số $y = \\frac{x^2 + x + 1}{x - 1}$.",
+              "solution": "Chia đa thức: $y = x + 2 + \\frac{3}{x - 1}$.\n- TCĐ: $x = 1$.\n- TCX: $y = x + 2$ (vì $\\lim_{x \\to \\pm\\infty} \\frac{3}{x-1} = 0$)."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Kết luận mọi nghiệm mẫu đều là TCĐ mà quên kiểm tra xem nó có bị triệt tiêu với tử số hay không!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Tiệm cận ngang của đồ thị hàm số $y = \\frac{2x - 1}{x + 3}$ là:",
+          "options": [
+            "$y = 2$",
+            "$x = -3$",
+            "$y = -\\frac{1}{3}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$\\lim_{x \\to \\pm\\infty} \\frac{2x-1}{x+3} = 2$."
+        }
+      ]
+    },
+    {
+      "id": "l-64",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 26,
+      "chapter": "Chương I • Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "title": "Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "sgkPages": "Trang 26 – 32",
+      "terms": [
+        "Sơ đồ khảo sát hàm số",
+        "Hàm bậc 3",
+        "Hàm nhất biến $\\frac{ax+b}{cx+d}$",
+        "Hàm bậc hai trên bậc nhất",
+        "Tương giao $f(x) = m$"
+      ],
+      "objectives": [
+        "Khảo sát, đọc đồ thị 3 dạng hàm số trọng tâm và biện luận số nghiệm phương trình $f(x) = m$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Sơ đồ khảo sát & Biện luận tương giao",
+          "keyBoxes": [
+            "**4 bước khảo sát:** (1) Tập xác định; (2) Sự biến thiên ($y'$, tiệm cận, bảng biến thiên); (3) Điểm đặc biệt (giao $Ox, Oy$, tâm đối xứng); (4) Vẽ đồ thị.",
+            "**Tâm đối xứng:** Hàm bậc 3 có tâm đối xứng là điểm uốn $I\\left(-\\frac{b}{3a}; y_I\\right)$; hàm phân thức có tâm đối xứng là **giao điểm hai đường tiệm cận**.",
+            "**Tương giao:** Số nghiệm của $f(x) = m$ bằng số giao điểm của đồ thị $(C)$ và đường thẳng nằm ngang $y = m$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 29)",
+              "prompt": "Tìm tâm đối xứng của đồ thị hàm số $y = \\frac{2x + 1}{x - 1}$.",
+              "solution": "TCĐ $x = 1$, TCN $y = 2 \\Rightarrow$ tâm đối xứng là $I(1; 2)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm dấu hệ số $a$ của hàm bậc 3: nhìn nhánh tận cùng bên phải đi lên thì $a > 0$, đi xuống thì $a < 0$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Hàm số bậc 3 có $y_{\\text{CĐ}} = 4, y_{\\text{CT}} = 0$. Phương trình $f(x) = m$ có 3 nghiệm phân biệt khi:",
+          "options": [
+            "$0 < m < 4$",
+            "$m > 4$",
+            "$0 \\le m \\le 4$"
+          ],
+          "answerIndex": 0,
+          "explain": "Đường thẳng $y = m$ cắt đồ thị tại 3 điểm khi nằm giữa $y_{\\text{CT}}$ và $y_{\\text{CĐ}}$."
+        }
+      ]
+    },
+    {
+      "id": "l-65",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 33,
+      "chapter": "Chương I • Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "title": "Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "sgkPages": "Trang 33 – 41",
+      "terms": [
+        "Bài toán tối ưu hình học",
+        "Bài toán chi phí – lợi nhuận",
+        "Tốc độ thay đổi của đại lượng"
+      ],
+      "objectives": [
+        "Mô hình hóa bài toán thực tế thành hàm một biến $f(x)$ trên miền xác định thực tế và tìm GTLN/GTNN bằng đạo hàm."
+      ],
+      "sections": [
+        {
+          "heading": "1. Quy trình 4 bước giải bài toán tối ưu thực tiễn",
+          "keyBoxes": [
+            "(1) Chọn ẩn $x$ và xác định **điều kiện thực tế** của $x$ (ví dụ $0 < x < \\frac{a}{2}$).\n(2) Biểu diễn đại lượng cần tối ưu thành hàm $f(x)$.\n(3) Tính $f'(x)$, lập bảng biến thiên trên miền điều kiện.\n(4) Kết luận giá trị lớn nhất / nhỏ nhất kèm đơn vị."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 36)",
+              "prompt": "Từ tấm bìa hình vuông cạnh $12$ cm, cắt 4 hình vuông cạnh $x$ ở 4 góc rồi gập thành hộp không nắp. Tìm $x$ để thể tích hộp lớn nhất.",
+              "solution": "Điều kiện $0 < x < 6$. Thể tích $V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x$.\n$V'(x) = 12x^2 - 96x + 144 = 0 \\Leftrightarrow x = 2$ (nhận) hoặc $x = 6$ (loại).\nĐạt cực đại tại $x = 2$ cm với $V_{\\max} = 128\\text{ cm}^3$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên tìm miền điều kiện thực tế của ẩn $x$, dẫn đến lấy nghiệm vô lí ($x \\le 0$ hoặc vượt kích thước ban đầu)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Với tấm bìa hình vuông cạnh $a$, cắt 4 góc cạnh $x$ để thể tích hộp lớn nhất thì $x$ bằng:",
+          "options": [
+            "$\\frac{a}{6}$",
+            "$\\frac{a}{4}$",
+            "$\\frac{a}{3}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$V(x) = x(a-2x)^2$ đạt max tại $x = \\frac{a}{6}$."
+        }
+      ]
+    },
+    {
+      "id": "l-66",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 45,
+      "chapter": "Chương II • Vectơ và hệ trục tọa độ trong không gian",
+      "title": "Bài 6. Vectơ trong không gian",
+      "sgkPages": "Trang 45 – 59",
+      "terms": [
+        "Vectơ trong không gian",
+        "Quy tắc hình hộp",
+        "Tích vô hướng trong không gian"
+      ],
+      "objectives": [
+        "Vận dụng quy tắc hình hộp và các phép toán vectơ để tính độ dài, góc và giải bài toán lực cân bằng trong không gian."
+      ],
+      "sections": [
+        {
+          "heading": "1. Quy tắc hình hộp & Tích vô hướng",
+          "keyBoxes": [
+            "**Quy tắc hình hộp:** Với hình hộp $ABCD.A'B'C'D'$, ta có: $$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}.$$",
+            "**Tích vô hướng:** $\\vec{u}\\cdot\\vec{v} = |\\vec{u}|\\cdot|\\vec{v}|\\cdot\\cos(\\vec{u}, \\vec{v})$; $\\vec{u} \\perp \\vec{v} \\Leftrightarrow \\vec{u}\\cdot\\vec{v} = 0$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 50)",
+              "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính $\\overrightarrow{AB}\\cdot\\overrightarrow{AC'}$.",
+              "solution": "$\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$. Vì $\\overrightarrow{AB} \\perp \\overrightarrow{AD}$ và $\\overrightarrow{AB} \\perp \\overrightarrow{AA'}$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{AC'} = |\\overrightarrow{AB}|^2 = a^2$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm các đỉnh trong quy tắc hình hộp: 3 vectơ phải **cùng chung gốc $A$** theo 3 cạnh xuất phát từ $A$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Trong hình hộp $ABCD.A'B'C'D'$, tổng $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$ bằng:",
+          "options": [
+            "$\\overrightarrow{AC'}$",
+            "$\\overrightarrow{BD'}$",
+            "$\\overrightarrow{A'C}$"
+          ],
+          "answerIndex": 0,
+          "explain": "Theo quy tắc hình hộp, tổng 3 cạnh từ $A$ là đường chéo $\\overrightarrow{AC'}$."
+        }
+      ]
+    },
+    {
+      "id": "l-67",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 60,
+      "chapter": "Chương II • Vectơ và hệ trục tọa độ trong không gian",
+      "title": "Bài 7. Hệ trục tọa độ trong không gian",
+      "sgkPages": "Trang 60 – 66",
+      "terms": [
+        "Hệ trục $Oxyz$",
+        "Vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$",
+        "Tọa độ điểm $M(x; y; z)$",
+        "Hình chiếu tọa độ"
+      ],
+      "objectives": [
+        "Xác định tọa độ điểm, tọa độ vectơ và hình chiếu vuông góc của điểm lên các trục và mặt phẳng tọa độ."
+      ],
+      "sections": [
+        {
+          "heading": "1. Tọa độ điểm và quy tắc chiếu trong $Oxyz$",
+          "keyBoxes": [
+            "$M(x; y; z) \\Leftrightarrow \\overrightarrow{OM} = x\\vec{i} + y\\vec{j} + z\\vec{k}$; $\\overrightarrow{AB} = (x_B-x_A;\\ y_B-y_A;\\ z_B-z_A)$.",
+            "**Quy tắc chiếu (thiếu thành phần nào thì thành phần đó bằng 0):**\n- Lên $Ox$: $(x; 0; 0)$; lên $(Oxy)$: $(x; y; 0)$; lên $(Oyz)$: $(0; y; z)$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 64)",
+              "prompt": "Tìm hình chiếu của $M(2; -3; 5)$ lên mặt phẳng $(Oxz)$ và lên trục $Oy$.",
+              "solution": "- Lên $(Oxz)$ (thiếu $y$): $M_1(2; 0; 5)$.\n- Lên $Oy$ (thiếu $x, z$): $M_2(0; -3; 0)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm tọa độ điểm đối xứng (đổi dấu thành phần thiếu) với tọa độ hình chiếu (cho bằng 0)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Hình chiếu vuông góc của $M(3; -1; 4)$ lên mặt phẳng $(Oxy)$ là:",
+          "options": [
+            "$(3; -1; 0)$",
+            "$(0; 0; 4)$",
+            "$(3; -1; -4)$"
+          ],
+          "answerIndex": 0,
+          "explain": "Chiếu lên $(Oxy)$ giữ nguyên $x, y$ và cho $z = 0$."
+        }
+      ]
+    },
+    {
+      "id": "l-68",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 67,
+      "chapter": "Chương II • Vectơ và hệ trục tọa độ trong không gian",
+      "title": "Bài 8. Biểu thức tọa độ của các phép toán vectơ",
+      "sgkPages": "Trang 67 – 72",
+      "terms": [
+        "Tọa độ tổng, hiệu, tích với số",
+        "Tích vô hướng $Oxyz$",
+        "Tích có hướng $[\\vec{u}, \\vec{v}]$"
+      ],
+      "objectives": [
+        "Tính độ dài, góc, trung điểm, trọng tâm và tích có hướng của hai vectơ trong $Oxyz$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Tích vô hướng & Tích có hướng trong $Oxyz$",
+          "keyBoxes": [
+            "Với $\\vec{u}=(x_1;y_1;z_1), \\vec{v}=(x_2;y_2;z_2)$: $\\vec{u}\\cdot\\vec{v} = x_1x_2 + y_1y_2 + z_1z_2$; $|\\vec{u}| = \\sqrt{x_1^2+y_1^2+z_1^2}$.",
+            "**Tích có hướng (vectơ vuông góc với cả $\\vec{u}$ và $\\vec{v}$):**\n$$[\\vec{u}, \\vec{v}] = \\left(y_1z_2 - z_1y_2;\\ z_1x_2 - x_1z_2;\\ x_1y_2 - y_1x_2\\right).$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 70)",
+              "prompt": "Cho $\\vec{u} = (1; 2; -1)$ và $\\vec{v} = (2; -1; 3)$. Tính $\\vec{u}\\cdot\\vec{v}$ và $[\\vec{u}, \\vec{v}]$.",
+              "solution": "- $\\vec{u}\\cdot\\vec{v} = 2 - 2 - 3 = -3$.\n- $[\\vec{u}, \\vec{v}] = (2\\cdot 3 - (-1)(-1);\\ (-1)\\cdot 2 - 1\\cdot 3;\\ 1(-1) - 2\\cdot 2) = (5; -5; -5)$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Đảo ngược dấu hoành độ/tung độ giữa trong tích có hướng (nhớ cột giữa là $z_1x_2 - x_1z_2$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $\\vec{u} = (1; -2; 2)$. Độ dài $|\\vec{u}|$ bằng:",
+          "options": [
+            "$3$",
+            "$5$",
+            "$9$"
+          ],
+          "answerIndex": 0,
+          "explain": "$|\\vec{u}| = \\sqrt{1 + 4 + 4} = 3$."
+        }
+      ]
+    },
+    {
+      "id": "l-69",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 75,
+      "chapter": "Chương III • Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "title": "Bài 9. Khoảng biến thiên và khoảng tứ phân vị",
+      "sgkPages": "Trang 75 – 79",
+      "terms": [
+        "Khoảng biến thiên ghép nhóm $R$",
+        "Khoảng tứ phân vị ghép nhóm $\\Delta_Q = Q_3 - Q_1$"
+      ],
+      "objectives": [
+        "Tính $R$ và $\\Delta_Q$ cho mẫu số liệu ghép nhóm và giải thích ý nghĩa đo độ phân tán."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức $R$ và $\\Delta_Q$ ghép nhóm",
+          "keyBoxes": [
+            "**Khoảng biến thiên:** $R = u_{k+1} - u_1$ (đầu mút phải nhóm cuối có tần số $>0$ trừ đầu mút trái nhóm đầu có tần số $>0$).",
+            "**Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$ (đo độ phân tán của $50\\%$ số liệu ở giữa, không bị ảnh hưởng bởi giá trị ngoại lệ)."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 77)",
+              "prompt": "Mẫu ghép nhóm có nhóm đầu $[10; 20)$ (tần số 4) và nhóm cuối $[60; 70)$ (tần số 3). Tính $R$.",
+              "solution": "$R = 70 - 10 = 60$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Lấy hiệu hai giá trị đại diện thay vì hiệu hai đầu mút khi tính khoảng biến thiên $R$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Số đặc trưng nào **không bị ảnh hưởng** bởi giá trị bất thường (ngoại lệ)?",
+          "options": [
+            "Khoảng biến thiên $R$",
+            "Khoảng tứ phân vị $\\Delta_Q$",
+            "Cả hai đều bị ảnh hưởng mạnh"
+          ],
+          "answerIndex": 1,
+          "explain": "$\\Delta_Q = Q_3 - Q_1$ chỉ phụ thuộc $50\\%$ dữ liệu trung tâm."
+        }
+      ]
+    },
+    {
+      "id": "l-70",
+      "grade": 12,
+      "volume": "Tập 1",
+      "textbookId": "sgk-12-1",
+      "sgkPageStart": 80,
+      "chapter": "Chương III • Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "title": "Bài 10. Phương sai và độ lệch chuẩn",
+      "sgkPages": "Trang 80 – 84",
+      "terms": [
+        "Phương sai ghép nhóm $s^2$",
+        "Độ lệch chuẩn ghép nhóm $s$",
+        "Đánh giá độ rủi ro / độ ổn định"
+      ],
+      "objectives": [
+        "Tính phương sai, độ lệch chuẩn của mẫu ghép nhóm và so sánh độ đồng đều giữa hai mẫu."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức tính phương sai & độ lệch chuẩn",
+          "keyBoxes": [
+            "Với giá trị đại diện $c_i$, tần số $m_i$, tổng $n$ và số trung bình $\\bar{x}$:\n$$s^2 = \\frac{1}{n}\\sum_{i=1}^{k} m_i(c_i - \\bar{x})^2 = \\frac{1}{n}\\sum_{i=1}^{k} m_i c_i^2 - \\bar{x}^2, \\qquad s = \\sqrt{s^2}.$$",
+            "Độ lệch chuẩn $s$ càng nhỏ thì số liệu càng **tập trung (đồng đều, ít rủi ro)**."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 1 trang 82)",
+              "prompt": "Hai lớp cùng có điểm TB $\\bar{x} = 7,5$; lớp A có $s_A = 0,8$, lớp B có $s_B = 1,4$. Lớp nào học đều hơn?",
+              "solution": "Vì $s_A < s_B$ nên điểm của **lớp A đồng đều hơn**."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên lấy căn bậc hai khi đề hỏi **độ lệch chuẩn $s$**."
+      ],
+      "quickCheck": [
+        {
+          "question": "Nếu phương sai của mẫu số liệu ghép nhóm là $s^2 = 2,25$ thì độ lệch chuẩn $s$ bằng:",
+          "options": [
+            "$1,5$",
+            "$2,25$",
+            "$5,06$"
+          ],
+          "answerIndex": 0,
+          "explain": "$s = \\sqrt{2,25} = 1,5$."
+        }
+      ]
+    },
+    {
+      "id": "l-71",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 4,
+      "chapter": "Chương IV • Nguyên hàm và Tích phân",
+      "title": "Bài 11. Nguyên hàm",
+      "sgkPages": "Trang 4 – 11",
+      "terms": [
+        "Nguyên hàm $F(x)$",
+        "Họ nguyên hàm $\\int f(x)\\,dx = F(x) + C$",
+        "Bảng nguyên hàm cơ bản"
+      ],
+      "objectives": [
+        "Tìm họ nguyên hàm của các hàm đa thức, lũy thừa, lượng giác, mũ và tìm hằng số $C$ theo điều kiện ban đầu."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định nghĩa & Bảng nguyên hàm cơ bản",
+          "keyBoxes": [
+            "$F(x)$ là nguyên hàm của $f(x)$ trên $K$ nếu $F'(x) = f(x)\\ \\forall x \\in K$.",
+            "**Công thức cần thuộc:** $\\int x^\\alpha dx = \\frac{x^{\\alpha+1}}{\\alpha+1} + C\\ (\\alpha \\ne -1)$; $\\int \\frac{1}{x}dx = \\ln|x| + C$; $\\int e^x dx = e^x + C$; $\\int a^x dx = \\frac{a^x}{\\ln a} + C$; $\\int \\cos x dx = \\sin x + C$; $\\int \\sin x dx = -\\cos x + C$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 9)",
+              "prompt": "Tìm nguyên hàm $F(x)$ của $f(x) = 3x^2 - 2x + 1$ thỏa mãn $F(1) = 4$.",
+              "solution": "$F(x) = x^3 - x^2 + x + C$. Do $F(1) = 1 - 1 + 1 + C = 4 \\Rightarrow C = 3$. Vậy $F(x) = x^3 - x^2 + x + 3$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Nhầm dấu giữa đạo hàm và nguyên hàm của $\\sin x, \\cos x$: $\\int \\sin x\\,dx = -\\cos x + C$ (có dấu trừ!).",
+        "Quên hằng số $+ C$ hoặc dấu trị tuyệt đối trong $\\ln|x|$."
+      ],
+      "quickCheck": [
+        {
+          "question": "Họ nguyên hàm của hàm số $f(x) = \\cos x + 2x$ là:",
+          "options": [
+            "$\\sin x + x^2 + C$",
+            "$-\\sin x + x^2 + C$",
+            "$\\sin x + 2 + C$"
+          ],
+          "answerIndex": 0,
+          "explain": "$(\\sin x + x^2)' = \\cos x + 2x$."
+        }
+      ]
+    },
+    {
+      "id": "l-72",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 12,
+      "chapter": "Chương IV • Nguyên hàm và Tích phân",
+      "title": "Bài 12. Tích phân",
+      "sgkPages": "Trang 12 – 18",
+      "terms": [
+        "Tích phân xác định $\\int_a^b f(x)\\,dx$",
+        "Công thức Newton–Leibniz",
+        "Tính chất tuyến tính & tách cận"
+      ],
+      "objectives": [
+        "Tính tích phân bằng công thức Newton–Leibniz và vận dụng các tính chất đổi cận, chèn cận."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức Newton–Leibniz & Tính chất",
+          "keyBoxes": [
+            "**Newton–Leibniz:** $$\\int_a^b f(x)\\,dx = F(b) - F(a) = F(x)\\Big|_a^b.$$",
+            "**Tính chất:** $\\int_a^b f = -\\int_b^a f$; $\\int_a^b f = \\int_a^c f + \\int_c^b f$; $\\int_a^b [k f(x) + l g(x)]\\,dx = k\\int_a^b f + l\\int_a^b g$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 16)",
+              "prompt": "Tính $I = \\int_0^2 (3x^2 - 2x + 1)\\,dx$.",
+              "solution": "$I = (x^3 - x^2 + x)\\Big|_0^2 = (8 - 4 + 2) - 0 = 6$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Thay ngược cận $F(a) - F(b)$ (đúng là cận trên trừ cận dưới: $F(b) - F(a)$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $\\int_1^3 f(x)\\,dx = 5$ và $\\int_3^5 f(x)\\,dx = -2$. Giá trị $\\int_1^5 f(x)\\,dx$ bằng:",
+          "options": [
+            "$3$",
+            "$7$",
+            "$-7$"
+          ],
+          "answerIndex": 0,
+          "explain": "$\\int_1^5 f = \\int_1^3 f + \\int_3^5 f = 5 + (-2) = 3$."
+        }
+      ]
+    },
+    {
+      "id": "l-73",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 19,
+      "chapter": "Chương IV • Nguyên hàm và Tích phân",
+      "title": "Bài 13. Ứng dụng hình học của tích phân",
+      "sgkPages": "Trang 19 – 26",
+      "terms": [
+        "Diện tích hình phẳng",
+        "Thể tích vật thể cắt bởi mặt phẳng vuông góc $Ox$",
+        "Thể tích khối tròn xoay"
+      ],
+      "objectives": [
+        "Tính diện tích hình phẳng giới hạn bởi các đồ thị và thể tích khối tròn xoay quanh trục $Ox$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức diện tích & thể tích khối tròn xoay",
+          "keyBoxes": [
+            "**Diện tích hình phẳng** giới hạn bởi $y=f(x), y=g(x), x=a, x=b$:\n$$S = \\int_a^b |f(x) - g(x)|\\,dx.$$",
+            "**Thể tích khối tròn xoay** khi quay hình phẳng quanh $Ox$:\n$$V = \\pi \\int_a^b [f(x)]^2\\,dx.$$",
+            "**Thể tích vật thể** có diện tích thiết diện $S(x)$ vuông góc $Ox$: $V = \\int_a^b S(x)\\,dx$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 24)",
+              "prompt": "Tính thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = x$, $Ox$, $x = 0, x = 3$ quanh trục $Ox$.",
+              "solution": "$V = \\pi\\int_0^3 x^2\\,dx = \\pi\\left.\\frac{x^3}{3}\\right|_0^3 = 9\\pi$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên dấu trị tuyệt đối $|f(x)-g(x)|$ khi tính diện tích, hoặc quên nhân hệ số $\\pi$ trong công thức thể tích khối tròn xoay!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Diện tích hình phẳng giới hạn bởi $y = x^2$, trục $Ox$, $x = 0, x = 3$ là:",
+          "options": [
+            "$9$",
+            "$9\\pi$",
+            "$3$"
+          ],
+          "answerIndex": 0,
+          "explain": "$S = \\int_0^3 x^2\\,dx = \\left.\\frac{x^3}{3}\\right|_0^3 = 9$."
+        }
+      ]
+    },
+    {
+      "id": "l-74",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 29,
+      "chapter": "Chương V • Phương pháp tọa độ trong không gian (Oxyz)",
+      "title": "Bài 14. Phương trình mặt phẳng",
+      "sgkPages": "Trang 29 – 40",
+      "terms": [
+        "Vectơ pháp tuyến $\\vec{n}$",
+        "Phương trình tổng quát mặt phẳng",
+        "Phương trình mặt phẳng đoạn chắn",
+        "Khoảng cách từ điểm đến mặt phẳng"
+      ],
+      "objectives": [
+        "Viết phương trình mặt phẳng đi qua 1 điểm biết VTPT hoặc cặp VTCP, phương trình đoạn chắn và tính khoảng cách $d(M, (P))$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Phương trình mặt phẳng & Khoảng cách",
+          "keyBoxes": [
+            "**Phương trình tổng quát:** $(P)$ qua $M_0(x_0;y_0;z_0)$, VTPT $\\vec{n}=(A;B;C)$:\n$$A(x-x_0) + B(y-y_0) + C(z-z_0) = 0 \\iff Ax + By + Cz + D = 0.$$",
+            "**Phương trình đoạn chắn** qua $A(a;0;0), B(0;b;0), C(0;0;c)$: $\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$.",
+            "**Khoảng cách:** $d(M, (P)) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 37)",
+              "prompt": "Tính khoảng cách từ $M(1; -1; 2)$ đến mặt phẳng $(P): 2x - 2y + z - 3 = 0$.",
+              "solution": "$d(M, (P)) = \\frac{|2\\cdot 1 - 2(-1) + 2 - 3|}{\\sqrt{4 + 4 + 1}} = \\frac{3}{3} = 1$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên chia $\\sqrt{A^2+B^2+C^2}$ hoặc quên trị tuyệt đối khi tính khoảng cách."
+      ],
+      "quickCheck": [
+        {
+          "question": "Mặt phẳng $(P): 3x - y + 2z - 5 = 0$ có một vectơ pháp tuyến là:",
+          "options": [
+            "$(3; -1; 2)$",
+            "$(3; 1; 2)$",
+            "$(3; -1; -5)$"
+          ],
+          "answerIndex": 0,
+          "explain": "VTPT lấy trực tiếp từ hệ số của $x, y, z$: $\\vec{n} = (3; -1; 2)$."
+        }
+      ]
+    },
+    {
+      "id": "l-75",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 41,
+      "chapter": "Chương V • Phương pháp tọa độ trong không gian (Oxyz)",
+      "title": "Bài 15 & 16. Phương trình đường thẳng và Công thức tính góc trong không gian",
+      "sgkPages": "Trang 41 – 53",
+      "terms": [
+        "Vectơ chỉ phương $\\vec{u}$",
+        "Phương trình tham số, chính tắc",
+        "Góc giữa 2 đường thẳng, đường và mặt phẳng, 2 mặt phẳng"
+      ],
+      "objectives": [
+        "Viết phương trình tham số/chính tắc của đường thẳng và tính góc giữa đường thẳng – mặt phẳng trong $Oxyz$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Phương trình đường thẳng & Công thức góc",
+          "keyBoxes": [
+            "**Tham số & Chính tắc** (qua $M_0(x_0;y_0;z_0)$, VTCP $\\vec{u}=(a;b;c)$):\n$$\\begin{cases} x = x_0 + at \\\\ y = y_0 + bt \\\\ z = z_0 + ct \\end{cases} \\qquad \\text{hoặc} \\qquad \\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}.$$",
+            "**Công thức góc:** $\\cos(d_1, d_2) = \\frac{|\\vec{u}_1\\cdot\\vec{u}_2|}{|\\vec{u}_1||\\vec{u}_2|}$; $\\cos((P),(Q)) = \\frac{|\\vec{n}_P\\cdot\\vec{n}_Q|}{|\\vec{n}_P||\\vec{n}_Q|}$; **góc đường – mặt dùng $\\sin$:** $\\sin(d, (P)) = \\frac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d||\\vec{n}_P|}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 44)",
+              "prompt": "Viết phương trình chính tắc đường thẳng đi qua $A(1; -2; 3)$ và có VTCP $\\vec{u} = (2; 3; -1)$.",
+              "solution": "$\\frac{x - 1}{2} = \\frac{y + 2}{3} = \\frac{z - 3}{-1}$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Dùng $\\cos$ thay vì $\\sin$ khi tính góc giữa đường thẳng và mặt phẳng ($\\sin(d, (P)) = |\\cos(\\vec{u}, \\vec{n})|$)."
+      ],
+      "quickCheck": [
+        {
+          "question": "Đường thẳng $\\frac{x - 2}{1} = \\frac{y + 1}{-3} = \\frac{z}{4}$ đi qua điểm nào sau đây?",
+          "options": [
+            "$(2; -1; 0)$",
+            "$(-2; 1; 0)$",
+            "$(1; -3; 4)$"
+          ],
+          "answerIndex": 0,
+          "explain": "Cho các phân số bằng $0$ được điểm đi qua $(2; -1; 0)$."
+        }
+      ]
+    },
+    {
+      "id": "l-76",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 54,
+      "chapter": "Chương V • Phương pháp tọa độ trong không gian (Oxyz)",
+      "title": "Bài 17. Phương trình mặt cầu",
+      "sgkPages": "Trang 54 – 60",
+      "terms": [
+        "Phương trình mặt cầu",
+        "Tâm $I(a; b; c)$, bán kính $R$",
+        "Mặt phẳng cắt mặt cầu theo đường tròn giao tuyến"
+      ],
+      "objectives": [
+        "Xác định tâm, bán kính mặt cầu và lập phương trình mặt cầu trong $Oxyz$."
+      ],
+      "sections": [
+        {
+          "heading": "1. Phương trình mặt cầu & Giao tuyến với mặt phẳng",
+          "keyBoxes": [
+            "**Dạng chính tắc:** $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$ có tâm $I(a; b; c)$, bán kính $R$.",
+            "**Dạng khai triển:** $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ ($a^2 + b^2 + c^2 - d > 0$), $R = \\sqrt{a^2 + b^2 + c^2 - d}$.",
+            "**Giao tuyến $(P) \\cap (S)$:** Khi $h = d(I, (P)) < R$, mặt phẳng cắt mặt cầu theo đường tròn bán kính $r = \\sqrt{R^2 - h^2}$."
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 56)",
+              "prompt": "Tìm tâm và bán kính mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 6z + 5 = 0$.",
+              "solution": "Tâm $I(1; -2; 3)$ và $R = \\sqrt{1^2 + (-2)^2 + 3^2 - 5} = \\sqrt{9} = 3$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Quên bình phương bán kính $R^2$ ở vế phải khi viết phương trình chính tắc."
+      ],
+      "quickCheck": [
+        {
+          "question": "Mặt cầu $(x - 1)^2 + (y + 2)^2 + z^2 = 16$ có tâm $I$ và bán kính $R$ là:",
+          "options": [
+            "$I(1; -2; 0), R = 4$",
+            "$I(-1; 2; 0), R = 4$",
+            "$I(1; -2; 0), R = 16$"
+          ],
+          "answerIndex": 0,
+          "explain": "Tâm $I(1; -2; 0)$, bán kính $R = \\sqrt{16} = 4$."
+        }
+      ]
+    },
+    {
+      "id": "l-77",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 64,
+      "chapter": "Chương VI • Xác suất có điều kiện",
+      "title": "Bài 18. Xác suất có điều kiện",
+      "sgkPages": "Trang 64 – 71",
+      "terms": [
+        "Xác suất có điều kiện $P(A \\mid B)$",
+        "Công thức nhân xác suất tổng quát",
+        "Sơ đồ hình cây"
+      ],
+      "objectives": [
+        "Tính xác suất có điều kiện $P(A \\mid B)$ bằng định nghĩa, bảng dữ liệu và sơ đồ hình cây."
+      ],
+      "sections": [
+        {
+          "heading": "1. Định nghĩa và công thức nhân tổng quát",
+          "keyBoxes": [
+            "**Định nghĩa** (với $P(B) > 0$): $$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{n(A \\cap B)}{n(B)}.$$",
+            "**Công thức nhân tổng quát:** $$P(A \\cap B) = P(B)\\cdot P(A \\mid B) = P(A)\\cdot P(B \\mid A).$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 67)",
+              "prompt": "Cho $P(B) = 0,6$ và $P(AB) = 0,24$. Tính $P(A \\mid B)$.",
+              "solution": "$P(A \\mid B) = \\frac{P(AB)}{P(B)} = \\frac{0,24}{0,6} = 0,4$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Đảo ngược điều kiện: $P(A \\mid B)$ (biết $B$ đã xảy ra, tính xác suất $A$) khác hoàn toàn $P(B \\mid A)$!"
+      ],
+      "quickCheck": [
+        {
+          "question": "Trong một nhóm 50 người có 30 người thích Toán, 20 người thích cả Toán và Lý. Chọn ngẫu nhiên 1 người thích Toán, xác suất người đó cũng thích Lý là:",
+          "options": [
+            "$\\frac{2}{3}$",
+            "$\\frac{2}{5}$",
+            "$\\frac{3}{5}$"
+          ],
+          "answerIndex": 0,
+          "explain": "$P(\\text{Lý} \\mid \\text{Toán}) = \\frac{20}{30} = \\frac{2}{3}$."
+        }
+      ]
+    },
+    {
+      "id": "l-78",
+      "grade": 12,
+      "volume": "Tập 2",
+      "textbookId": "sgk-12-2",
+      "sgkPageStart": 72,
+      "chapter": "Chương VI • Xác suất có điều kiện",
+      "title": "Bài 19. Công thức xác suất toàn phần và công thức Bayes",
+      "sgkPages": "Trang 72 – 78",
+      "terms": [
+        "Công thức xác suất toàn phần",
+        "Công thức Bayes",
+        "Xác suất hậu nghiệm"
+      ],
+      "objectives": [
+        "Vận dụng sơ đồ cây, công thức xác suất toàn phần và công thức Bayes giải bài toán thực tế (y học, sản xuất, kiểm định)."
+      ],
+      "sections": [
+        {
+          "heading": "1. Công thức xác suất toàn phần & Công thức Bayes",
+          "keyBoxes": [
+            "**Xác suất toàn phần:** Với $0 < P(A) < 1$:\n$$P(B) = P(A)\\cdot P(B \\mid A) + P(\\overline{A})\\cdot P(B \\mid \\overline{A}).$$",
+            "**Công thức Bayes:** Khi biết $B$ đã xảy ra, tính ngược xác suất nguyên nhân $A$:\n$$P(A \\mid B) = \\frac{P(A)\\cdot P(B \\mid A)}{P(B)} = \\frac{P(A)\\cdot P(B \\mid A)}{P(A)\\cdot P(B \\mid A) + P(\\overline{A})\\cdot P(B \\mid \\overline{A})}.$$"
+          ],
+          "examples": [
+            {
+              "title": "Ví dụ 1 (SGK Tập 2 trang 75)",
+              "prompt": "Hai phân xưởng I, II sản xuất lần lượt $60\\%$ và $40\\%$ sản phẩm với tỉ lệ phế phẩm là $2\\%$ và $5\\%$. (a) Tính tỉ lệ phế phẩm chung; (b) Biết lấy ra phế phẩm, tính xác suất nó do phân xưởng I sản xuất.",
+              "solution": "- (a) $P(B) = 0,6\\cdot 0,02 + 0,4\\cdot 0,05 = 0,012 + 0,02 = 0,032$.\n- (b) $P(A \\mid B) = \\frac{0,012}{0,032} = 0,375$."
+            }
+          ]
+        }
+      ],
+      "commonTraps": [
+        "Dùng công thức Bayes khi chưa tính $P(B)$ đầy đủ cả hai nhánh $A$ và $\\overline{A}$ trên sơ đồ cây."
+      ],
+      "quickCheck": [
+        {
+          "question": "Cho $P(A) = 0,4$, $P(B \\mid A) = 0,5$, $P(B \\mid \\overline{A}) = 0,2$. Giá trị $P(B)$ bằng:",
+          "options": [
+            "$0,32$",
+            "$0,70$",
+            "$0,20$"
+          ],
+          "answerIndex": 0,
+          "explain": "$P(B) = 0,4\\cdot 0,5 + 0,6\\cdot 0,2 = 0,20 + 0,12 = 0,32$."
+        }
+      ]
+    }
+  ]
+}

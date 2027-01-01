@@ -2182,13 +2182,22 @@
     const leftPdfPanel = document.getElementById("leftPanelPdf");
 
     const topicBadge = document.getElementById("lessonTopicBadge");
+    const lessonSgkPageBadge = document.getElementById("lessonSgkPageBadge");
     const lessonTitle = document.getElementById("lessonTitle");
     const lessonBody = document.getElementById("lessonBody");
     const tipTexts = document.querySelectorAll("#tipBox .tip-box-text");
     const variationTitle = document.getElementById("variationTitle");
     const variationTable = document.getElementById("variationTable");
     const markDoneBtn = document.getElementById("markDoneBtn");
+    const openSgkJsonQuickBtn = document.getElementById("openSgkJsonQuickBtn");
     const lessonPracticeLink = document.getElementById("lessonPracticeLink");
+
+    const sgkModeJsonBtn = document.getElementById("sgkModeJsonBtn");
+    const sgkModeDriveBtn = document.getElementById("sgkModeDriveBtn");
+    const sgkJsonView = document.getElementById("sgkJsonView");
+    const sgkDriveView = document.getElementById("sgkDriveView");
+    const sgkSearchInput = document.getElementById("sgkSearchInput");
+    const sgkJsonContainer = document.getElementById("sgkJsonContainer");
 
     const sgkPageInput = document.getElementById("sgkPageInput");
     const sgkGoPageBtn = document.getElementById("sgkGoPageBtn");
@@ -2411,37 +2420,277 @@
       });
     };
 
-    const updatePdfPanel = async (matchedLesson, tool) => {
-      if (!sgkPdfFrame || !sgkPdfNotice) return;
+    let sgkViewMode = "json";
+    let currentSgkLesson = null;
+    let currentMatchedLesson = null;
+    let currentActiveTool = null;
+    let driveIframeLoadedForId = null;
+    const sgkGradeCache = {};
+
+    const renderKatexMath = (el) => {
+      if (el && typeof window.renderMathInElement === "function") {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
+        } catch {}
+      }
+    };
+
+    const formatSgkInline = (str) =>
+      escLab(str)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/(?<!\*)\*([^*]+?)\*(?!\*)/g, "<em>$1</em>")
+        .replace(/`([^`]+?)`/g, "<code>$1</code>");
+
+    const loadSgkGradeData = async (gradeNum) => {
+      const g = [10, 11, 12].includes(Number(gradeNum)) ? Number(gradeNum) : 12;
+      if (sgkGradeCache[g]) return sgkGradeCache[g];
+      try {
+        const res = await fetch(`../data/sgk-g${g}.json`);
+        if (res.ok) {
+          const data = await res.json();
+          const map = {};
+          (data.lessons || []).forEach((item) => {
+            map[String(item.id)] = item;
+          });
+          sgkGradeCache[g] = map;
+          return map;
+        }
+      } catch {}
+      sgkGradeCache[g] = {};
+      return {};
+    };
+
+    const renderSgkJsonContent = (sgkLesson, query = "") => {
+      if (!sgkJsonContainer) return;
+      if (!sgkLesson) {
+        sgkJsonContainer.innerHTML = `<p class="text-muted m-0">Đang cập nhật nội dung SGK chắt lọc cho bài học này. Bạn có thể mở tab <strong>"Xem PDF gốc (Drive)"</strong> để xem trang sách gốc.</p>`;
+        return;
+      }
+
+      const q = String(query || "").trim().toLowerCase();
+      const sections = Array.isArray(sgkLesson.sections) ? sgkLesson.sections : [];
+      const filteredSections = sections.filter((sec) => {
+        if (!q) return true;
+        const blob = [
+          sec.heading || "",
+          ...(sec.keyBoxes || []),
+          ...(sec.examples || []).map((ex) => `${ex.title || ""} ${ex.prompt || ""} ${ex.solution || ""}`),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return blob.includes(q);
+      });
+
+      const sectionsHtml = filteredSections
+        .map((sec, sIdx) => {
+          const boxesHtml = (sec.keyBoxes || [])
+            .map((b) => `<div class="sgk-key-box">${formatSgkInline(b)}</div>`)
+            .join("");
+          const exHtml = (sec.examples || [])
+            .map(
+              (ex, eIdx) => `
+              <div class="sgk-example-card">
+                <div class="sgk-example-head">
+                  <span class="sgk-example-title">📘 ${formatSgkInline(ex.title || "Ví dụ minh họa")}</span>
+                  <button type="button" class="btn btn-outline btn-sm js-toggle-sgk-sol" data-sol-id="sgkSol_${sIdx}_${eIdx}">Hiện lời giải</button>
+                </div>
+                <div class="sgk-example-prompt">${formatSgkInline(ex.prompt || "")}</div>
+                <div id="sgkSol_${sIdx}_${eIdx}" class="sgk-example-solution is-hidden">
+                  <strong>Lời giải:</strong><br>${formatSgkInline(ex.solution || "")}
+                </div>
+              </div>`
+            )
+            .join("");
+          return `<section class="sgk-section"><h3 class="sgk-section-heading">${escLab(sec.heading || "")}</h3>${boxesHtml}${exHtml}</section>`;
+        })
+        .join("");
+
+      const qcList = Array.isArray(sgkLesson.quickCheck) ? sgkLesson.quickCheck : [];
+      const qcHtml = qcList
+        .map(
+          (qc, idx) => `
+          <div class="sgk-qc-item" data-qc-idx="${idx}">
+            <div class="sgk-qc-q">Câu ${idx + 1}. ${formatSgkInline(qc.question || "")}</div>
+            <div class="sgk-qc-opts">
+              ${(qc.options || [])
+                .map(
+                  (opt, oIdx) =>
+                    `<button type="button" class="sgk-qc-opt" data-qc-idx="${idx}" data-opt-idx="${oIdx}">${formatSgkInline(opt)}</button>`
+                )
+                .join("")}
+            </div>
+            <div class="sgk-qc-feedback text-muted" id="sgkQcFb_${idx}"></div>
+          </div>`
+        )
+        .join("");
+
+      sgkJsonContainer.innerHTML = `
+        <div class="sgk-header-meta">
+          <span class="badge badge-primary">Toán ${escLab(sgkLesson.grade)} • ${escLab(sgkLesson.volume || "KNTT")}</span>
+          <span class="badge badge-neutral">${escLab(sgkLesson.chapter || "")}</span>
+          <span class="badge badge-success">SGK KNTT: ${escLab(sgkLesson.sgkPages || "")}</span>
+        </div>
+        <h2 class="sgk-title">${escLab(sgkLesson.title || "")}</h2>
+
+        <div class="sgk-meta-grid">
+          <div class="sgk-meta-box">
+            <h4>Thuật ngữ chính</h4>
+            <ul>${(sgkLesson.terms || []).map((t) => `<li>${formatSgkInline(t)}</li>`).join("")}</ul>
+          </div>
+          <div class="sgk-meta-box">
+            <h4>Kiến thức &amp; Kĩ năng</h4>
+            <ul>${(sgkLesson.objectives || []).map((o) => `<li>${formatSgkInline(o)}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        ${sectionsHtml || `<p class="text-muted m-0">Không tìm thấy mục nào khớp từ khóa "${escLab(query)}".</p>`}
+
+        ${
+          (sgkLesson.commonTraps || []).length
+            ? `<div class="sgk-trap-box">
+                <h4>⚠️ Lưu ý &amp; Bẫy thường gặp</h4>
+                <ul>${sgkLesson.commonTraps.map((t) => `<li>${formatSgkInline(t)}</li>`).join("")}</ul>
+              </div>`
+            : ""
+        }
+
+        ${
+          qcList.length
+            ? `<div class="sgk-quick-check">
+                <h4>🎯 Luyện tập nhanh (Tương tác ngay trong bài)</h4>
+                ${qcHtml}
+              </div>`
+            : ""
+        }
+      `;
+
+      renderKatexMath(sgkJsonContainer);
+    };
+
+    const loadDrivePdfLazy = async (matchedLesson, tool) => {
+      if (!sgkPdfFrame || !sgkPdfNotice || !tool) return;
       const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
-      const fallbackTb = dbTextbooks.find((tb) => Number(tb.grade) === gradeNum) || dbTextbooks[0] || null;
+      const tbById = matchedLesson?.textbookId
+        ? dbTextbooks.find((tb) => String(tb.id) === String(matchedLesson.textbookId))
+        : null;
+      const fallbackTb = tbById || dbTextbooks.find((tb) => Number(tb.grade) === gradeNum) || dbTextbooks[0] || null;
       const baseUrl = matchedLesson?.pdfUrl || matchedLesson?.sgkPdfPath || fallbackTb?.pdfPath || "";
-      const page = matchedLesson?.sgkPage || 1;
+      const page = matchedLesson?.sgkPage || currentSgkLesson?.sgkPageStart || 1;
       if (sgkPageInput) sgkPageInput.value = page;
-      const available = baseUrl ? await checkPdfAvailable(baseUrl) : false;
-      if (available) {
-        const isDrive = isDrivePreviewUrl(baseUrl);
-        const iframeUrl = isDrive ? baseUrl : `${encodeURI(baseUrl)}#page=${page}`;
-        const openUrl = isDrive ? (matchedLesson?.pdfViewUrl || fallbackTb?.pdfViewUrl || toDriveViewUrl(baseUrl)) : iframeUrl;
-        sgkPdfFrame.src = iframeUrl;
-        sgkPdfFrame.classList.remove("is-hidden");
-        if (sgkNewTabLink) {
+
+      const isDrive = isDrivePreviewUrl(baseUrl);
+      const openUrl = isDrive ? (matchedLesson?.pdfViewUrl || fallbackTb?.pdfViewUrl || toDriveViewUrl(baseUrl)) : `${encodeURI(baseUrl)}#page=${page}`;
+      if (sgkNewTabLink) {
+        if (baseUrl) {
           sgkNewTabLink.href = openUrl;
           sgkNewTabLink.classList.remove("is-hidden");
-        }
-        sgkPdfNotice.textContent = isDrive
-          ? `Đang mở SGK (${tool.grade}) trực tiếp từ Google Drive — nội dung bài ở khoảng trang ${page}.`
-          : `Đang mở SGK (${tool.grade}) trang ${page}.`;
-      } else {
-        sgkPdfFrame.src = "about:blank";
-        sgkPdfFrame.classList.add("is-hidden");
-        if (sgkNewTabLink) {
+        } else {
           sgkNewTabLink.href = "#";
           sgkNewTabLink.classList.add("is-hidden");
         }
-        sgkPdfNotice.textContent = `Tệp SGK gốc (${tool.grade}, trang ${page}) chưa có trong thư mục cục bộ "Học liệu/" của bản demo nhẹ. Bạn vẫn có thể xem đầy đủ Tóm tắt lý thuyết và tương tác trực tiếp với công cụ 2D/3D bên cạnh.`;
+      }
+
+      if (sgkViewMode !== "drive") return;
+      const targetKey = `${matchedLesson?.id || tool.id}:${baseUrl}:${page}`;
+      if (driveIframeLoadedForId === targetKey) return;
+
+      const available = baseUrl ? await checkPdfAvailable(baseUrl) : false;
+      if (available) {
+        const iframeUrl = isDrive ? baseUrl : `${encodeURI(baseUrl)}#page=${page}`;
+        sgkPdfFrame.src = iframeUrl;
+        sgkPdfFrame.classList.remove("is-hidden");
+        sgkPdfNotice.textContent = isDrive
+          ? `Đang mở SGK (${fallbackTb?.title || tool.grade}) từ Google Drive — nội dung bài bắt đầu ở trang ${page}.`
+          : `Đang mở SGK (${tool.grade}) trang ${page}.`;
+        driveIframeLoadedForId = targetKey;
+      } else {
+        sgkPdfFrame.src = "about:blank";
+        sgkPdfFrame.classList.add("is-hidden");
+        sgkPdfNotice.textContent = `Tệp SGK gốc (${tool.grade}, trang ${page}) chưa khả dụng trực tiếp. Bạn hãy dùng tab "SGK JSON (Tải tức thì)" để đọc đầy đủ kiến thức & công thức LaTeX.`;
       }
     };
+
+    const updatePdfPanel = async (matchedLesson, tool) => {
+      currentMatchedLesson = matchedLesson;
+      currentActiveTool = tool;
+      const gradeNum = Number(String(tool.grade || "12").replace(/\D/g, "") || 12);
+      const targetLid = matchedLesson ? String(matchedLesson.id) : String(tool.lessonId || tool.id);
+      const gradeMap = await loadSgkGradeData(gradeNum);
+      currentSgkLesson = gradeMap[targetLid] || null;
+      if (lessonSgkPageBadge) {
+        if (currentSgkLesson?.sgkPages) {
+          lessonSgkPageBadge.textContent = `SGK KNTT (${currentSgkLesson.volume}): ${currentSgkLesson.sgkPages}`;
+          lessonSgkPageBadge.classList.remove("is-hidden");
+        } else {
+          lessonSgkPageBadge.classList.add("is-hidden");
+        }
+      }
+      if (sgkSearchInput) sgkSearchInput.value = "";
+      renderSgkJsonContent(currentSgkLesson, "");
+      await loadDrivePdfLazy(matchedLesson, tool);
+    };
+
+    const setSgkViewMode = (mode) => {
+      sgkViewMode = mode;
+      const isJson = mode === "json";
+      sgkJsonView?.classList.toggle("is-hidden", !isJson);
+      sgkDriveView?.classList.toggle("is-hidden", isJson);
+      sgkModeJsonBtn?.classList.toggle("btn-primary", isJson);
+      sgkModeJsonBtn?.classList.toggle("btn-outline", !isJson);
+      sgkModeDriveBtn?.classList.toggle("btn-primary", !isJson);
+      sgkModeDriveBtn?.classList.toggle("btn-outline", isJson);
+      if (!isJson && currentActiveTool) {
+        loadDrivePdfLazy(currentMatchedLesson, currentActiveTool);
+      }
+    };
+
+    sgkModeJsonBtn?.addEventListener("click", () => setSgkViewMode("json"));
+    sgkModeDriveBtn?.addEventListener("click", () => setSgkViewMode("drive"));
+    sgkSearchInput?.addEventListener("input", () => {
+      renderSgkJsonContent(currentSgkLesson, sgkSearchInput.value);
+    });
+    sgkJsonContainer?.addEventListener("click", (e) => {
+      const solBtn = e.target.closest(".js-toggle-sgk-sol");
+      if (solBtn) {
+        const box = document.getElementById(solBtn.getAttribute("data-sol-id") || "");
+        if (box) {
+          const hidden = box.classList.toggle("is-hidden");
+          solBtn.textContent = hidden ? "Hiện lời giải" : "Ẩn lời giải";
+          if (!hidden) renderKatexMath(box);
+        }
+        return;
+      }
+      const qcBtn = e.target.closest(".sgk-qc-opt");
+      if (qcBtn && currentSgkLesson) {
+        const qIdx = Number(qcBtn.getAttribute("data-qc-idx"));
+        const oIdx = Number(qcBtn.getAttribute("data-opt-idx"));
+        const qc = (currentSgkLesson.quickCheck || [])[qIdx];
+        if (!qc) return;
+        const itemEl = qcBtn.closest(".sgk-qc-item");
+        itemEl?.querySelectorAll(".sgk-qc-opt").forEach((b, i) => {
+          b.classList.remove("is-correct", "is-wrong");
+          if (i === qc.answerIndex) b.classList.add("is-correct");
+          else if (i === oIdx) b.classList.add("is-wrong");
+        });
+        const fb = document.getElementById(`sgkQcFb_${qIdx}`);
+        if (fb) {
+          fb.innerHTML =
+            (oIdx === qc.answerIndex ? "✅ <strong>Chính xác!</strong> " : "❌ <strong>Chưa đúng.</strong> ") +
+            formatSgkInline(qc.explain || "");
+          renderKatexMath(fb);
+        }
+      }
+    });
+
+    window.addEventListener("load", () => {
+      if (sgkJsonContainer) renderKatexMath(sgkJsonContainer);
+    });
 
     const renderCurrentTool = () => {
       const tool = window.MathVizLab.getById(currentToolId);
@@ -2523,7 +2772,15 @@
     };
 
     leftSummaryBtn?.addEventListener("click", () => switchLeftTab("summary"));
-    leftPdfBtn?.addEventListener("click", () => switchLeftTab("pdf"));
+    leftPdfBtn?.addEventListener("click", () => {
+      switchLeftTab("pdf");
+      if (sgkJsonContainer) renderKatexMath(sgkJsonContainer);
+    });
+    openSgkJsonQuickBtn?.addEventListener("click", () => {
+      switchLeftTab("pdf");
+      setSgkViewMode("json");
+      if (sgkJsonContainer) renderKatexMath(sgkJsonContainer);
+    });
 
     sgkGoPageBtn?.addEventListener("click", () => {
       const p = Math.max(1, parseInt(sgkPageInput?.value || "1", 10));
